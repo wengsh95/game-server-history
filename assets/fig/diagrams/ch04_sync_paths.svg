@@ -41,14 +41,14 @@
   <text x="135" y="206" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">纯操作输入 (按键+帧号)</text>
 <path d="M220 197H276" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
 <text x="248" y="187" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#a73510">几百 B/s</text>
-<rect x="280" y="160" width="195" height="74" rx="8" fill="#171715" stroke="#171715" stroke-width="1.4"/>
-<text x="377" y="186" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">服务器：只定序与转发</text>
-  <text x="377" y="206" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">不跑物理与战斗逻辑</text>
-<path d="M475 197H531" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
-<text x="503" y="187" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#a73510">广播帧输入</text>
-<rect x="535" y="160" width="215" height="74" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.5"/>
-<text x="642" y="186" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">各客户端本地独立演算</text>
-  <text x="642" y="206" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">必须保证 100% 确定性</text>
+<rect x="272" y="160" width="186" height="74" rx="8" fill="#171715" stroke="#171715" stroke-width="1.4"/>
+<text x="365" y="186" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">服务器：只定序与转发</text>
+  <text x="365" y="206" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">不跑物理与战斗逻辑</text>
+<path d="M458 197H534" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<text x="496" y="184" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#a73510">广播帧输入</text>
+<rect x="538" y="160" width="212" height="74" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.5"/>
+<text x="644" y="186" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">各客户端本地独立演算</text>
+  <text x="644" y="206" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">必须保证 100% 确定性</text>
 <text x="768" y="174" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">✓ 带宽极省（只传按键）</text>
   <text x="768" y="196" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">✓ 录像/回放天然极小</text>
   <text x="768" y="218" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">✗ 怕不同步、防透视弱</text>

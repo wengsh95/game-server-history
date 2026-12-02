@@ -35,7 +35,7 @@
   <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
 <rect x="32" y="106" width="206" height="58" rx="8" fill="#171715" stroke="#171715" stroke-width="1.6" filter="url(#shadow)"/>
 <text x="46" y="130" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#fff">服务器权威时钟</text>
-<text x="46" y="150" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#d7d1c0">持续收集并广播 f0..f15</text>
+<text x="46" y="150" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#d7d1c0">持续收集并广播 f0..f14</text>
 <rect x="32" y="190" width="206" height="58" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.6" filter="url(#shadow)"/>
 <text x="46" y="214" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">玩家 A（网络良好）</text>
 <text x="46" y="234" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#2f6b3a">保持 3 帧安全缓冲平滑播</text>

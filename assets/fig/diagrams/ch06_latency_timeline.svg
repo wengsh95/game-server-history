@@ -57,15 +57,15 @@
 <text x="108" y="427" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#6b6456">别人视角：滞后插值</text>
 <line x1="196" y1="410" x2="916" y2="410" stroke="#355060" stroke-width="2.6"/>
 <circle cx="240" cy="170" r="9" fill="#e2551b" stroke="#fff" stroke-width="2"/>
-<rect x="196" y="128" width="92" height="22" rx="11.0" fill="#e2551b"/><text x="242.0" y="142.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#fff">① 按下开火</text>
-<rect x="270" y="134" width="155" height="28" rx="4" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.2"/>
-<text x="347" y="152" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#a73510">② 本地预测：立刻播枪火</text>
+<rect x="196" y="126" width="88" height="22" rx="11.0" fill="#e2551b"/><text x="240.0" y="140.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#fff">① 按下开火</text>
+<rect x="294" y="124" width="168" height="28" rx="4" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.2"/>
+<text x="378" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#a73510">② 本地预测：立刻播枪火</text>
 <path d="M248 178L402 282" fill="none" stroke="#e2551b" stroke-width="2.2" marker-end="url(#arr-red)"/>
-<text x="304" y="246" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#a73510">输入+时间戳</text>
+<text x="278" y="246" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#a73510">输入+时间戳</text>
 <circle cx="410" cy="290" r="9" fill="#171715" stroke="#fff" stroke-width="2"/>
-<rect x="426" y="250" width="210" height="56" rx="6" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.5"/>
-<text x="531" y="271" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#171715">③ 延迟补偿（Lag Comp）</text>
-  <text x="531" y="289" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#171715">把目标碰撞盒倒带回 t=0ms 判定命中!</text>
+<rect x="430" y="248" width="214" height="56" rx="6" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.5"/>
+<text x="537" y="269" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#171715">③ 延迟补偿（Lag Comp）</text>
+  <text x="537" y="287" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#171715">把目标碰撞盒倒带回 t=0ms 判定命中!</text>
 <path d="M410 302C360 330 290 330 246 302" fill="none" stroke="#b86b11" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-ink)"/>
 <text x="328" y="338" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#b86b11">回溯 50ms 历史快照</text>
 <path d="M420 282L572 178" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)"/>
@@ -76,8 +76,8 @@
 <path d="M420 298L572 402" fill="none" stroke="#355060" stroke-width="2.2" marker-end="url(#arr-slate)"/>
 <text x="524" y="352" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#355060">世界快照下行</text>
 <circle cx="580" cy="410" r="9" fill="#355060" stroke="#fff" stroke-width="2"/>
-<rect x="596" y="392" width="270" height="36" rx="6" fill="#edf3f6" stroke="#355060" stroke-width="1.4"/>
-<text x="731" y="414" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#355060">⑤ 实体插值：延迟 100ms 平滑渲染他人移动</text>
+<rect x="600" y="392" width="270" height="36" rx="6" fill="#edf3f6" stroke="#355060" stroke-width="1.4"/>
+<text x="735" y="414" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#355060">⑤ 实体插值：延迟 100ms 平滑渲染他人移动</text>
 <rect x="32" y="466" width="896" height="48" rx="8" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1.2"/>
 <text x="48" y="495" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">口诀：预测管自己手感 · 和解纠正偏差 · 插值管他人平滑 · 延迟补偿把命中判定倒带回开枪那一刻</text>
 <text x="32" y="542" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">代价：当射手延迟过高时，目标早已躲进掩体却仍被“倒带判死”，即著名的“拐角被击杀”。</text>
