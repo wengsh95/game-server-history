@@ -557,6 +557,20 @@
         openDrawer(toggleBtn.getAttribute('data-drawer-toggle'));
         return;
       }
+      var homeCta = BODY.page() === 'home' ? e.target.closest('a.header-cta') : null;
+      if (homeCta) {
+        var chaptersEl = document.getElementById(IDS.HOME.CHAPTERS_ANCHOR);
+        if (chaptersEl) {
+          e.preventDefault();
+          var hH = 58;
+          var hVal = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10);
+          if (hVal) hH = hVal;
+          var targetTop = window.scrollY + chaptersEl.getBoundingClientRect().top - hH - 12;
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+          history.replaceState(null, '', '#' + IDS.HOME.CHAPTERS_ANCHOR);
+        }
+        return;
+      }
       if (e.target.closest('[data-drawer-close]') || e.target === backdrop) {
         closeDrawers();
         return;

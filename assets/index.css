@@ -736,9 +736,12 @@ body[data-page="home"] .main{max-width:920px;margin:0 auto}
   white-space:nowrap;
 }
 .book-toc{
+  padding-top:2.2rem;
   scroll-margin-top:calc(var(--header-h) + 12px);
 }
-.book-toc h2,
+.book-toc h2{
+  margin-top:0;
+}
 .book-appendix h2{
   margin-top:2.2rem;
 }
