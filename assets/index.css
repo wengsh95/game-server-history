@@ -73,7 +73,7 @@
 
 *{margin:0;padding:0;box-sizing:border-box}
 
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 
 body{
   background:
@@ -85,7 +85,9 @@ body{
   line-height:1.5;
   font-feature-settings:"rlig" 1,"calt" 1,"tnum" 0;
   text-rendering:optimizeLegibility;
+  overflow-x:clip;
   padding-top:var(--header-h); /* 为 fixed header 预留高度，首帧即占位，消除 header 凭空出现的纵向跳动 */
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
 
 a{color:var(--link);text-decoration:none;transition:color .15s}
@@ -179,6 +181,61 @@ pre code{background:none;border:none;padding:0;color:var(--text)}
 }
 .site-header .header-cta:hover{background:var(--ink);border-color:var(--ink);text-decoration:none;color:var(--paper)}
 body:not([data-page="home"]) .site-header .header-cta{display:none}
+.nav-drawer-btn,.toc-drawer-btn{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:.35rem;
+  flex:0 0 auto;
+  height:2.1rem;
+  padding:0 .68rem;
+  border:1px solid var(--border-strong);
+  border-radius:var(--r-sm);
+  background:var(--surface);
+  color:var(--text-strong);
+  font:600 .82rem/1 var(--font-sans);
+  cursor:pointer;
+  white-space:nowrap;
+}
+.nav-drawer-btn:hover,.toc-drawer-btn:hover{background:var(--paper-2)}
+.nav-drawer-btn:focus-visible,.toc-drawer-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.toc-drawer-btn[hidden]{display:none !important}
+.drawer-head{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  padding:.15rem .45rem .65rem .7rem;
+  margin-bottom:.65rem;
+  border-bottom:1px solid var(--border);
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.drawer-close{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:2rem;
+  height:2rem;
+  border:1px solid var(--border);
+  border-radius:var(--r-sm);
+  background:var(--surface);
+  color:var(--text-strong);
+  font-size:1.1rem;
+  line-height:1;
+  cursor:pointer;
+}
+.drawer-close:hover{background:var(--paper-2)}
+.drawer-backdrop{
+  position:fixed;
+  inset:var(--header-h) 0 0 0;
+  z-index:60;
+  background:rgba(17,17,15,.4);
+  backdrop-filter:blur(2px);
+}
+.drawer-backdrop[hidden]{display:none}
+body.drawer-open{overflow:hidden}
 
 /* ============================================================
    主体三栏布局（参考 DDIA / Mintlify 文档式）
@@ -741,17 +798,20 @@ body[data-page="home"] .main{max-width:920px;margin:0 auto}
   margin:0 0 .45rem;
 }
 @media(max-width:640px){
-  .book-cover{min-height:auto;padding:2.4rem 0 2.1rem}
+  .book-cover{min-height:auto;padding:2.1rem 0 1.85rem}
   .main .book-cover h1{
-    font-size:clamp(2.15rem,10vw,2.55rem);
+    font-size:clamp(2.05rem,9.5vw,2.55rem);
     line-height:1.12;
     white-space:normal;
     margin-bottom:1rem;
   }
   .book-cover p{font-size:1rem;line-height:1.65}
   .book-cover-meta{margin:1.15rem 0 1.35rem}
+  .book-start{min-height:44px}
   .toc-part a{grid-template-columns:1fr;gap:.2rem}
   .appendix-list{columns:1}
+  .appendix-list li{margin:0}
+  .appendix-list a{display:block;padding:.65rem 0;border-bottom:1px solid var(--border-subtle)}
 }
 
 /* ============================================================
@@ -820,23 +880,80 @@ body[data-page="home"] .main{max-width:920px;margin:0 auto}
 /* ============================================================
    响应式
    ============================================================ */
+@media(max-width:1279px){
+  body[data-page="source"][data-ch-num] .toc-drawer-btn{display:inline-flex}
+  body[data-page="source"][data-ch-num] .toc-right{
+    display:block;
+    position:fixed;
+    top:var(--header-h);
+    right:0;
+    bottom:0;
+    width:min(82vw,290px);
+    max-height:none;
+    z-index:70;
+    background:var(--paper);
+    border-left:1px solid var(--border);
+    padding:.9rem .75rem calc(2.5rem + env(safe-area-inset-bottom,0px));
+    overflow-y:auto;
+    transform:translateX(100%);
+    transition:transform .22s ease,visibility .22s ease;
+    visibility:hidden;
+  }
+  body[data-page="source"][data-ch-num] .toc-right.is-open{
+    transform:translateX(0);
+    visibility:visible;
+    box-shadow:var(--shadow-lg);
+  }
+  .toc-right .drawer-head{display:flex}
+  .toc-right .toc-right-label{display:none}
+  .toc-right a{padding:.44rem .7rem;font-size:.9rem}
+}
 @media(max-width:1024px){
   .layout{grid-template-columns:1fr;max-width:100%}
-  .sidebar{display:none}
+  .nav-drawer-btn{display:inline-flex}
+  .sidebar{
+    display:block;
+    position:fixed;
+    top:var(--header-h);
+    left:0;
+    bottom:0;
+    width:min(84vw,300px);
+    height:auto;
+    z-index:70;
+    background:var(--paper);
+    border-right:1px solid var(--border);
+    padding:.9rem .85rem calc(2.5rem + env(safe-area-inset-bottom,0px));
+    overflow-y:auto;
+    transform:translateX(-100%);
+    transition:transform .22s ease,visibility .22s ease;
+    visibility:hidden;
+  }
+  .sidebar.is-open{
+    transform:translateX(0);
+    visibility:visible;
+    box-shadow:var(--shadow-lg);
+  }
+  .sidebar .drawer-head{display:flex}
+  .sidebar-list a{padding:.48rem .75rem;font-size:.92rem;line-height:1.45}
   .main{padding:2rem 2rem 3.5rem;max-width:840px}
   .content-wrap{padding:1.75rem 1.25rem 3rem;max-width:100%}
-  .site-header{padding:0 1rem}
+  .site-header{flex-wrap:nowrap;gap:.55rem;padding:0 .9rem}
   .site-header .header-nav{display:none}
 }
 @media(max-width:640px){
-  .site-header{gap:.65rem}
+  .site-header{gap:.5rem;padding:0 .85rem}
   .site-header .header-context{display:none}
   .site-header .brand > span:last-child{display:none}
-  .reader-font-controls button{min-width:2.15rem;padding:0 .35rem}
-  .reader-font-controls .reader-font-reset{min-width:3rem}
-  .main{padding:1.4rem 1rem 2.75rem}
+  .reader-font-controls button{min-width:2.1rem;height:2.1rem;padding:0 .35rem}
+  .reader-font-controls .reader-font-reset{min-width:2.75rem}
+  .main{padding:1.3rem 1rem calc(2.75rem + env(safe-area-inset-bottom,0px))}
   .hero h1{font-size:var(--fz-2xl)}
   .main h1{font-size:var(--fz-2xl)}
+}
+@media(max-width:420px){
+  .site-header{gap:.4rem;padding:0 .65rem}
+  .nav-drawer-btn,.toc-drawer-btn{padding:0 .55rem;font-size:.8rem}
+  .reader-font-controls .reader-font-reset{display:none}
 }
 
 /* ============================================================

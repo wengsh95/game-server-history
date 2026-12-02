@@ -24,9 +24,18 @@
   // ============================================================
 
   function buildHeader(ch) {
+    var page = BODY.page();
     var ctx = D.chapterContext();
     var ctxHtml = ctx ? '<span class="header-context">' + esc(ctx) + '</span>' : '';
-    var fontControls = BODY.page() === 'source'
+    var sidebarBtn = page !== 'home'
+      ? '<button type="button" class="nav-drawer-btn" data-drawer-toggle="sidebar" aria-label="打开全书目录" aria-expanded="false">' +
+          '<span aria-hidden="true">☰</span><span>目录</span>' +
+        '</button>'
+      : '';
+    var tocBtn = (page === 'source' && ch > 0)
+      ? '<button type="button" class="toc-drawer-btn" data-drawer-toggle="toc" aria-label="打开本章目录" aria-expanded="false">本章</button>'
+      : '';
+    var fontControls = page === 'source'
       ? '<div class="reader-font-controls" role="group" aria-label="正文字号">' +
           '<button type="button" data-font-action="decrease" aria-label="减小正文字号" title="减小正文字号">A−</button>' +
           '<button type="button" class="reader-font-reset" data-font-action="reset" aria-label="恢复默认正文字号" title="恢复默认正文字号">100%</button>' +
@@ -36,6 +45,7 @@
 
     return '' +
       '<header class="site-header">' +
+        sidebarBtn +
         '<a href="' + hrefRoot() + 'index.html" class="brand">' +
           '<span class="brand-mark">G</span>' +
           '<span>游戏服务器发展史</span>' +
@@ -43,6 +53,7 @@
         ctxHtml +
         '<div class="header-spacer"></div>' +
         fontControls +
+        tocBtn +
         '<a class="header-cta" href="' + hrefRoot() + 'index.html#' + IDS.HOME.CHAPTERS_ANCHOR + '">' +
           '<span>目录</span>' +
           '<span aria-hidden="true">↗</span>' +
@@ -98,6 +109,7 @@
     var currentSlug = document.body.getAttribute('data-ch') || '';
     var homeActive = BODY.page() === 'home';
     var html = '<aside class="sidebar" aria-label="章节导航">';
+    html += '<div class="drawer-head"><span>全书目录</span><button type="button" class="drawer-close" data-drawer-close="sidebar" aria-label="关闭全书目录">×</button></div>';
     html += '<div class="sidebar-section">';
     html += '<ul class="sidebar-list">';
     html += '<li><a' + (homeActive ? ' class="is-active" aria-current="page"' : '') + ' href="' + hrefRoot() + 'index.html">首页</a></li>';
@@ -250,6 +262,7 @@
 
     // 只渲染 h2 根（level===2 的 roots）；非 h2 根（异常情况）也渲染避免遗漏
     var html = '<aside class="toc-right" aria-label="本章目录">';
+    html += '<div class="drawer-head"><span>本章目录</span><button type="button" class="drawer-close" data-drawer-close="toc" aria-label="关闭本章目录">×</button></div>';
     html += '<div class="toc-right-label">本章目录</div>';
     html += '<ul>';
     roots.forEach(function (node) { html += renderNode(node); });
@@ -271,8 +284,8 @@
     // 翻页走 READING_ORDER（单一真相源），容忍章号不连续
     var prev = D.pageNeighbor(-1);
     var next = D.pageNeighbor(1);
-    var prevHtml = prev ? '<a class="chapter-prev" href="' + esc(prev.href) + '">← 上一章</a>' : '<span></span>';
-    var nextHtml = next ? '<a class="chapter-next" href="' + esc(next.href) + '">下一章 -></a>' : '<span></span>';
+    var prevHtml = prev ? '<a class="chapter-prev" href="' + esc(prev.href) + '" title="' + esc(prev.label) + '">← 上一章</a>' : '<span></span>';
+    var nextHtml = next ? '<a class="chapter-next" href="' + esc(next.href) + '" title="' + esc(next.label) + '">下一章 →</a>' : '<span></span>';
 
     return '<nav class="chapter-pager" aria-label="章节翻页">' + prevHtml + nextHtml + '</nav>';
   }
@@ -455,6 +468,7 @@
     }
 
     refreshToc();
+    initMobileDrawers();
   }
 
 
@@ -464,6 +478,93 @@
     render();
   }
 
+  function syncTocButtonVisibility() {
+    var tocBtn = document.querySelector('[data-drawer-toggle="toc"]');
+    if (!tocBtn) return;
+    tocBtn.hidden = !document.querySelector('.toc-right');
+  }
+
+  var drawersBound = false;
+  function initMobileDrawers() {
+    syncTocButtonVisibility();
+    var backdrop = document.querySelector('.drawer-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.className = 'drawer-backdrop';
+      backdrop.hidden = true;
+      document.body.appendChild(backdrop);
+    }
+
+    function closeDrawers() {
+      var sb = document.querySelector('.sidebar');
+      var tr = document.querySelector('.toc-right');
+      var sbBtn = document.querySelector('[data-drawer-toggle="sidebar"]');
+      var tocBtn = document.querySelector('[data-drawer-toggle="toc"]');
+      if (sb) sb.classList.remove('is-open');
+      if (tr) tr.classList.remove('is-open');
+      if (sbBtn) sbBtn.setAttribute('aria-expanded', 'false');
+      if (tocBtn) tocBtn.setAttribute('aria-expanded', 'false');
+      backdrop.hidden = true;
+      document.body.classList.remove('drawer-open');
+    }
+
+    function openDrawer(kind) {
+      var target = kind === 'toc' ? document.querySelector('.toc-right') : document.querySelector('.sidebar');
+      if (!target) return;
+      var willOpen = !target.classList.contains('is-open');
+      closeDrawers();
+      if (!willOpen) return;
+      target.classList.add('is-open');
+      var btn = document.querySelector('[data-drawer-toggle="' + kind + '"]');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      backdrop.hidden = false;
+      document.body.classList.add('drawer-open');
+      if (kind === 'sidebar') {
+        var activeLink = target.querySelector('.is-active');
+        if (activeLink && activeLink.scrollIntoView) {
+          activeLink.scrollIntoView({ block: 'center' });
+        }
+      }
+    }
+
+    if (drawersBound) return;
+    drawersBound = true;
+
+    document.addEventListener('click', function (e) {
+      var toggleBtn = e.target.closest('[data-drawer-toggle]');
+      if (toggleBtn) {
+        openDrawer(toggleBtn.getAttribute('data-drawer-toggle'));
+        return;
+      }
+      if (e.target.closest('[data-drawer-close]') || e.target === backdrop) {
+        closeDrawers();
+        return;
+      }
+      if (e.target.closest('.toc-right a[data-toc-target]') || e.target.closest('.sidebar a')) {
+        closeDrawers();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) {
+        closeDrawers();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (!document.body.classList.contains('drawer-open')) return;
+      if (window.innerWidth >= 1280) {
+        closeDrawers();
+      } else if (window.innerWidth > 1024) {
+        var sb = document.querySelector('.sidebar');
+        if (sb && sb.classList.contains('is-open')) closeDrawers();
+      }
+    });
+  }
+
   // 暴露目录刷新能力
-  if (window.GSH) window.GSH.refreshToc = refreshToc;
+  if (window.GSH) window.GSH.refreshToc = function () {
+    refreshToc();
+    syncTocButtonVisibility();
+  };
 })();

@@ -119,6 +119,8 @@ body{ background:var(--paper); }
   color:var(--accent);
   text-decoration:none;
   border-bottom:1px solid var(--border-subtle);
+  overflow-wrap:anywhere;
+  word-break:break-word;
   transition:border-color .15s,color .15s;
 }
 .content-text a:hover{
@@ -135,6 +137,7 @@ body{ background:var(--paper); }
   border-radius:var(--r-sm);
   color:var(--text-2);
   border:1px solid var(--border-subtle);
+  overflow-wrap:anywhere;
 }
 .content-text pre{
   background:var(--paper-2);
@@ -258,6 +261,7 @@ body{ background:var(--paper); }
   display:block;
   max-width:100%;
   overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
   text-align:left;
   scrollbar-width:thin;
   scrollbar-color:var(--border) transparent;
@@ -368,12 +372,29 @@ body{ background:var(--paper); }
 
 @media(max-width:640px){
   .content-text{line-height:1.78}
-  .source-title{font-size:1.75rem;margin-bottom:1.5rem;padding-top:.55rem}
+  .source-title{font-size:1.72rem;margin-bottom:1.45rem;padding-top:.55rem;line-height:1.22}
   .content-text h2{font-size:1.22rem;margin-top:2em}
+  .content-text h3{font-size:1.06rem;margin-top:1.35em}
+  .content-text ul,.content-text ol{padding-left:1.25em}
+  .content-text dd{margin-left:1rem}
+  .content-text blockquote{padding:.85rem 1rem;font-size:1.02rem}
   .content-text figure,
   .content-text figure.image-figure{margin:1.6em auto}
   .content-text figure.image-figure img{max-height:420px}
   .content-text figcaption{font-size:.78rem}
   .content-text aside.callout{padding:.9rem 1rem}
-  .content-text figure.table-figure > table{min-width:620px}
+  .content-text figure.table-figure > table{min-width:520px;font-size:.84rem}
+  .chapter-pager{gap:.75rem;margin-top:2rem}
+  .chapter-pager a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:.55rem .9rem;
+    border:1px solid var(--border);
+    border-radius:var(--r-sm);
+    background:var(--surface);
+    color:var(--text-strong);
+    font-weight:600;
+  }
 }
