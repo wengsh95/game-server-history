@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>序言 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="preface">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">序言</h1>
+<article class="source-text content-text">
+<p>这本书关注的不是某个框架怎么用，而是在线游戏服务器架构如何一步步演进出今天的样子。从实验室多人游戏、街机、早期网络联机与 MUD 出发，问题依次出现：谁裁决结果、如何同步、怎样隐藏延迟、谁能被信任、如何承载并持久化一个大世界、怎样组织在线平台与跨服、怎样走向全球、百人战场与移动端，以及运行位置如何在玩家设备与数据中心之间迁移。</p>
+<p>阅读时可以持续追问：一种架构方案解决了什么，又把代价转移到了哪里？游戏服务器的历史不是“越来越先进”的直线，而是沿着两条主轴——算力与权威放在哪里、一个世界如何切分——在权威、一致性、延迟、规模、成本与信任之间不断重新取舍的过程。</p>
+<p>本书只讨论服务端如何接收、校验、转发、同步与承载玩法内核发出的命令与世界状态；状态建模、时间、效果管线、战斗、AI、领域规则、随机、回放、规则测试这些玩法规则内部的实现，不在本书范围内。</p>
+<p><strong>本书的组织方式。</strong>全书按历史推进分为四个部分：第一部分从实验室、街机与 MUD 走到权威服务器；第二部分还原同步路线的分野与选型、FPS 延迟战争以及反作弊攻防；第三部分聚焦持续世界与在线平台，涵盖分服与单一宇宙、AOI、持久化、大厅匹配与跨服 Megaserver；第四部分进入全球中继、百人战场、移动弱网与跨端同服，最后以云游戏回迁和现代服务器编排收束。历史案例提供因果，技术剖面解释当时选择。</p>
+<p><strong>资料原则。</strong>事实性主张优先锚定开发者记录、官方文档、GDC 演讲、论文、开源项目与同期报道；厂商回顾既是重要一手材料，也可能带有产品叙事，需要与其他材料互证。无法从公开资料确认的内部实现，不写成确定事实。</p>
+<p>各章不强求完全相同的模板，但尽量回答六件事：旧系统遇到了什么边界，谁先把问题推到台前，方案如何运作，它付出了什么代价，后来怎样被继承，以及哪些结论仍缺少公开证据。</p>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

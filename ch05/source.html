@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第5章 与延迟共处：预测、插值与延迟补偿 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch05" data-ch-num="5">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第5章 与延迟共处：预测、插值与延迟补偿</h1>
+<article class="source-text content-text">
+<blockquote>
+<p><em>“延迟无法被消灭，只能被藏起来。FPS 网络工程的一生，都在和‘我开枪的那一刻，世界到底长什么样’较劲。”</em></p>
+</blockquote>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch06_latency_timeline.svg" alt="FPS 延迟处理时间线"><figcaption>FPS 延迟战争的三件武器：客户端预测让自己即时，服务器和解修正偏差，延迟补偿把命中判定回退到开枪时刻。本书自制图。</figcaption></figure>
+
+<p>第 3 章确立了服务器裁决共享结果、客户端负责输入与本地呈现的主流范式。但权威服务器、射手客户端与目标客户端不可能同时看见完全相同的世界。本章先拆开这三条时间线，再分别回答五个问题：自己如何立即行动、预测错误如何纠正、别人如何平滑显示、服务器如何判定历史命中，以及格斗游戏为何选择另一种回滚路线。</p>
+
+<aside class="callout note"><p class="callout-title">本章先谈延迟处理，不限定传输协议</p><p>预测、插值、服务器和解与延迟补偿描述的是状态怎样推进和裁决，不等于“FPS 必须使用 UDP”。具体项目仍要为不同消息选择可靠性、顺序性与重传策略。</p></aside>
+
+<h2 id="sec_cost">5.1 三条时间线：所见并非同时</h2>
+
+<p>延迟是物理事实，不是程序缺陷（bug）。信号再快也快不过光速，跨洋往返本就要几十毫秒；中间还要经过路由转发、操作系统排队、服务器逻辑帧与客户端渲染。网络对战中的“现在”因此至少分成三个版本：射手屏幕上的现在、服务器权威状态的现在，以及目标玩家屏幕上的现在。</p>
+
+<p>这三条时间线对应三种不同的等待。本地输入响应主要经过输入采样、客户端模拟与渲染；看见远端玩家的变化，还要等待对方输入上行、服务器处理、状态下行与本地显示；伤害确认等权威结果则可能接近一次网络往返，再叠加两端处理时间。FPS 的困难不只是把数字降到更低，而是规定这些不同时间线发生冲突时，哪一条时间线负责显示，哪一条负责裁决。</p>
+
+<p>后面的技术各管一段链路：客户端预测与服务器和解处理“自己”，快照插值处理“别人”，延迟补偿处理“命中”，回滚网络则用预测远端输入的方式处理双方模拟。它们隐藏或仲裁延迟，却不能消灭延迟。</p>
+
+<h2 id="sec_prediction">5.2 让自己立即行动：客户端预测与服务器和解</h2>
+
+<p>若客户端每次按键都等待服务器确认才移动角色，高延迟下角色会迟钝得无法操控。客户端预测（client-side prediction）的做法是：收到输入后，客户端立刻按本地世界状态“乐观地”演算并刷新画面，同时把带有序号或时间信息的输入发给服务器。它先给出本地反馈，把远端确认的等待藏在后台。</p>
+
+<p>预测只能暂时改变本地模拟与显示，不能单方面改变共享结果。客户端会保存“已发送但服务器尚未确认的输入”；权威状态返回后，它以服务器状态为起点，重新演算（重演）仍未确认的输入。这就是服务器和解（server reconciliation）。多数时候预测与权威结果一致，纠正几乎不可见；差异较大时，客户端会出现回拉，或用额外的视觉平滑把纠正摊到若干帧。</p>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch06_quake_cover.png" alt="《雷神之锤》游戏封面" loading="lazy"><figcaption>《雷神之锤》（1996）。QuakeWorld 是互联网 FPS 网络模型的重要里程碑：客户端预测用本地即时反馈缓解等待远端服务器确认造成的操作延迟。图片来源：<a href="https://commons.wikimedia.org/wiki/File:Quake_cover.png" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>。</figcaption></figure>
+
+<h2 id="sec_interpolation">5.3 让别人平滑移动：快照、插值与外推</h2>
+
+<p>远端玩家不能照搬本地预测：客户端不知道对手下一刻会向左、向右还是开枪。服务器因此周期性下发带时间戳的状态快照，客户端让渲染时刻相对最新服务器状态落后一段时间，在两份已经收到的快照之间做插值，把离散更新画成连续运动。</p>
+
+<p>插值缓冲按快照发送间隔、网络抖动和丢包容忍度设置，并不是固定的一两帧；某些实现会采用约 100ms 的缓冲，但它不是通用常数。快照暂时不足时，客户端也可以按已有速度短暂外推，但对手未来输入不可知，外推越久，随后纠正的跳变通常越明显。插值的代价是看到稍早的他人：它改善显示，不负责改变服务器判定。一句话概括：预测管自己，插值管别人。</p>
+
+<h2 id="sec_lagcomp">5.4 让命中有据可判：延迟补偿</h2>
+
+<p>设想射手在屏幕上看到敌人位于 A 点，于是开枪；服务器收到命令时，敌人已经跑到 B 点。若只按服务器当前状态判定，这一枪会落空。延迟补偿（lag compensation）让服务器参考用户命令的时间信息、估算的网络延迟与客户端插值偏移，求出一个受最大补偿窗口约束的历史判定时刻；随后临时重建参与碰撞检测的实体位置或命中盒，用历史状态完成命中测试，再恢复当前状态。</p>
+
+<p>这种回退通常不是把整个服务器世界真正倒转运行，也不能保证与射手画面逐像素重合。它是在权威裁决中尽量补回传输和显示造成的时间差。<em>偏向射手</em>倾向参考射手当时所见判定命中，优先保证射击反馈；代价是目标可能在自己的画面中已经躲到掩体后，仍被服务器判中。具体游戏通常会限制最大回退时间，并为快速位移、格挡或无敌等能力设置例外。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：Valve 的延迟补偿（2001）</p><p>Valve 的 Yahn Bernier 在 2001 年的文章《Latency Compensating Methods in Client/Server In-game Protocol Design and Optimization》中系统阐述了客户端预测、输入重演、实体插值与延迟补偿。服务器保存玩家近期的历史状态，在判定射击时重建命令对应时刻的目标位置，再进行命中测试。参考：<a href="https://www.gamedevs.org/uploads/latency-compensation-in-client-server-protocols.pdf" target="_blank" rel="noopener noreferrer">Yahn Bernier - Latency Compensating Methods</a>。</p></aside>
+
+<aside class="callout tip"><p class="callout-title">案例卡：守望先锋的偏向射手（2017）</p><p>Blizzard 在 GDC 2017 上分享的《守望先锋》网络模型采用偏向射手（favor the shooter）的命中哲学：在允许补偿的范围内，服务器参考开枪者当时所见的历史状态，优先保留射击反馈。但它不是无条件的“开枪者所见即所判”；系统仍限制补偿窗口，并可对部分防守能力采用不同规则。参考：<a href="https://www.gdcvault.com/play/1024001/-Overwatch-Gameplay-Architecture-and" target="_blank" rel="noopener noreferrer">GDC Vault - Overwatch Gameplay Architecture and Netcode</a>。</p></aside>
+
+<h2 id="sec_limits">5.5 无法消失的时间差：窥视者优势与低延迟工程</h2>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch06_dreamhack_dallas.jpg" alt="DreamHack CS:GO 电竞赛场" loading="lazy"><figcaption>CS:GO 电竞赛场（DreamHack Masters 2019，Dallas）。数十毫秒的视图差异就可能影响谁先看到对手。摄影：Edvard Hansson，<a href="https://commons.wikimedia.org/wiki/File:Dreamhack_Masters_2019_Dallas.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>。</figcaption></figure>
+
+<p><em>窥视者优势（peeker's advantage）</em>主要来自状态传播延迟、显示缓冲和双方网络差异。探出拐角的人会立即在本地看到视野变化；防守方却要等这次移动经过窥视者上行、服务器处理和自身下行后，才看见对手出现。延迟补偿会影响交火的最终判定，却不是这种不对称的唯一成因，也无法让三条时间线重新合一。</p>
+
+<p>最直接的缓解手段仍是降低端到端延迟：缩短网络路径、减少服务器与客户端排队、提高稳定性，并合理控制插值缓冲。对权威服务器架构的 FPS 而言，更高的模拟频率可以缩小历史状态的时间粒度，但补偿效果还取决于历史记录、时间同步与回退规则；tick 更高也意味着更高的 CPU 与网络预算。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：《无畏契约》的 128-tick（2020）</p><p>Riot 为《无畏契约》部署 128-tick 专用服务器，并把降低窥视者优势作为网络工程目标。128-tick 表示服务器模拟步长约为 7.8ms，但不等于每秒广播 128 份完整状态；实际下行还涉及增量编码、发送频率和网络条件。参考：<a href="https://playvalorant.com/en-us/news/game-updates/04-on-peeker-s-advantage-ranked/" target="_blank" rel="noopener noreferrer">Riot - On Peeker's Advantage</a>。</p></aside>
+
+<h2 id="sec_rollback">5.6 另一种预测路线：格斗游戏回滚</h2>
+
+<p>许多 FPS 让服务器保存历史状态并裁决命中；格斗游戏则常用回滚网络（rollback netcode）保持双方操作即时。客户端在本地立即执行自己的输入，同时预测尚未到达的对手输入并继续模拟。真实输入到达后，若预测错误，游戏就恢复到最早的分歧帧，替换正确输入，再快速重演后续逻辑帧。</p>
+
+<p>预测命中时，画面无需停顿；预测错误时，玩家可能看到短暂跳变。回滚要求游戏模拟具有足够的确定性，并能低成本保存、恢复和重演状态；体验还受输入延迟、最大回滚窗口与重演成本制约。它和 FPS 延迟补偿都在处理历史状态，但方向不同：前者重演双方模拟，后者主要为服务器命中裁决重建历史实体状态。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：GGPO（2006）</p><p>Tony Cannon 推出的 GGPO 将输入预测、状态回滚与快速重演组合成完整方案，深刻影响了现代格斗游戏网络体验。参考：<a href="https://github.com/pond3r/ggpo" target="_blank" rel="noopener noreferrer">GGPO 官方开源仓库</a>。</p></aside>
+
+<h2 id="sec_summary">5.7 总结：五个问题，五种处理</h2>
+
+<ul>
+<li><strong>自己动得慢</strong>：客户端预测立即演算本地输入。</li>
+<li><strong>预测与权威结果不一致</strong>：服务器和解从权威状态重演未确认输入。</li>
+<li><strong>别人移动不平滑</strong>：实体插值在历史快照之间生成连续运动。</li>
+<li><strong>射手所见与服务器当前状态不一致</strong>：延迟补偿重建受限的历史判定状态。</li>
+<li><strong>对手未来输入尚未到达</strong>：回滚网络先预测，错误时恢复并重演。</li>
+</ul>
+
+<p>这五种处理分别作用于本地响应、权威纠正、远端显示、服务器裁决和双方模拟。它们不能消灭延迟，只能决定等待藏在哪里、历史如何重建、冲突由谁裁决。下一章将补上权威边界之外的另一道防线——反作弊攻防史；随后的第三部分转向持续世界，第 7 章讨论 MMORPG 的分区分服与单一宇宙，第 8 章从“少发、巧发数据”的角度进入兴趣区域（AOI）。</p>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
+  <title id="title">游戏状态持久化演进</title><desc id="desc">从扁平文件、关系数据库到内存态异步落库与事件溯源的四阶段演进。</desc>
+  <rect width="1100" height="600" fill="#f6f5ef"/>
+  <rect x="40" y="36" width="1020" height="528" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+  <text x="68" y="86" font-family="Consolas,monospace" font-size="20" font-weight="700" fill="#171715">持久化演进：扁平文件 → 关系库 → 内存态+异步 → 事件溯源</text>
+  <text x="68" y="114" font-family="Consolas,monospace" font-size="13" fill="#7b7464">每一代都回应上一代的痛点；现代技术栈往往让多层并存。</text>
+
+  <g font-family="Consolas,monospace" font-size="13" fill="#171715">
+    <line x1="80" y1="170" x2="1020" y2="170" stroke="#171715" stroke-width="2"/>
+    <line x1="80" y1="170" x2="80" y2="500" stroke="#171715" stroke-width="2"/>
+
+    <text x="60" y="174" text-anchor="end" font-size="11" fill="#7b7464">1978</text>
+    <text x="60" y="270" text-anchor="end" font-size="11" fill="#7b7464">2000</text>
+    <text x="60" y="370" text-anchor="end" font-size="11" fill="#7b7464">2010</text>
+    <text x="60" y="470" text-anchor="end" font-size="11" fill="#7b7464">2018+</text>
+
+    <g>
+      <rect x="100" y="195" width="200" height="120" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+      <text x="200" y="222" text-anchor="middle" font-weight="700">扁平文件与 fork()</text>
+      <text x="200" y="245" text-anchor="middle" font-size="11">玩家文件、内存快照</text>
+      <text x="200" y="265" text-anchor="middle" font-size="11">UO 1997：每 30 分钟 fork()</text>
+      <text x="200" y="285" text-anchor="middle" font-size="11" fill="#a73510">无事务 → 复制漏洞</text>
+    </g>
+
+    <g>
+      <rect x="340" y="195" width="200" height="120" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+      <text x="440" y="222" text-anchor="middle" font-weight="700">支持 ACID 的关系库</text>
+      <text x="440" y="245" text-anchor="middle" font-size="11">MySQL / SQL Server</text>
+      <text x="440" y="265" text-anchor="middle" font-size="11">周期存盘 → 状态回滚</text>
+      <text x="440" y="285" text-anchor="middle" font-size="11" fill="#a73510">数据库跟不上逻辑帧</text>
+    </g>
+
+    <g>
+      <rect x="580" y="320" width="200" height="120" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+      <text x="680" y="347" text-anchor="middle" font-weight="700">内存态 + 异步刷盘</text>
+      <text x="680" y="370" text-anchor="middle" font-size="11">Redis 队列 → MySQL</text>
+      <text x="680" y="390" text-anchor="middle" font-size="11">流水 + 乐观锁</text>
+      <text x="680" y="410" text-anchor="middle" font-size="11" fill="#a73510">崩溃窗口 = 最近数分钟</text>
+    </g>
+
+    <g>
+      <rect x="820" y="420" width="200" height="120" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
+      <text x="920" y="447" text-anchor="middle" font-weight="700">事件溯源</text>
+      <text x="920" y="470" text-anchor="middle" font-size="11">仅追加事件日志</text>
+      <text x="920" y="490" text-anchor="middle" font-size="11">状态 = 重放（快照，日志）</text>
+      <text x="920" y="510" text-anchor="middle" font-size="11" fill="#171715">回滚转化为重放</text>
+    </g>
+
+    <g stroke="#171715" stroke-width="2" fill="none">
+      <path d="M300 255h40"/>
+      <path d="M540 255h40"/>
+      <path d="M780 380h40"/>
+    </g>
+  </g>
+
+  <g font-family="Georgia,serif" font-size="16" fill="#171715">
+    <text x="68" y="540">回档从灾难变为重放</text>
+  </g>
+</svg>

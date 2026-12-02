@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
+  <title id="title">反作弊分层防御</title><desc id="desc">客户端完整性、服务端校验与行为检测组成纵深防御。</desc>
+  <rect width="1100" height="600" fill="#f6f5ef"/>
+  <rect x="40" y="36" width="1020" height="528" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+  <text x="68" y="86" font-family="Consolas,monospace" font-size="20" font-weight="700" fill="#171715">反作弊分层防御：结果 → 行为 → 权限 → 裁决</text>
+  <text x="68" y="114" font-family="Consolas,monospace" font-size="13" fill="#7b7464">每一层都假设下层可能被绕过；没有任何单层是银弹。</text>
+
+  <g font-family="Consolas,monospace" font-size="13" fill="#171715">
+    <rect x="120" y="160" width="320" height="56" fill="#171715"/>
+    <text x="280" y="186" text-anchor="middle" fill="#fffdf6" font-weight="700" font-size="14">服务端校验</text>
+    <text x="280" y="204" text-anchor="middle" fill="#d7d1c0" font-size="11">速度上限 · 冷却 · 距离检查</text>
+
+    <rect x="120" y="232" width="320" height="56" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+    <text x="280" y="258" text-anchor="middle" font-weight="700" font-size="14">客户端扫描与签名</text>
+    <text x="280" y="276" text-anchor="middle" font-size="11" fill="#7b7464">PunkBuster / VAC · 签名库</text>
+
+    <rect x="120" y="304" width="320" height="56" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+    <text x="120" y="324" font-size="11" fill="#7b7464">+ 延迟封禁（数日或数周后）</text>
+    <text x="120" y="346" font-size="11" fill="#7b7464">+ 内核驱动（BattlEye / Vanguard）</text>
+
+    <rect x="120" y="376" width="320" height="56" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+    <text x="280" y="402" text-anchor="middle" font-weight="700" font-size="14">统计与机器学习检测</text>
+    <text x="280" y="420" text-anchor="middle" font-size="11" fill="#7b7464">FairFight · VACnet · 行为嵌入</text>
+
+    <rect x="120" y="448" width="320" height="56" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
+    <text x="280" y="474" text-anchor="middle" font-weight="700" font-size="14">人工裁决与回放</text>
+    <text x="280" y="492" text-anchor="middle" font-size="11" fill="#171715">Overwatch · 争议复核 · 逐帧回放</text>
+
+    <g stroke="#171715" stroke-width="2" fill="none">
+      <path d="M440 188h60v44h60"/>
+      <path d="M440 260h60"/>
+      <path d="M440 404h60"/>
+      <path d="M440 476h60"/>
+    </g>
+
+    <rect x="560" y="200" width="420" height="280" fill="#171715"/>
+    <text x="770" y="232" text-anchor="middle" fill="#fffdf6" font-weight="700" font-size="15">攻击升级</text>
+
+    <g fill="#fffdf6" font-size="12">
+      <text x="586" y="262">初级：加速、瞬移</text>
+      <text x="586" y="282">→ 由服务端校验发现</text>
+
+      <text x="586" y="316">内存修改、自瞄</text>
+      <text x="586" y="336">→ 由客户端签名发现</text>
+
+      <text x="586" y="370">用户态绕过、调试器</text>
+      <text x="586" y="390">→ 内核 / 虚拟机监控层</text>
+
+      <text x="586" y="424">貌似合法的输入、小号炸鱼</text>
+      <text x="586" y="444">→ 统计 / 机器学习</text>
+
+      <text x="586" y="468" fill="#e2551b">边界案例、误报</text>
+      <text x="586" y="478" fill="#e2551b">→ 人工裁决 + 回放</text>
+    </g>
+  </g>
+
+  <g font-family="Georgia,serif" font-size="16" fill="#171715">
+    <text x="68" y="540">作弊在升级，防御也在升级</text>
+  </g>
+</svg>

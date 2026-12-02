@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+  <title id="title">匹配约束放宽漏斗</title><desc id="desc">等待时间增加时逐步放宽水平、地区与角色约束，最终组局并分配服务器。</desc>
+  <rect width="1100" height="620" fill="#f6f5ef"/>
+  <rect x="42" y="36" width="1016" height="548" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+  <text x="70" y="86" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#171715">匹配漏斗：公平、延迟与等待时间</text>
+  <text x="70" y="116" font-family="Consolas, monospace" font-size="13" fill="#7b7464">匹配器随等待时间逐步放宽约束，直到足够多的兼容玩家组成一局。</text>
+  <g font-family="Consolas, monospace" font-size="15">
+    <path d="M185 168h730l-105 330H290z" fill="#eceae0" stroke="#171715" stroke-width="3"/>
+    <line x1="230" y1="265" x2="870" y2="265" stroke="#a09682" stroke-width="2"/>
+    <line x1="260" y1="355" x2="840" y2="355" stroke="#a09682" stroke-width="2"/>
+    <line x1="290" y1="435" x2="810" y2="435" stroke="#a09682" stroke-width="2"/>
+    <text x="300" y="220" fill="#171715" font-weight="700">0-15 秒：严格 MMR + 同地区 + 角色适配</text>
+    <text x="322" y="315" fill="#171715" font-weight="700">15-45 秒：扩大 MMR + 邻近地区</text>
+    <text x="350" y="402" fill="#171715" font-weight="700">45-90 秒：扩大水平范围 / 补齐缺失角色</text>
+    <text x="388" y="480" fill="#171715" font-weight="700">匹配成功：创建会话 + 分配服务器</text>
+    <circle cx="160" cy="198" r="18" fill="#e2551b"/><text x="154" y="204" fill="#171715" font-weight="700">P</text>
+    <circle cx="940" cy="198" r="18" fill="#e2551b"/><text x="934" y="204" fill="#171715" font-weight="700">P</text>
+    <circle cx="192" cy="322" r="18" fill="#3f4a4f"/><text x="186" y="328" fill="#fffdf6" font-weight="700">P</text>
+    <circle cx="908" cy="322" r="18" fill="#3f4a4f"/><text x="902" y="328" fill="#fffdf6" font-weight="700">P</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">网关优雅排空</title><desc id="desc">旧网关停止接受新会话并排空旧连接，新网关继续连接稳定的游戏服务。</desc>
+  <rect width="960" height="500" fill="#f6f5ef"/>
+  <g font-family="Consolas,monospace" text-anchor="middle">
+    <rect x="90" y="110" width="190" height="110" rx="8" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+    <text x="185" y="165" font-size="22" fill="#24231f">网关 A</text>
+    <text x="185" y="192" font-size="16" fill="#a73510">正在排空</text>
+    <rect x="90" y="300" width="190" height="90" rx="8" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+    <text x="185" y="352" font-size="22" fill="#24231f">网关 B</text>
+    <rect x="660" y="160" width="210" height="130" rx="8" fill="#fce7da" stroke="#e2551b" stroke-width="4"/>
+    <text x="765" y="220" font-size="24" fill="#171715" font-family="Georgia,serif">游戏服务</text>
+    <text x="765" y="252" font-size="16" fill="#7b7464">稳定的会话所有者</text>
+  </g>
+  <g stroke="#171715" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M280 165c130 0 230 30 380 35"/>
+    <path d="M280 345c130 0 230-80 380-95"/>
+  </g>
+  <path d="M328 109h250" stroke="#e2551b" stroke-width="4" stroke-dasharray="10 10"/>
+  <text x="453" y="91" font-family="Consolas,monospace" font-size="18" text-anchor="middle" fill="#a73510">停止接受新会话</text>
+  <text x="92" y="445" font-family="Georgia,serif" font-size="34" fill="#171715">网关优雅发布</text>
+  <text x="455" y="445" font-family="Consolas,monospace" font-size="18" fill="#7b7464">发布前排空旧连接</text>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#171715"/></marker></defs>
+</svg>

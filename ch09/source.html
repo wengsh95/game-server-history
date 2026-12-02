@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第9章 世界如何活过重启：持久化与存储的演化 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch09" data-ch-num="9">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第9章 世界如何活过重启：持久化与存储的演化</h1>
+<article class="source-text content-text">
+<blockquote><p><em>“玩家关心的不是你的世界跑得多快，而是他昨晚打到的那把剑，今天早上还在不在背包里。”</em></p></blockquote>
+
+<p>前两章讨论了持续世界“此刻”如何切分与同步：分区分服与单一宇宙划定世界边界，AOI 控制单服内部的状态分发。但持续世界还有另一半问题——<strong>世界如何活过重启</strong>。服务器进程会崩溃、机器会断电、版本要停机更新，而玩家的角色、装备、金币与好友关系必须跨越这些中断继续存在。第 2 章说过，MUD 让服务器第一次“记住了玩家”；本章沿着持续世界如何落地存盘这条暗线展开：从扁平文件与内存快照，到关系数据库、固态存储，再到内存态加异步落库与事件溯源。同步决定世界“此刻”是否一致，持久化决定世界“明天”是否还在——这条线上的每一次演进，背后几乎都站着一次回档事故或一个刷金 bug。</p>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch17_persistence_layers.svg" alt="持久化四阶段演进：扁平文件 → 关系库 → 内存态+异步 → 事件溯源"><figcaption>持久化四阶段的一图速览：扁平文件 + fork() 快照 → 关系库 + 周期存盘 → 内存态 + Redis/队列异步落库 → 事件溯源（状态 = 重放快照+事件流）。每一步都在补前一步的漏洞：事务、原子性、可恢复性、可重放性。现代后端往往是四者并存，按数据热度选用不同的层。本书自制图。</figcaption></figure>
+
+<h2 id="sec_flatfile">9.1 扁平文件时代：世界住在内存里</h2>
+
+<p>第一代持续世界根本没有数据库。MUD 的玩家档案通常就是磁盘上的一个个文本或二进制文件，角色下线时写盘、上线时读回；世界本身（房间、物品刷新）大多由启动脚本重建。这套“玩家文件”（player file）模式简单可靠，DikuMUD 系的开源代码把它扩散到了成百上千个 MUD 服务器上。</p>
+
+<p>1997 年的《网络创世纪》（Ultima Online）把这个思路推到了极限：上线之初，<strong>整个世界的持久状态只存在于各区域服务器的内存里，没有任何数据库</strong>。备份的做法在今天看来相当野性——先暂停玩家跨服务器边界的移动，然后命令每个区域服务器进程执行 <code>fork()</code>，借助操作系统的写时复制（Copy-on-Write）得到一份内存快照，由子进程把它落到磁盘归档，大约每 30 分钟一次。这套机制撑起了第一个大规模商业持续世界，但代价也刻在了 UO 的历史里：服务器崩溃意味着回档到上一个快照，而跨区域边界移动时的竞态条件，正是 UO 早期大量物品复制（duping）bug 的来源——当“搬运玩家数据”与“落盘”两件事没有原子性保证，复制金币只是时间问题。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：UO 的 fork() 快照</p><p>UO 的每个 shard 由多台区域服务器（areaserver）组成，持久数据全部驻留内存。备份时冻结跨界移动，各进程 fork() 复制自身，用 Copy-on-Write 快照内存后写盘，约每 30 分钟一轮。开发者 Raph Koster 与团队成员的回忆确认了“上线时没有数据库、全靠扁平文件与内存快照”这一事实，以及边界竞态导致的复制 bug。参考：<a href="https://www.raphkoster.com/games/snippets/a-uo-postmortem-of-sorts/" target="_blank" rel="noopener noreferrer">A UO postmortem of sorts（Raph Koster）</a>。</p></aside>
+
+<h2 id="sec_db">9.2 数据库进场：事务、审计与回档的驯化</h2>
+
+<p>2000 年前后，MMORPG 的经济系统越做越重，“金币和装备”成了有真实价值的资产，扁平文件的两个缺陷变得不可容忍：没有事务（交易进行到一半崩溃，物品可能凭空消失或翻倍），也没有审计（无法追查一件神器从哪来）。关系数据库带着 ACID 事务进场：《卡米洛特的黑暗时代》用 MySQL，后来的《激战》用 SQL Server——有趣的是，Guild Wars 只把数据库当“带事务的文件柜”，每个账号的数据整体序列化成一个 BLOB 存进去，既保留了自家二进制格式的效率，又白拿了数据库的备份、复制与故障恢复能力。这是从扁平文件世界迁来的团队最典型的折中。</p>
+
+<p>但数据库解决不了一个根本矛盾：游戏逻辑以每秒几十帧的速度改写内存状态，而数据库写入以毫秒计。没有哪台数据库能承受“每帧写盘”，于是所有 MMO 都采用<strong>定期存盘</strong>——玩家数据每隔几分钟、或在下线/过图等关键节点写入数据库。这个设计把崩溃损失限定在“自上次存盘以来的进度”，也就定义了玩家最熟悉的灾难词汇：<strong>回档</strong>。回档的本质，是内存里的世界与磁盘上的世界之间永远存在一段时间差；此后二十年的持久化演进，几乎都在想办法把这段时间差压得更短、或让它可以被精确重放。</p>
+
+<p>更麻烦的是，这段时间差本身就是一个可被利用的攻击面。定期存盘时代的经典漏洞模式是<strong>“制造回档”式复制</strong>：把一件贵重物品交易给同伙（同伙立刻下线触发存盘），随后想办法让自己所在的服务器崩溃或强制回档——自己的背包退回交易之前，而同伙的存档里已经有了那件物品，一件变两件。防御手段也随之演化：交易双方必须在<strong>同一个数据库事务</strong>里完成状态变更，跨服务器交易引入两阶段提交或中转“托管”角色，关键物品带全局唯一 ID 以便事后追查与销毁。第 3 章说“永远不要相信客户端”，持久化这条线则补上了下半句——<strong>也不要相信两次写盘之间的世界</strong>。世界经济的安全边界，最终是由存储的原子性划定的。</p>
+
+<h2 id="sec_eve">9.3 EVE：把整个宇宙押在一台数据库上</h2>
+
+<p>如果说分区分服的 MMO 可以把持久化压力切成许多小块，第 7 章讲过的 EVE Online 则选了最硬的路线：单一分片意味着<strong>全宇宙共用一个数据库</strong>。CCP 的工程师说得直白：“游戏里的一切都存在 SQL 数据库里，它是我们游戏的持久层。玩家从一个地点跳到另一个地点，是一次数据库事务；在市场买一件东西，也是一次数据库事务。”到 2005 年，新伊甸每秒产生约 1250 次数据库调用、一天超过六千万次，磁盘阵列的访问队列从毫秒级恶化到数秒，市场与跳跃全线卡顿。</p>
+
+<p>CCP 的解法在当年惊世骇俗：把数据库最热的表搬到 Texas Memory Systems 的 RamSan 固态存储上——2005 年先上 64GB 的 RamSan-400，I/O 瓶颈消失，性能提升约 40 倍，并发纪录应声而破；2009 年 Apocrypha 资料片前夕再购入 2TB 的 RamSan-500，把约 1.1TB 的<strong>整库</strong>搬上固态存储，此时距消费级 SSD 普及还有好几年。2011 年的整体升级又把数据库服务器内存从 128GB DDR2 提到 512GB DDR3，缓冲命中率从 97% 升到 99.7%。EVE 用真金白银证明了一件事：当你拒绝分服，数据库就是宇宙的心脏，你必须为它买最快的硬件——而每天雷打不动的停机维护窗口，正是这颗心脏做备份与变更的时间。</p>
+
+<aside class="callout note"><p class="callout-title">案例卡：Tranquility 的存储编年史</p><p>EVE 的 Tranquility 集群运行 Microsoft SQL Server 主备双机；2005 年引入 RamSan-400（64GB）消除 I/O 队列、性能提升约 40 倍，2009 年以 RamSan-500（2TB）实现全库固态化，2011 年升级内存/存储/光纤通道网络（2TB 非冗余 → 11.5TB 全冗余）。参考：<a href="https://www.eveonline.com/news/view/apocrypharrrrrdware" target="_blank" rel="noopener noreferrer">Apocrypharrrrrdware!（CCP 官方开发博客）</a>、<a href="https://singularity.ccpeveweb.com/ru/article/raldo3/a-history-of-eve-database-server-hardware" target="_blank" rel="noopener noreferrer">A History of EVE Database Server Hardware（CCP）</a>。</p></aside>
+
+<h2 id="sec_async">9.4 内存态与异步落库：中式 MMO 的工程定式</h2>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch12_state_pipeline.svg" alt="状态流水线：热数据 → 脏集 → 写队列 → 持久化存储"><figcaption>“内存态 + 异步落库”的工程定式可以抽象成一条流水线：玩家状态驻留内存 → 变更进入脏集 → 异步写队列顺序刷出 → 持久化存储接收批量写入。流水线让数据库不必挡在游戏主循环的路上，也把崩溃风险压缩到“内存里有但尚未刷出”的那一小段窗口。本书自制图。</figcaption></figure>
+
+<p>2000 年代中后期，中国 MMO 以海量同时在线著称，也把另一套持久化定式打磨成了行业常识：<strong>游戏进程持有权威内存态，数据库退居“最终事实源”</strong>。玩家上线时数据从 MySQL 加载进场景服务器内存，此后战斗、拾取、交易全部在内存中完成，落库交给异步流水线——热点数据先进缓存层（后来普遍是 Redis），变更经消息队列顺序写回 MySQL，高峰流量被队列削平，数据库不再挡在游戏主循环的路上。分库分表按玩家 ID 切分数据，敏感资产（充值、稀有道具）遵守“先写流水、再改余额”的铁律，配合版本号乐观锁防止并发覆盖——流水表既是审计线索，也是回档之后找回资产的最后凭据。</p>
+
+<p>这套架构还催生了一个西方 MMO 少见的工种：<strong>合服</strong>。分区分服加自然流失，意味着运营几年后必须把多个萎缩的服务器合并成一个，而合服本质上是一次高风险的数据迁移——角色重名要改名、排行榜要重排、拍卖行与公会资产要合并、玩家 ID 冲突要重映射。每一次合服公告背后，都是一支团队拿着迁移脚本对两套数据库做的外科手术。持久化在这里显露出它的另一面：它不只是技术问题，更是运营的地基。</p>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch17_ssd.jpg" alt="Samsung 980 PRO NVMe SSD" loading="lazy"><figcaption>事件溯源把“事件流”提升为一等公民，而事件流要被高频读写、并按可重放顺序写入持久化层——这种负载天然落在图里这种 NVMe SSD 上。EVE 在 2005 年用 64GB RamSan 换来 40 倍性能跃升，本质上也是同一种押注：当你拒绝分服，存储层的延迟就成了宇宙节奏的上限。摄影：D-Kuru，<a href="https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>。</figcaption></figure>
+
+<h2 id="sec_es">9.5 从快照到事件流：让回档变得可重放</h2>
+
+<p>无论存盘多频繁，“快照式”持久化都有一个理论上限：崩溃发生在两次存盘之间，中间的操作就永远丢了。2010 年代，事件溯源（Event Sourcing）思路进入游戏后端：不再只保存“玩家现在有多少金币”这个状态，而是把“获得 100 金币”“消耗一把剑”这样的<strong>事件流</strong>作为一等公民追加写入。状态成了事件流的推导结果——崩溃之后，从上一个快照出发重放事件，就能把世界精确恢复到宕机前一刻。回档从“不可挽回的灾难”变成“可控的恢复流程”，代价则是更复杂的幂等设计与更庞大的存储量。</p>
+
+<p>现代游戏后端往往三者并用：内存态负责“此刻”，快照负责“底账”，事件流负责“过程”。再往上，云时代把持久化进一步外包——托管数据库、对象存储与跨区复制让中小团队不必再自建 EVE 那样的存储军备，但权衡本身没有消失：写得越勤，世界越安全，数据库越痛苦；写得越懒，性能越好，回档越狠。每个项目仍要在这条线上找自己的位置。</p>
+
+<h2 id="sec_summary">9.6 世界的另一半</h2>
+
+<p>回看这条暗线：UO 用 fork() 快照证明了持续世界可以商业化，也用复制 bug 证明了没有事务的世界经济守不住；关系数据库带来了 ACID 与审计，却与游戏帧率天然错拍，逼出了定期存盘与回档；EVE 为单一分片押上了当年最激进的固态存储；中式 MMO 把“内存态 + 异步落库”打磨成海量在线的工程定式；事件溯源则让“过去”本身成为可重放的数据。同步与持久化，一个管“此刻”、一个管“明天”，合起来才是完整的游戏服务器——这也是为什么每一代架构师在画完同步链路图之后，都得回头补上那个不起眼、却决定成败的箭头：写盘。</p>
+
+<h2 id="sec_refs">9.7 本章史料</h2>
+<ul>
+<li><a href="https://www.raphkoster.com/games/snippets/a-uo-postmortem-of-sorts/" target="_blank" rel="noopener noreferrer">A UO postmortem of sorts（Raph Koster，UO 主设计师）</a></li>
+<li><a href="https://www.raphkoster.com/2017/09/24/ultima-online-is-twenty/" target="_blank" rel="noopener noreferrer">Ultima Online is twenty（Raph Koster）</a></li>
+<li><a href="https://www.eveonline.com/news/view/apocrypharrrrrdware" target="_blank" rel="noopener noreferrer">Apocrypharrrrrdware!（CCP 官方开发博客，2009，全库固态化）</a></li>
+<li><a href="https://singularity.ccpeveweb.com/ru/article/raldo3/a-history-of-eve-database-server-hardware" target="_blank" rel="noopener noreferrer">A History of EVE Database Server Hardware（CCP 官方）</a></li>
+<li><a href="https://www.information-age.com/queries-at-the-speed-of-light-25256" target="_blank" rel="noopener noreferrer">Queries at the speed of light（Information Age，EVE 数据库访谈）</a></li>
+<li><a href="https://gamedev.stackexchange.com/questions/2361/what-kind-of-databases-are-usually-used-in-an-mmorpg" target="_blank" rel="noopener noreferrer">What kind of databases are usually used in an MMORPG?（Game Development Stack Exchange）</a></li>
+</ul>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

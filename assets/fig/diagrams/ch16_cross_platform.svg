@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
+  <title id="title">跨平台统一账号与地区战斗服</title><desc id="desc">多个设备平台映射到统一账号和角色状态，再连接不同地区的实时战斗服。</desc>
+  <rect width="1100" height="600" fill="#f6f5ef"/>
+  <rect x="40" y="36" width="1020" height="528" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+  <text x="68" y="86" font-family="Consolas,monospace" font-size="20" font-weight="700" fill="#171715">跨平台统一账号 + 地区战斗服</text>
+  <text x="68" y="114" font-family="Consolas,monospace" font-size="13" fill="#7b7464">各设备身份汇入统一账号；实时玩法状态部署在玩家附近。</text>
+
+  <g font-family="Consolas,monospace" font-size="13" fill="#171715">
+    <g>
+      <rect x="100" y="170" width="120" height="60" rx="6" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+      <text x="160" y="200" text-anchor="middle" font-weight="700">iOS</text>
+      <text x="160" y="218" text-anchor="middle" font-size="11" fill="#7b7464">Apple ID</text>
+
+      <rect x="280" y="170" width="120" height="60" rx="6" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+      <text x="340" y="200" text-anchor="middle" font-weight="700">Android</text>
+      <text x="340" y="218" text-anchor="middle" font-size="11" fill="#7b7464">Google / 应用商店</text>
+
+      <rect x="460" y="170" width="120" height="60" rx="6" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+      <text x="520" y="200" text-anchor="middle" font-weight="700">PC</text>
+      <text x="520" y="218" text-anchor="middle" font-size="11" fill="#7b7464">Steam / Epic</text>
+
+      <rect x="640" y="170" width="120" height="60" rx="6" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+      <text x="700" y="200" text-anchor="middle" font-weight="700">PlayStation</text>
+      <text x="700" y="218" text-anchor="middle" font-size="11" fill="#7b7464">PSN</text>
+    </g>
+
+    <g stroke="#171715" stroke-width="2.5" fill="none">
+      <path d="M160 230v40" marker-end="url(#arrow3)"/>
+      <path d="M340 230v40" marker-end="url(#arrow3)"/>
+      <path d="M520 230v40" marker-end="url(#arrow3)"/>
+      <path d="M700 230v40" marker-end="url(#arrow3)"/>
+    </g>
+
+    <rect x="240" y="270" width="360" height="64" fill="#171715"/>
+    <text x="420" y="300" text-anchor="middle" fill="#fffdf6" font-weight="700" font-size="16">统一账号服务</text>
+    <text x="420" y="320" text-anchor="middle" fill="#d7d1c0" font-size="11">身份图谱 · 权益 · 购买历史 · 社交</text>
+
+    <g stroke="#171715" stroke-width="2.5" fill="none">
+      <path d="M420 334v40" marker-end="url(#arrow3)"/>
+    </g>
+
+    <rect x="240" y="374" width="360" height="50" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+    <text x="420" y="395" text-anchor="middle" font-weight="700" font-size="14">角色与库存数据库</text>
+    <text x="420" y="412" text-anchor="middle" font-size="11" fill="#7b7464">服务端持有进度的单一事实源</text>
+
+    <g stroke="#e2551b" stroke-width="3" fill="none">
+      <path d="M420 424v40" marker-end="url(#arrow3o)"/>
+    </g>
+
+    <rect x="120" y="464" width="180" height="58" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
+    <text x="210" y="488" text-anchor="middle" font-weight="700">北美战斗服</text>
+    <text x="210" y="506" text-anchor="middle" font-size="11">低延迟</text>
+
+    <rect x="350" y="464" width="180" height="58" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
+    <text x="440" y="488" text-anchor="middle" font-weight="700">欧洲战斗服</text>
+    <text x="440" y="506" text-anchor="middle" font-size="11">GDPR 数据区</text>
+
+    <rect x="580" y="464" width="180" height="58" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
+    <text x="670" y="488" text-anchor="middle" font-weight="700">亚洲战斗服</text>
+    <text x="670" y="506" text-anchor="middle" font-size="11">中国 / 韩国 / 日本</text>
+  </g>
+
+  <defs>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#171715"/></marker>
+    <marker id="arrow3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#e2551b"/></marker>
+  </defs>
+</svg>

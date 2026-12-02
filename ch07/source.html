@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第7章 分区分服与单一宇宙：从《网络创世纪》《魔兽世界》到 EVE | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch07" data-ch-num="7">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第7章 分区分服与单一宇宙：从《网络创世纪》《魔兽世界》到 EVE</h1>
+<article class="source-text content-text">
+<blockquote>
+<p><em>“当世界大到装不下所有人，工程师的第一反应不是造更大的世界，而是复制出许多个一样的世界。”</em></p>
+</blockquote>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch07_shards_instances.svg" alt="分服与副本"><figcaption>MMO 承载规模的第一套答案：复制多个完整世界（realm/shard），再在世界内部动态生成副本实例。本书自制图。</figcaption></figure>
+<aside class="callout note"><p class="callout-title">案例卡：《魔兽世界》Realm 与 Instance</p><p>《魔兽世界》的 realm 概念让玩家绑定到具体服务器世界；副本则为小队生成隔离实例，解决公共世界资源争夺和负载控制。Blizzard 官方支持文档长期围绕 realm、character transfer、instance 等概念组织玩家体验。参考：<a href="https://us.battle.net/support/en/article/10042" target="_blank" rel="noopener noreferrer">Blizzard Support - Character Transfer Information</a>。</p></aside>
+
+<p>第 2 章讨论了持续世界，第 4、5 章讨论了同步与延迟。现在问题升级了：当成千上万人进入同一款游戏时，单个世界实例能否承载全部玩家？早期 MMORPG 的常见答案是分区分服。沿着《网络创世纪》《无尽的任务》《魔兽世界》的演进，而它的对立面，则是以 EVE Online 为代表的单一分片路线——让玩家共享同一套经济与社会空间。本章将分区分服与单一宇宙放在一起，看持续世界如何在容量扩展、运营成本与宇宙统一性之间作选择。</p>
+
+<h2 id="sec_ceiling">7.1 单服的天花板：为什么必须分服</h2>
+
+<p>MMORPG 的野望是“大量玩家同处一个持续世界”。但单台服务器在几个维度上都有硬上限：把所有玩家塞进一个进程，CPU 要模拟每个人的移动、技能、怪物 AI；内存要装下整个世界的实体状态；网络要广播每个人的变化；数据库要承受持续的写入。任一瓶颈都会拖垮全局，而且世界状态只会越滚越大，单进程难以水平扩展。</p>
+
+<p>最朴素的突破办法，不是造一台更强的机器（纵向扩容迟早到顶），而是横向拆分：不再追求“一个世界装下所有人”，而是复制出多个平行世界，每个装一部分人。这就是分区分服。它的代价是肉眼可见的——世界被切碎了。不同服的玩家彼此隔离，不能同处、不能交易、不能组队；你的好友若选了另一个服，你们就不在同一个宇宙里。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：《网络创世纪 Ultima Online》（1997）</p><p>Origin/EA 在 Richard Garriott 主导下推出的《网络创世纪》，是图形化 MMORPG 的先行者。它用 shard——源自世界观中破碎宝石形成平行世界的设定——命名独立服务器世界。玩家登录某个 shard，便进入一份独立世界状态。此后，按独立服务器世界分流人口成为 MMORPG 的常见做法，shard 也逐渐成为行业术语。</p></aside>
+
+<h2 id="sec_mirror">7.2 shard 与 realm：世界镜像架构</h2>
+
+<p>分区分服的核心思想可以浓缩成四个字：世界镜像。每个服都跑一份完整、相同的世界——同样的地图、同样的规则、同样的 NPC，区别只在于里面的玩家是谁、各自的进度如何。这种“镜像”让每个服成为自包含的独立单元：部署、扩容、故障隔离都很清晰，坏一个服不影响其他服。</p>
+
+<p>不同游戏给逻辑世界起了不同名字。《网络创世纪》使用 shard，《魔兽世界》使用 realm。传统模型中，角色和部分世界状态绑定到具体 realm，转服需要迁移角色数据；但好友、账号、匹配与部分经济功能后来可以跨 realm。shard、realm、物理服务器和运营“大区”并不总是一一对应，本章讨论的是它们共同指向的逻辑隔离边界。</p>
+
+<h2 id="sec_capacity">7.3 承载上限与分线</h2>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch07_wow_blade.jpg" alt="魔兽世界退役服务器刀片" loading="lazy"><figcaption>一块标有《魔兽世界》realm 名称的退役服务器刀片（HP ProLiant BL25p）。Blizzard 曾拍卖此类硬件做慈善。它是早期 MMO 依赖实体机群承载逻辑世界的实物见证，但一个 realm 的全部服务并不必然只运行在单块刀片上。摄影：Ivan Bandura，<a href="https://commons.wikimedia.org/wiki/File:Azuremyst_EU_retired_WoW_server_blade_(6846112839).jpg" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>。</figcaption></figure>
+
+<p>单个逻辑世界的承载上限受多项瓶颈共同约束：同一区域的兴趣区域（AOI）同步量、怪物与脚本的 CPU 开销、世界状态占用的内存，以及数据库写入吞吐。当大量玩家彼此可见时，潜在同步关系可能接近平方增长。运营上因此常把热门地图进一步拆成线路、层或实例，在扩大容量的同时尽量保留逻辑社区。</p>
+
+<p>新区爆满、老服冷清，是人口分布不均的典型症状。当在线峰值逼近上限，开新服可以迅速分流，却也可能稀释旧服人口。开服数量、开放时机与后续合服因此不仅是容量问题，也会长期改变社交和经济生态。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：《天堂 Lineage》（1998）与《无尽的任务 EverQuest》（1999）</p><p>NCsoft 的《天堂》在韩国取得空前的商业成功，证明了分服模式在东亚海量玩家市场下的可扩展性，也逼出了最早的一批“分区运营”经验：如何按地区、按版本开服，如何应对瞬时涌入。次年索尼发行的《无尽的任务》（由 Verant Interactive 开发）则以多个“世界服务器（world server）”并行的方式承载玩家，把“一个世界 = 一份独立服务器”的架构进一步标准化。至此，分服不再是某个游戏的权宜之计，而成了品类共识。</p></aside>
+
+<h2 id="sec_instance">7.4 副本实例化（instancing）：给小队一个专属世界</h2>
+
+<p>公共世界有个老问题：所有人抢同一批怪、同一件掉落，体验极差。副本实例化是漂亮的化解：当一支小队进入副本，服务器为他们动态生成一份专属的世界实例，里面只有你们和对应的怪物，与公开世界完全隔离。动机有两个：一是避免争夺，每人都有一份独立资源；二是控制负载，把一群人从繁忙的公共区域移入独立实例，既降低大世界压力，又便于按实例分配服务器资源。</p>
+
+<p>《魔兽世界》（2004）进一步普及了实例化内容：地下城、团队副本与战场都可以为特定队伍或参战者创建独立实例。它与分服都利用隔离来控制交互范围和负载，但生命周期与目的不同：realm 是长期存在的逻辑世界边界，副本通常是按玩法临时创建的场景。</p>
+
+<h2 id="sec_crossmerge">7.5 跨服与合服的运营难题</h2>
+
+<p>分服解决了容量，却切碎了世界。人口衰减后，运营方可以合服，把多个服的玩家与数据并入同一世界；但重名、公会关系、领地和经济价格都会发生冲突。跨服则尝试只在副本、战场或匹配中临时打通边界，避免一次性搬迁全部状态。</p>
+
+<p>这两种补救在 2010 年代进一步演变成 Connected Realms、Cross-Realm Zones、Layering 与 Megaserver。它们不再把“服务器世界”视为不可改变的整块边界，而是分别重组地图、社交、经济和身份。第 11 章将沿这条历史线展开。</p>
+
+<h2 id="sec_asia">7.6 东方的海量：亚洲 MMO 与私服镜像</h2>
+
+<p>分区分服的故事若只讲《网络创世纪》《无尽的任务》和《魔兽世界》，就漏掉了它真正被推到极限的地方。1998 年 NCsoft 的《天堂》（Lineage）借着韩国 PC 房（网吧）文化的爆发成为国民游戏，最早证明了“按地区、按批次开服”可以承接一个国家级的玩家洪峰。而把这套模式推向海量的，是 2001 年 9 月 28 日在中国公测的《热血传奇》：盛大以 30 万美元代理韩国 Wemade/Actoz 的《热血传奇》（Legend of Mir 2），一年后同时在线突破 65 万，注册用户约 4000 万——而当时全国网民总数才 5000 多万。承接这种规模的不是更大的世界，而是更多的世界：中式运营把分服组织成“大区——服”两级结构，登录器里长长的服务器列表本身就成了产品的一部分，新区开服是拉新手段，服务器名是玩家的身份记忆。</p>
+
+<p>2002 年 9 月，一次意外把分服架构的另一面暴露在阳光下：《热血传奇》位于意大利的欧洲服务器端程序泄露并流入中国，随后新版源代码再度外泄。半年之内，全国冒出超过 500 家私服——网吧老板在自己的机器上架起完整的传奇世界，玩家交上网费即可畅玩。私服现象在商业上是盗版灾难，在架构史上却是一面意外的镜子：它证明了“一个世界”已经被工程化为<strong>一份可以拷贝运行的服务器程序加一份数据库</strong>，镜像世界的复制成本低到一台网吧服务器就能承受。私服生态甚至反哺了行业——第一代中国服务端程序员里，不少人正是通过阅读和魔改泄露的传奇服务端（及其衍生的开源实现）入的行。</p>
+
+<p>分服模式与商业模式的耦合在 2005—2006 年迎来转折。2005 年 11 月，盛大宣布《热血传奇》永久免费转向道具收费；2006 年 4 月公测的《征途》把“免费 + 道具收费”做成了完整方法论，同年 11 月以 68 万同时在线超过《传奇》保持多年的纪录，2008 年 4 月更是突破 210 万。免费模式改变的不只是收入曲线，也改变了服务器的负载画像：进入门槛归零意味着注册与涌入的峰值远比点卡时代陡峭，开服节奏从“容量驱动”变成“运营驱动”——滚服、快速开新区、再靠合服回收人口，成为中式 MMO 特有的服务器生命周期管理术。第 9 章将会看到，这套打法在数据层沉淀为“内存态 + 异步落库 + 合服迁移”的工程定式。</p>
+
+<aside class="callout note"><p class="callout-title">案例卡：传奇私服的半年五百服</p><p>2002 年 9 月《热血传奇》意大利服务器端程序泄露流入中国，10 月民间汉化完成、私服扩散至全国，至 2003 年初运营中的私服已超过 500 家，直接冲击官服在线与点卡销售，并引发盛大与韩方旷日持久的版权纠纷。参考：<a href="https://games.sina.com.cn/diaocha/jishi.shtml" target="_blank" rel="noopener noreferrer">传奇大事记（新浪游戏）</a>、<a href="https://www.gcores.com/articles/134672" target="_blank" rel="noopener noreferrer">谁是真《传奇》？一场横跨20年的IP争夺战（机核）</a>。</p></aside>
+
+<h2 id="sec_eve_single_shard">7.7 EVE 的单一宇宙：节点切分与实体迁移</h2>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch08_single_shard_tidi.svg" alt="单一宇宙与时间膨胀"><figcaption>EVE 的单一宇宙不是单进程神话，而是多节点空间切分；热点星系超载时，TiDi 用放慢模拟换一致性。本书自制图。</figcaption></figure>
+<aside class="callout note"><p class="callout-title">案例卡：EVE Time Dilation</p><p>CCP 的官方资料将 Time Dilation 描述为在服务器负载过高时放慢某系统中的模拟时间，让大规模舰队战尽量保持一致而不是直接崩溃。它是“宁可慢，也不分裂世界”的经典案例。参考：<a href="https://www.eveonline.com/news/view/introducing-time-dilation-tidi" target="_blank" rel="noopener noreferrer">EVE Online - Introducing Time Dilation</a>。</p></aside>
+
+<h3 id="sec_ambition">单一宇宙的野心</h3>
+
+<p>分服用多个世界镜像承载人口；单一分片（single shard）则让同一服务中的玩家共享一套宇宙状态，不按传统 realm 复制平行世界。EVE Online 的 Tranquility 是这一理念的代表：国际服玩家共享经济、政治与战争历史。这里的“全球”需要加限定——中国大陆曾长期运行独立的 Serenity 服务器，因此不能把所有地区玩家都算进同一个实例。</p>
+
+<p>统一市场、跨时区人口和可持续改变的政治版图，是单一分片的独特价值。代价是逻辑上的一个世界必须由许多进程与节点共同承载，并持续处理热点分配、跨节点边界协调以及全局数据同步；这些问题在镜像分服中更容易被隔离。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：EVE Online 的 Tranquility（2003）</p><p>冰岛公司 CCP 在 2003 年上线 EVE，从一开始就把“单一分片”写进基因：所有玩家共享一个名为 Tranquility 的唯一宇宙。这不是营销话术，而是真实的架构选择——一份权威世界状态由一个服务器集群承载，玩家之间不存在服间墙。EVE 因此长出了教科书级的玩家驱动社会：间谍、阴谋、史诗战役，全都发生在同一本账上。单一宇宙，是 EVE 一切戏剧性的底层前提。</p></aside>
+
+<h3 id="sec_partition">用节点切分空间</h3>
+
+<p>一个进程装不下整个宇宙，但“一个宇宙”不等于“一个进程”。解法仍是切分，只是这次切的是空间：把世界按星系、按区域划分，分配给不同的服务器节点（sol node）去分担模拟。每个节点负责其辖区内所有实体的移动、战斗与交互；节点越多，可承载的总实体越多，宇宙得以横向扩展。</p>
+
+<p>空间切分让“一个逻辑宇宙”可以由多个节点承载。切得太粗，热门星系会压垮单个节点；切得太细，跨节点通信与所有权转移会增加。EVE 的星系跳跃、Second Life 的 region 边界和《激战2》的地图实例都体现了底层分区，但它们的玩家体验并不相同：有的发生显式场景切换，有的追求连续越界，不能都概括为“无缝迁移”。</p>
+
+<h3 id="sec_handoff">跨节点的实体迁移</h3>
+
+<p>空间切分带来一个必答题：当玩家或场景状态跨越节点边界时，位置、货物、战斗状态等数据如何从一个所有者转移到另一个所有者？这类过程可概括为所有权移交（handoff）。产品可能追求无感迁移，也可能采用明确的加载或场景切换；无论表现如何，服务端都要避免重复拥有和状态丢失。</p>
+
+<p>迁移的难点在所有权边界：源节点要停止推进实体，目标节点要取得完整且版本一致的状态，失败时还要能恢复或重试。EVE 穿越星门可理解为一次受控的场景与会话转移，但公开资料不足以证明其实现一定采用某种“原子所有权移交”协议。这里应把它视为通用架构问题，而不是对 EVE 内部细节的断言。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：Second Life 的 region 与《激战2》的 Megaserver（2003 / 2014）</p><p>Second Life 把世界切成多个 region，并处理玩家跨 region 移动；《激战2》的 Megaserver 则把不同世界服务器的玩家动态安排到地图实例，以改善地图人口。两者都在隐藏部分底层部署边界，但前者偏向空间区域衔接，后者偏向实例选择与人口撮合，不能视为同一种迁移机制。</p></aside>
+
+<h2 id="sec_tidi">7.8 时间膨胀与失败模式</h2>
+
+<h3 id="sec_tidi_detail">大战的一致性危机与时间膨胀</h3>
+
+<p>大规模舰队战会制造极端热点。当大量飞船挤进同一个星系，负责该区域的节点可能无法按真实时间处理全部模拟任务，表现为命令积压、响应延迟，严重时局部节点故障或相关状态需要恢复；这不等于整个单一分片必然回滚。</p>
+
+<p>EVE 的答案之一是时间膨胀（TiDi，Time Dilation）：当某星系模拟负载过高，服务器降低该区域的模拟时间速度，最低可到正常速度的 10%。战斗、移动和技能计时随模拟时钟一起放慢，使节点获得更多现实时间处理每个游戏时刻。TiDi 能缓解负载，却不能保证永不崩溃。2014 年 B-R5RB 战役在高负载与 TiDi 下持续约 21 小时，成为“以慢换取可处理性”的著名案例。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：Bloodbath of B-R5RB（2014）</p><p>这场 EVE 史诗战役因一方漏缴星系主权费用而引爆，最终数千名玩家、数千艘舰船卷入同一场战斗，单星系实体规模突破服务器实时模拟的极限。TiDi 启动，把游戏时间拉伸到真实时间的极小比例，战斗以“近乎定格”的慢动作持续了近一天。尽管体验诡异，但整个世界一致地存活下来、没有崩溃、没有分片丢失——这正是 TiDi 设计初衷的极端印证：宁可慢，不停摆；宁可拉长时间，不毁掉一致性。</p></aside>
+
+<h3 id="sec_failure">失败模式</h3>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch08_eve_battle1.jpg" alt="EVE B-R5RB 战役：泰坦散布在力场中" loading="lazy"><figcaption>EVE B-R5RB 战役实况（2014）：大量舰船集中到同一星系，触发高负载与 TiDi。截图来源：<a href="https://evepics.wordpress.com/2014/02/03/images-from-b-rrb5/" target="_blank" rel="noopener noreferrer">EVE Online Pictures</a>。</figcaption></figure>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch08_eve_wreck.jpg" alt="EVE 泰坦残骸" loading="lazy"><figcaption>战役后设置的 Titanomachy 纪念地点，记录 B-R5RB 的泰坦损失。图片来源：<a href="https://www.eveonline.com/news/view/the-bloodbath-of-b-r5rb" target="_blank" rel="noopener noreferrer">CCP/EVE Online</a>。</figcaption></figure>
+<figure class="table-figure"><figcaption>表 7-1　无缝世界跨区迁移与热点故障对照</figcaption>
+<table><thead><tr><th>故障</th><th>表现</th><th>根因</th><th>缓解</th></tr></thead><tbody><tr><td>迁移重影</td><td>同一玩家出现两份</td><td>源节点和目标节点同时拥有实体</td><td>所有权转移协议、版本号</td></tr><tr><td>边界丢状态</td><td>过图后 Buff/队伍异常</td><td>迁移快照不完整</td><td>迁移清单和校验</td></tr><tr><td>热点雪崩</td><td>大战区域卡死</td><td>单节点模拟超载</td><td>预分配、限流、TiDi</td></tr><tr><td>局部回滚污染全局</td><td>经济或击杀记录错乱</td><td>局部事件已同步到全局</td><td>事件确认边界、补偿日志</td></tr></tbody></table></figure>
+
+<h2 id="sec_tradeoff">7.9 无缝与分服的取舍</h2>
+
+<p>走到这里，两条规模化路线清晰地摆在面前。分服路线（7.1—7.6 节）：平行镜像、各自独立，容量易扩展、故障隔离好，但切碎了世界与社会，要靠跨服、合服局部修补。无缝单一宇宙路线（7.7—7.8 节）：世界统一、社会连续，体验最优，但热点星系难扛、一致性代价高，需要 TiDi 兜底。核心权衡一句话概括：分服用“世界的割裂”换“简单与容量”；无缝用“分布式复杂度与一致性风险”换“统一的体验”。</p>
+
+<p>现实中两者并非非此即彼。跨服区域、动态分片（dynamic sharding）与大区服（Megaserver）都试图弱化固定服务器边界，但大多数全球发行游戏仍按实时区域或数据域拆分，并未默认采用 EVE 式单一宇宙。全球账号、全球资产、跨区社交与跨洲实时世界各有不同的数据边界，真正全球化是定义区域边界而非消灭区域。</p>
+
+<h2 id="sec_summary">7.10 总结</h2>
+
+<p>这一章把持续世界规模化的两条相反路线走了一遍：</p>
+<ul>
+<li><strong>分区分服与物理天花板</strong>：单服受 AOI 广播、CPU、内存与数据库共同约束；shard（《网络创世纪》）与 realm（《魔兽世界》）用独立逻辑世界和副本实例化分流承载上限，但割裂了社交与经济；亚洲市场进一步把分服与免费模式推进为大区滚服与高频合服。</li>
+<li><strong>单一分片与空间切分</strong>：EVE Online 的 Tranquility 让同一服务的玩家共享统一宇宙与经济（不包括独立地区服务器），底层按星系把模拟负载切分给多台节点。</li>
+<li><strong>实体迁移与时间膨胀</strong>：跨节点转移状态必须处理所有权移交的版本与一致性；单星系极端热点超载时，TiDi 把模拟降到最低 10%，以“慢动作”换取世界不崩溃。</li>
+<li><strong>两条路线的取舍</strong>：分服用世界割裂换简单与容量，无缝单一宇宙以分布式复杂度换统一体验；现代方案多在底层切分、上层再借助跨服与分层重塑统一感。</li>
+</ul>
+<p>无论是切出平行镜像，还是在同一分片内跨越多个节点，接下来都绕不开同一个内部问题：服务器不能把整个世界发给每个玩家。下一章进入兴趣区域（AOI），讨论如何计算每个玩家应接收的状态。</p>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

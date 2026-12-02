@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第2章 MUD 与文字世界：第一代在线服务器 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch02" data-ch-num="2">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第2章 MUD 与文字世界：第一代在线服务器</h1>
+<article class="source-text content-text">
+<blockquote>
+<p><em>“MUD 的关键变化，是让服务器不只承载一局交互，而是长期维护一个多人共享的世界。”</em></p>
+</blockquote>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch02_mud_loop.svg" alt="MUD 主循环"><figcaption>MUD 把服务器从“一局裁判”变成“不停运转的文字世界”：命令解析、房间状态、世界逻辑帧构成最早的在线世界循环。本书自制图。</figcaption></figure>
+<aside class="callout note"><p class="callout-title">案例卡：MUD1</p><p>Richard Bartle 对 MUD 的历史回顾记录了 Essex 大学 MUD1 的诞生：多人同时进入一个由服务器维护的文字世界。这个案例是 MMO 服务器的源头之一：服务器不再只是对战裁判，而是持续世界本身。参考：<a href="https://mud.co.uk/richard/mud.htm" target="_blank" rel="noopener noreferrer">Richard Bartle - MUD</a>。</p></aside>
+
+<p>第 1 章里，服务器扮演的是“裁判”的角色：一局对战开始，它主持公平；对战结束，它的使命也就完了。但总有一种冲动不满足于此——玩家想要的是一个“一直在那儿”的地方，哪怕你下线，里面的太阳照常升起、商店照常营业、别的冒险者照常出没。这个冲动，催生了多人在线游戏真正的祖先：MUD。本章我们就看清楚，当服务器从“裁判一场对战”变成“托管一个世界”，它到底要承担哪些全新的职责。</p>
+
+<h2 id="sec_birth">2.1 从对战到世界：MUD 的诞生</h2>
+
+<p>1978 年，英国 Essex 大学的 Roy Trubshaw 在 DEC PDP-10 上开始编写一个程序，后来由 Richard Bartle 接手扩展，这就是 <strong>MUD1</strong>。MUD 最初是 Multi-User Dungeon 的缩写；MUD1 被广泛视为最早的 MUD，也是多人文字虚拟世界的重要起点。玩家输入“look”查看房间，输入“north”移动到相邻地点，并可能在那里遇见其他玩家。</p>
+
+<p>MUD 与第 1 章对战游戏的根本区别，在于“持续性”。《毁灭战士》的一局打完了就散了，世界随之消失；而 MUD 的世界没有“一局”的概念，它 7×24 小时运行在服务器上。你退出时，怪物继续游荡，商店继续开门，你的好友仍在里面聊天打怪。你的离线，丝毫不影响世界的运转。<strong>服务器不再服务于“一局”，而是服务于“一个一直存在的世界”</strong>——这是 MMO 精神起点的真正含义。</p>
+
+<p>玩家通过 telnet 客户端连入，屏幕上只有纯文字：一段房间描述，加一行命令提示。服务器在 TCP 连接之上几乎直接读写文本行，没有复杂的二进制协议。正是这种极简，让 MUD 在带宽以比特计的时代也能支撑多人同时在线。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：Essex 大学的 PDP-10</p><p>MUD1 诞生在大学机房的大型机上，并非商业产品。但它证明了关键的一点：只要服务器一直开着，一群人就可以共享一个“活着”的世界。这个想法后来从校园走向商业——1985 年的《Island of Kesmai》登陆 CompuServe，按连接时长计费，是世界上最早商业化运营的多人在线游戏之一，说明“持续世界”本身就是可以卖钱的服务。</p></aside>
+
+<h2 id="sec_tick">2.2 一个持久世界如何运转：主循环与逻辑帧</h2>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch02_pdp10.jpg" alt="DEC PDP-10 大型机" loading="lazy"><figcaption>DEC PDP-10 大型机（Living Computer Museum 馆藏）。MUD1 诞生在 Essex 大学的 PDP-10 环境中，这类分时大型机为早期多人文字世界提供了持续运行与远程接入能力。摄影：Joe Mabel，<a href="https://commons.wikimedia.org/wiki/File:LCM_-_DEC_PDP-10_-_01.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>。</figcaption></figure>
+
+<p>那么一个“永远在运转”的世界，服务器内部到底怎么动起来？答案是一个无限循环，我们称之为 <strong>游戏主循环（game loop）</strong>，在 MUD 时代常被叫作 <strong>逻辑帧（tick）</strong> 或 <strong>心跳（heartbeat）</strong>。服务器启动后，就一拍一拍地反复执行：更新世界状态 → 处理待办 → 把变化广播给相关玩家 → 睡到下一拍。世界不是被“谁触发”才动的，而是被这个节拍器持续推着动。</p>
+
+<p>逻辑帧的频率影响世界更新的时间粒度。拍子太慢，怪物与战斗响应拖沓；拍子太快，则增加 CPU 开销。早期 MUD 的部分世界更新可以按数秒节奏执行，而玩家命令未必都要等待同一种逻辑帧。关键在于服务器集中推进权威状态；客户端收到消息的时间仍会因网络延迟不同，不能说所有玩家严格共享同一个“现在”。</p>
+
+<p>逻辑帧驱动的不仅是玩家，还有整个世界里的“非玩家”。怪物每隔若干拍按简单规则移动、攻击；商店按时刷新货物；陷阱按时重置。正是这些由逻辑帧持续推进的 NPC 行为，让一个没有渲染画面的文字世界，显得生机勃勃而非死水一潭。</p>
+
+<aside class="callout warning"><p class="callout-title">单线程下的逻辑帧阻塞</p><p>早期 MUD 多是单进程、单线程，一条主线程串行处理“所有玩家命令 + 整世界更新”。这意味着：一个逻辑帧里若做了重活（比如遍历全地图计算每个房间），就会拖慢接下来所有玩家的响应。今天我们用分线、异步、协程来解决，但“一拍之内别卡住所有人”的戒律，正是从 MUD 时代传下来的。</p></aside>
+
+<h2 id="sec_rooms">2.3 房间图与命令解析：文字世界的骨架</h2>
+
+<p>文字世界怎么描述空间？MUD 给出的答案朴素而通用：把世界切成一块块 <strong>“房间（room）”</strong>，房间之间有 <strong>“出口（exit）”</strong> 指向相邻房间，整体构成一张有向图——这就是 <strong>房间图模型（rooms graph）</strong>。你输入 “north”，服务器查这张图，找到当前房间 north 出口连到的下一个房间，把新房间描述发回，你的状态（所在房间）随之改变。城镇、飞船、地下城，本质上都是不同内容的节点加不同规则的出口，结构本身是通用的。</p>
+
+<p>玩家与世界的全部交互，靠一个 <strong>命令解析器（command parser）</strong> 完成。你敲的一行文字，被按空格拆成“动词 + 宾语”：“kill orc” 是攻击哥布林，“get sword” 是捡剑，“say hello” 是说话。解析器把这句话映射到对应的动作函数，再落到世界状态上。可以说，命令解析器是文字世界唯一的“输入接口”，相当于后来图形游戏里手柄按键的语义层。</p>
+
+<p>这套“图 + 文本命令”的骨架极省带宽、极易扩展。今天游戏里的场景图、行为树、乃至你打的每一条聊天指令，都能看到它的影子。</p>
+
+<aside class="callout note"><p class="callout-title">命令解析是最早的 NLP 难题</p><p>别小看“把一句话变成动作”。玩家会省略宾语（“kill” 打最近的怪）、用同义词（“attack” 也是 “kill”）、写出有歧义的句子。MUD 的解析器是最早被迫处理自然语言模糊性的系统之一，它为后来的意图识别与对话系统埋下了伏笔。</p></aside>
+
+<h2 id="sec_persist">2.4 玩家持久化：MMO 的新问题</h2>
+
+<p>单机游戏早已有存档机制，“下次能读回来”不是 MMO 的发明。持久在线世界增加的难度在于：状态由服务端长期维护，要处理多玩家并发修改、进程崩溃恢复、版本迁移与恶意请求。它不可能保证任何瞬间都绝不丢失，而要明确保存周期、恢复点和权威写入边界。这些要求构成了<strong>玩家持久化</strong>区别于普通单机存档的工程重点。</p>
+
+<p>MUD 把玩家数据存盘到磁盘——最早是纯文本文件，后来演进为数据库。典型流程是：登录时把角色从磁盘读入内存，游玩时修改内存里的状态，下线（或定时）再把状态写回磁盘。听起来简单，却立刻引出一堆工程麻烦：多人同时读写同一份数据会冲突；频繁存盘拖慢性能；服务器崩溃后如何不让玩家“回档”或“丢钱”。一个被千万人信任的“世界”，最怕的就是数据错乱。</p>
+
+<p>MUD 还让长期身份成为核心：玩家角色的等级、物品与所在世界需要跨会话保存。后来商业在线游戏进一步发展出<strong>账号（account）与角色（character）分离</strong>的常见模型，一个登录账号可以拥有多个世界化身。并非所有早期 MUD 都采用今天这套账号结构，但“服务端长期管理玩家身份与角色状态”的问题由此凸显。</p>
+
+<h2 id="sec_legacy">2.5 从文字到图形：MUD 的遗产</h2>
+
+<p>文字只是表现层之一。1991 年登陆 AOL 的《无冬之夜》是早期商业图形在线角色扮演游戏的重要案例；1996 年的《Meridian 59》则推动了 3D 图形 MMORPG 的商业化。图形界面改变了输入与空间表现，但服务器主循环、共享世界状态、玩家持久化等问题仍被继承并继续演化，不能简单理解为把 MUD 架构原封不动搬进 3D 游戏。</p>
+
+<p>更要紧的是设计范式的影响。<strong>1991 年，由哥本哈根大学计算机科学系团队开发的 DikuMUD 正式开放并广泛传播</strong>，成为战斗型 MUD 的重要代码模板（其向图形 MMORPG 的继承脉络见下方案例卡）。<strong>1989 年诞生的 LPMud</strong> 则以 LPC 语言让拥有开发权限的 <em>wizard</em> 编写房间、物品与规则，并通过 driver 与 mudlib 的分层将运行时和世界逻辑分离。它可视为可编程在线世界以及“引擎—脚本内容”架构的早期代表，但不宜直接等同于今天的玩家模组生态。</p>
+
+<p>Richard Bartle 提出的<strong>玩家分类（Bartle Taxonomy）</strong>将 MUD 玩家概括为四类——<strong>成就者（Achiever）</strong>、<strong>探索者（Explorer）</strong>、<strong>社交者（Socializer）</strong>与<strong>杀手（Killer）</strong>。这不是对所有玩家的固定人格诊断，而是一套分析参与动机及其相互影响的模型；它说明持续世界需要同时容纳成长、探索、社交与竞争等不同诉求。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：DikuMUD 的血脉</p><p>许多战斗型 MUD 与商业 MMORPG 的设计谱系都能追溯到 DikuMUD。它没有发明职业、技能、装备和属性，却把这些既有机制组合成一套易于复用的代码模板，并经由 EverQuest 等图形 MMORPG 延续下来。当你在《魔兽世界》里选择职业、学习技能、获取装备时，所接触的正是这条设计传统在后来作品中的演化形态。</p></aside>
+
+<h2 id="sec_summary">2.6 总结</h2>
+
+<p>这一章，服务器从承载一局对战，扩展为长期托管共享世界。MUD1 自 1978 年开始发展，并集中呈现了多项后来在线世界继续面对的基础问题：</p>
+<ul>
+<li><strong>持久世界</strong>：玩家下线，世界照常运转，这是“世界”区别于“对局”的根本。</li>
+<li><strong>主循环 / 逻辑帧</strong>：服务器持续处理命令和定时更新，以统一的权威状态推进世界。</li>
+<li><strong>房间图</strong>：用互联的房间节点描述空间，是场景图的前身。</li>
+<li><strong>命令解析</strong>：把玩家文字变成动作，是文字世界唯一的输入接口。</li>
+<li><strong>玩家持久化</strong>：角色身份与进度跨会话保存，服务器开始长期管理玩家在世界中的状态。</li>
+</ul>
+
+<p>MUD 已经让服务器集中维护世界状态，但当时的客户端主要负责收发文字，几乎不参与世界模拟，因此“由谁裁决”还不是一个突出的架构问题。进入图形化联机时代后，客户端开始预测移动、渲染战斗并保存局部状态；一旦各端计算结果不一致，系统就必须明确谁拥有最终解释权。第 3 章将由此进入<strong>权威服务器</strong>：服务器保存可信状态、验证客户端输入，并向所有玩家下发裁决结果。</p>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

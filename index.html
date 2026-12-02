@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>游戏服务器发展史</title>
+<link rel="icon" href="assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="assets/index.css?v=20261202-history16">
+</head>
+<body data-page="home">
+<div id="header-mount"></div>
+
+<main class="main book-home">
+<section class="book-cover" aria-label="封面">
+  <div class="book-cover-kicker">History of Game Servers</div>
+  <h1>游戏服务器发展史</h1>
+  <p>从实验室与街机、MUD 文字世界、权威服务器，到同步路线、延迟战争与反作弊攻防，再到 MMORPG 分服与单一宇宙、AOI、持久化、在线平台与 Megaserver，最后走向全球网络、百人战场、掌上世界、云游戏与现代服务器编排——一部在线游戏服务器架构的演进史。</p>
+  <div class="book-cover-meta">
+    <span>1958—2024</span>
+    <span>十六章</span>
+    <span>四部分</span>
+    <span>技术史</span>
+  </div>
+  <a class="book-start" href="preface/source.html">从序言开始</a>
+</section>
+
+<section class="book-preface" aria-label="前言">
+  <p>本书围绕一条主线回答“在线游戏服务器架构如何一步步演进出今天的样子”：<strong>算力与权威放在哪里</strong>，以及<strong>一个世界多大、怎样切分</strong>。从街机与 MUD 到权威回路与反作弊，从分区分服、EVE、AOI 与持久化到在线平台与 Megaserver，再到全球中继、百人战场、移动跨端、云游戏与容器编排，每一次演进都是新约束下的重新取舍。状态建模、时间、效果管线、战斗、AI、领域规则、随机、回放与规则测试这些玩法规则内部实现，不在本书讨论范围内。</p>
+</section>
+
+<section class="book-timeline" aria-labelledby="timeline-heading">
+  <div class="timeline-heading-row">
+    <h2 id="timeline-heading">演进时间轴</h2>
+    <span>从本地机器到云端 GPU</span>
+  </div>
+  <ol id="timeline-list" class="timeline-list"></ol>
+</section>
+
+<section class="book-toc" id="chapters-mount" aria-label="目录">
+  <h2>目录</h2>
+  <div id="chapters-list"></div>
+</section>
+
+<section class="book-appendix" aria-label="附录">
+  <h2>附录</h2>
+  <ul class="appendix-list">
+    <li><a href="preface/source.html">序言</a></li>
+    <li><a href="epilogue/source.html">结语</a></li>
+    <li><a href="glossary/source.html">术语表</a></li>
+    <li><a href="colophon/source.html">后记</a></li>
+  </ul>
+</section>
+</main>
+
+<script type="application/json" id="overview-data">
+{
+  "ch01": {
+    "period": "1958—1996",
+    "milestone": "Tennis for Two · 街机 · LAN · 《毁灭战士》"
+  },
+  "ch02": {
+    "period": "1978—1996",
+    "milestone": "MUD1 · LPMud · DikuMUD"
+  },
+  "ch03": {
+    "period": "1993—2001",
+    "milestone": "Doom · QuakeWorld · Valve"
+  },
+  "ch04": {
+    "period": "1993—2001",
+    "milestone": "同步路线分野 · 1500 Archers · 混合边界"
+  },
+  "ch05": {
+    "period": "1996—2020",
+    "milestone": "QuakeWorld · Valve · GGPO · 《无畏契约》"
+  },
+  "ch06": {
+    "period": "2000—2024",
+    "milestone": "PunkBuster · VAC · Warden · BattlEye · VACnet"
+  },
+  "ch07": {
+    "period": "1997—2014",
+    "milestone": "《网络创世纪》《魔兽世界》 · EVE Tranquility · TiDi"
+  },
+  "ch08": {
+    "period": "2003—2020",
+    "milestone": "MUD 房间 · Second Life · Replication Graph"
+  },
+  "ch09": {
+    "period": "1978—2024",
+    "milestone": "UO fork() 快照 · EVE RamSan · 异步落库 · 事件溯源"
+  },
+  "ch10": {
+    "period": "1996—2018",
+    "milestone": "Battle.net · GameSpy · Xbox Live · Steam · TrueSkill"
+  },
+  "ch11": {
+    "period": "2009—2014",
+    "milestone": "跨服匹配 · Connected Realms · Megaserver"
+  },
+  "ch12": {
+    "period": "2006—2024",
+    "milestone": "区域服 · Riot Direct · SDR · Crossplay"
+  },
+  "ch13": {
+    "period": "2017—2024",
+    "milestone": "《绝地求生》 · 《堡垒之夜》 · 《Apex 英雄》"
+  },
+  "ch14": {
+    "period": "2012—2024",
+    "milestone": "王者荣耀 · 重连回放 · PUBG Mobile · 原神跨端"
+  },
+  "ch15": {
+    "period": "2010—2024",
+    "milestone": "OnLive · GeForce NOW · Stadia · xCloud · 云手机"
+  },
+  "ch16": {
+    "period": "1996—2026",
+    "milestone": "QuakeWorld · srcds · SpatialOS · Agones · BaaS"
+  }
+}
+</script>
+
+<script src="assets/util.js?v=20261202-history16" defer></script>
+<script src="assets/nav.js?v=20261202-history16" defer></script>
+<script src="assets/index.js?v=20261202-history16" defer></script>
+
+</body>
+</html>

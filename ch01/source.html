@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第1章 为什么游戏需要服务器：从街机到联机 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch01" data-ch-num="1">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第1章 为什么游戏需要服务器：从街机到联机</h1>
+<article class="source-text content-text">
+<blockquote>
+<p><em>“网络游戏的一切困难，归根结底只有一句话：如何让身处不同机器、相隔千里、网络还时快时慢的一群人，相信他们正身处同一个世界。”</em></p>
+</blockquote>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch01_p2p_authority.svg" alt="P2P 到权威服务器"><figcaption>联机架构从互相信任走向权威裁判：P2P/监听服务器更简单，权威服务器更能控制作弊与一致性。本书自制图。</figcaption></figure>
+<aside class="callout note"><p class="callout-title">案例卡：《毁灭战士》与 QuakeWorld</p><p>《毁灭战士》时代的多人网络更接近对等输入同步；QuakeWorld 则把互联网延迟和服务器权威问题推到台前。John Carmack 的 QuakeWorld .plan 记录了客户端预测等关键思想，Valve 的延迟补偿论文也把这条演进系统化。参考：<a href="https://www.bluesnews.com/abrash/chap70.shtml" target="_blank" rel="noopener noreferrer">Michael Abrash, Quake networking notes</a>；<a href="https://developer.valvesoftware.com/wiki/Latency_Compensating_Methods_in_Client/Server_In-game_Protocol_Design_and_Optimization" target="_blank" rel="noopener noreferrer">Valve latency compensation paper</a>。</p></aside>
+
+<p>如果你从没写过网络游戏，第一次面对它时最自然的想法往往是：不就是把两台电脑连起来，互相发消息吗？这个直觉没错，但它只触及了问题的表皮。真正的难点不在“连接”，而在“共享一个世界”——当两个人隔着互联网抢同一件装备、朝同一个方向开枪时，谁说了算？世界以谁的版本为准？这一章，我们从游戏还根本不需要服务器的年代讲起，看清楚“服务器”这个东西到底是被什么需求一步步逼出来的。</p>
+
+<h2 id="sec_arcade">1.1 街机与主机时代：没有服务器的游戏</h2>
+
+<p>电子游戏的历史比很多人想象得早。1958 年，物理学家 William Higinbotham 为了让实验室开放日不那么无聊，用示波器和模拟计算机做了一款双人网球游戏《Tennis for Two》。1962 年，MIT 的学生们在 PDP-1 上写出了《Spacewar!》——两艘飞船绕着恒星互相射击。这些最早的游戏有一个今天看来理所当然、却极其关键的共同点：<strong>两个玩家坐在同一台机器前，盯着同一块屏幕</strong>。</p>
+
+<p>为什么这一点关键？因为在这种设定下，无须通过网络同步。游戏世界——两艘飞船的位置、速度、子弹轨迹——完整地存在于同一台机器的内存里。两个玩家面对同一份状态与同一块画面，不会因网络产生延迟或状态分歧；判定也都发生在这台机器上，不存在远端客户端伪造结果的问题。</p>
+
+<p>1972 年，Magnavox Odyssey 家用主机和 Atari 的《Pong》街机把电子游戏推向大众。此后二十年，街机厅和客厅主机定义了游戏的形态：投一枚硬币，或插一盘卡带，整个游戏世界就在这一台机器里运转。<strong>它不需要服务器，因为根本没有“别的机器”需要与它共享状态。</strong></p>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch01_pong.jpg" alt="Atari Pong 街机柜" loading="lazy"><figcaption>Atari《Pong》街机柜（1972）。Pong 是最早取得广泛商业成功的街机电子游戏之一，游戏状态完全运行在本地硬件上，不需要远端服务器。摄影：spablab，<a href="https://commons.wikimedia.org/wiki/File:Atari_Pong_arcade_game_front.jpg" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>。</figcaption></figure>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch01_computer_space.jpg" alt="Computer Space 街机柜" loading="lazy"><figcaption>《Computer Space》（1971）通常被视为第一款商业发行的投币式电子游戏。它的状态完全运行在街机本地硬件中——联机时代到来前，“跨机器共享世界”还不是问题。摄影：Alex Handy，<a href="https://commons.wikimedia.org/wiki/File:Computer_Space_-_Vintage_Computer_Fair_2007.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>。</figcaption></figure>
+
+<aside class="callout tip"><p class="callout-title">对照基线</p><p>同机多人共享一份本地状态，不需要通过网络协调。联机后，权威服务器、同步、AOI、延迟处理与分区等技术分别应对裁决、状态传播、信息范围和规模问题。它们无法恢复“绝对一致且零延迟”的本地体验，只能在物理限制下选择可接受的近似。</p></aside>
+
+<h2 id="sec_firstlink">1.2 第一次联机：串口、调制解调器与局域网</h2>
+
+<p>让两台机器上的玩家进入同一个游戏，最早的办法朴素得可爱：拿一根线把两台电脑接起来。上世纪 80 年代，玩家们用 null-modem 串口线连接两台 PC，或者通过电话线上的调制解调器（modem）拨号互连。1987 年的《MIDI Maze》甚至用 MIDI 音乐接口把多台 Atari ST 串成一圈玩第一人称迷宫射击。</p>
+
+<p>这些早期联机常采用<strong>对等架构（Peer-to-Peer，P2P）</strong>：没有独立的中心服务器，参与机器互为对等体。同步模型则是另一个维度，其中一种常见做法是让各端维护并模拟完整世界，只交换“这一帧按了什么键”，而非持续发送整个世界状态。</p>
+
+<p>为什么只传输入，而不传世界状态？因为带宽太贵了。一条拨号线每秒只能传几千比特，把整个世界的每个物体位置都发过去是天方夜谭。于是工程师们利用了一个巧妙的性质——<strong>确定性模拟（deterministic simulation）</strong>：如果每台机器运行完全相同的游戏逻辑，从完全相同的初始状态出发，喂给它们完全相同的输入序列，那么它们必然算出完全相同的结果。这样一来，机器之间只需要同步“玩家的输入指令”，各自就能独立地把世界演算出来，且保证一致。这套思路称为<strong>帧同步（Deterministic Lockstep）</strong>，也是即时战略游戏（RTS）联机的基石，我们将在第 4 章详细展开。</p>
+
+<p>1993 年，id Software 的《毁灭战士》把局域网多人对战推向大众。它通过 IPX 网络支持最多 4 名玩家的死亡竞赛（deathmatch）：各端交换输入并分别模拟。局域网延迟通常较低，玩家又少，这套方案能够良好运转，《毁灭战士》的联机对战也因此成为一代人的集体记忆。</p>
+
+<p>但 P2P 的软肋也随之显露：</p>
+<ul>
+<li><strong>连接数爆炸</strong>：N 台机器要两两互连，需要 N×(N-1)/2 条连接。4 个人是 6 条，16 个人就是 120 条——每台机器都要向其余所有人发送和接收数据，负担随人数平方增长。</li>
+<li><strong>木桶效应</strong>：锁步要求“等所有人的输入都到齐，才能推进下一帧”。只要有一个玩家网络卡顿，所有人都得跟着卡——整局游戏的流畅度取决于最差的那条连接。</li>
+<li><strong>脆弱的确定性</strong>：确定性模拟对一致性要求极高。不同 CPU 的浮点运算差异、随机数种子不同步、甚至一次未对齐的内存读取，都可能让“相同输入”在两台机器上算出不同结果，导致世界悄然分裂成互相矛盾的版本——这种灾难被称为<strong>失同步（desync）</strong>。</li>
+</ul>
+
+<aside class="callout warning"><p class="callout-title">不要混淆 P2P 与锁步同步</p><p>P2P 描述节点如何连接，锁步描述各端如何推进模拟；二者经常组合，却不是同一个概念。锁步输入可以经由对等连接交换，也可以由中心服务器收集和转发。在局域网、小规模合作等场景中，P2P 仍有成本优势；在 RTS、MOBA 等品类中，帧同步也仍被采用，但可以运行在服务器参与裁决或转发的架构上。</p></aside>
+
+<h2 id="sec_authority">1.3 从对等到权威：为什么需要一个“服务器”</h2>
+
+<p>当游戏从局域网走向互联网，P2P 的裂缝迅速变成了鸿沟。三个问题同时爆发：</p>
+
+<p><strong>第一，信任问题。</strong>在前述无独立权威的对等模拟中，游戏逻辑运行在玩家控制的机器上，程序、内存与数据包都可能被篡改。若协议没有指定可信裁决者或校验机制，异常输入和分歧状态就难以拒绝与恢复。P2P 拓扑本身并不必然排除权威主机，但纯对等信任模型的作弊面通常更大。</p>
+
+<p><strong>第二，一致性问题。</strong>互联网会丢包、会乱序、会延迟。P2P 依赖每台机器独立算出相同结果，可一旦某台机器因为丢包漏掉了一个输入，或因为浮点差异算错了一步，它的世界就和别人的世界分道扬镳了。玩家 A 的屏幕上敌人在左边，玩家 B 的屏幕上同一个敌人在右边——世界分裂了，而且谁也不知道该信谁。</p>
+
+<p><strong>第三，延迟问题。</strong>局域网往返延迟通常只有几毫秒且较稳定，锁步等待不易被察觉；互联网则可能达到几十或上百毫秒，并伴随抖动和丢包。若把最慢输入直接暴露为全员停顿，体验会迅速恶化。</p>
+
+<p>一种主流解法是指定可信的中心节点，让它维护并裁定共享状态。这个节点就是<strong>权威服务器（authoritative server）</strong>。客户端仍负责输入、预测、插值与渲染，但命中、资产归属和血量等共享结果以服务器为准。这样既保留本地即时反馈，也避免客户端单方面宣布最终结果。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：QuakeWorld（1996）——范式的分水岭</p><p>1996 年发布的《雷神之锤》已经采用客户端—服务器架构，服务器持续推进权威世界；问题在于客户端尚未预测自己的移动，输入要等服务器结果返回后才显现在画面上，互联网环境中操作起来像“隔着一层糖浆”。同年，John Carmack 和社区推出 <strong>QuakeWorld</strong>，引入<strong>客户端预测（client-side prediction）</strong>，并以增量更新等办法降低传输成本。客户端先演算自己的移动，再根据服务器结果校正；这套“服务器权威 + 客户端预测”的组合此后深刻影响了实时动作游戏。我们会在第 3 章和第 5 章深入它的细节。</p></aside>
+
+<p>需要澄清一个常见误解：“有服务器”不等于“权威”。早期也存在只负责转发数据的<strong>中继服务器</strong>——它把玩家 A 的包转给玩家 B，自己不理解也不裁定游戏内容。这种服务器并不能解决信任问题。真正的关键不在于“有没有一台叫服务器的机器”，而在于<strong>谁持有状态、谁做裁判</strong>。权威，才是服务器的灵魂。</p>
+
+<h2 id="sec_duties">1.4 服务器承担了什么：状态、同步、公平</h2>
+
+<p>一旦我们决定引入权威服务器，它究竟要干哪些活？可以归纳为三大职责，而这三大职责恰好就是本书后续所有章节的三条主线。</p>
+
+<p><strong>职责一：持有权威状态。</strong>共享游戏事实由服务端系统负责，实时状态可能在游戏进程内存中，长期资产则可能以数据库或账本为准。客户端显示的是这些状态经过同步、预测与渲染后的视图。如何组织热状态并可靠持久化，是承载层长期面对的问题。</p>
+
+<p><strong>职责二：同步分发。</strong>服务器要把状态的变化及时广播给相关玩家。注意“相关”二字——把整个世界的全量状态发给每个人，在玩家一多时会瞬间撑爆带宽。于是服务器必须聪明地只发送“变化的部分”和“你看得见的部分”。前者引出了状态压缩与增量同步（第 4 章），后者引出了兴趣区域管理（AOI，第 8 章）。“只告诉你该知道的”，是同步分发的核心智慧。</p>
+
+<p><strong>职责三：裁判公平。</strong>关键判定——你有没有打中、这件装备该归谁、这笔交易是否成立——由服务器验证或裁定，客户端无权直接改写结果。这从架构层面堵死了大量作弊的可能，也让“客户端不可信”成为此后服务器设计长期不变的前提。</p>
+
+<p>实践中还要区分<strong>专用服务器（dedicated server）</strong>与<strong>监听服务器（listen server）</strong>。专用服务器是独立进程，不由参赛玩家兼任，因而避免房主天然拥有本机路径优势，适合竞技和较大规模场景。监听服务器由某个玩家客户端兼任权威，部署简单、开房方便，但房主通常拥有更低输入与网络延迟，退出后还可能触发主机迁移或整局结束。</p>
+
+<h2 id="sec_summary">1.5 总结</h2>
+
+<p>这一章我们没有写一行代码，却铺好了理解全书的地基。核心是一条因果链：</p>
+<ul>
+<li><strong>单机游戏不需要服务器</strong>，因为整个世界只活在一台机器里，同步是免费的、作弊是不可能的。</li>
+<li><strong>联机的本质，是让多台机器共享同一个世界。</strong>正是“共享”二字，凭空多出了三个问题：信任（客户端不可信）、一致性（各自模拟会分裂）、延迟（互联网远慢于局域网）。</li>
+<li><strong>P2P 对等架构</strong>与“确定性模拟、只传输入”经常组合，在局域网小规模场景下简单高效，但对连接、信任与一致性提出了更高要求；P2P 拓扑与锁步同步仍应分别讨论。</li>
+<li><strong>权威服务器</strong>把“唯一真相”收归一个可信中心，承担持有状态、同步分发、裁判公平三大职责，成为现代联机游戏的默认范式。</li>
+<li>它的代价，是引入了输入往返服务器的<strong>延迟</strong>。本书其余十九章，本质上都是在这三大职责与这份延迟之间，为不同类型的游戏、不同的规模，反复寻找更好的<strong>权衡</strong>。</li>
+</ul>
+
+<p>第 1 章先建立了从对等联机到权威服务器的概念框架。第 2 章将把叙事时间拨回 1978 年，考察更早出现的 MUD：服务器如何从承载一次会话，转向长期维护一个持续世界。</p>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

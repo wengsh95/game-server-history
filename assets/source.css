@@ -1,0 +1,379 @@
+/* ============================================================
+   GSH 正文档案
+   技术史杂志版式：强标题、案例框、资料图、取舍表
+   ============================================================ */
+
+/* ---------- 正文/附录页基底（原各页内联 <style>，统一收口） ---------- */
+/* 仅在加载 content.css 的章节页与附录页生效，首页不受影响 */
+body{ background:var(--paper); }
+
+.content-back{
+  display:inline-block;
+  margin-bottom:1rem;
+  font-size:var(--fz-sm);
+  color:var(--muted);
+  text-decoration:none;
+  border-bottom:none;
+}
+.content-back:hover{ color:var(--accent); }
+
+/* ---------- 返回目录链接 ---------- */
+
+.chapter-pager{
+  display:flex;
+  justify-content:space-between;
+  margin-top:2.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--border);
+}
+.chapter-pager a{
+  color:var(--muted);
+  font-size:.9rem;
+  text-decoration:none;
+}
+.chapter-pager a:hover{ color:var(--accent); }
+.chapter-next{ margin-left:auto; }
+
+/* ---------- 正文容器 ---------- */
+.content-text{
+  font-family:var(--font-sans);
+  font-size:var(--reader-font-size, 1.04rem);
+  line-height:1.86;
+  color:var(--text);
+  max-width:100%;
+  overflow-wrap:break-word;
+}
+
+/* ---------- 段落 ---------- */
+.content-text p{
+  margin:0 0 1em;
+  text-align:left;
+}
+/* 段落首行不缩进（技术书风格），段间留白 */
+
+/* ---------- 正文页标题（h1，在 .main 内但不在 .content-text 内） ---------- */
+/* 章节标题独立于首页标题样式 */
+.content-title,
+.source-title{
+  font-family:var(--font-serif);
+  font-size:clamp(2rem,3.1vw,2.7rem);
+  font-weight:800;
+  color:var(--text-strong);
+  margin:.15rem 0 2rem;
+  padding:.7rem 0 .9rem;
+  border-top:3px solid var(--ink);
+  border-bottom:2px solid var(--ink);
+  letter-spacing:0;
+  line-height:1.14;
+}
+
+/* ---------- 标题 ---------- */
+.content-text h1{
+  font-size:var(--fz-2xl);
+  font-weight:700;
+  color:var(--text-strong);
+  margin:1.8em 0 .8em;
+  padding-bottom:.4rem;
+  border-bottom:1px solid var(--border);
+  letter-spacing:-.015em;
+  scroll-margin-top:calc(var(--header-h) + 14px);
+}
+.content-text h2{
+  display:block; /* 覆盖 .main h2 的 display:flex */
+  font-size:1.35rem;
+  font-weight:800;
+  color:var(--text-strong);
+  margin:2.3em 0 .85em;
+  padding:.25rem 0 .5rem;
+  border-bottom:2px solid var(--ink);
+  scroll-margin-top:calc(var(--header-h) + 14px);
+  letter-spacing:0;
+}
+.content-text h2::before{
+  content:"§";
+  display:inline-block;
+  margin-right:.45rem;
+  color:var(--accent);
+  font-family:var(--font-mono);
+  font-size:1rem;
+}
+.content-text h3{
+  display:block;
+  font-size:var(--fz-lg);
+  font-weight:600;
+  color:var(--text-2);
+  margin:1.5em 0 .5em;
+  scroll-margin-top:calc(var(--header-h) + 14px);
+}
+.content-text h4{
+  display:block;
+  font-size:var(--fz-base);
+  font-weight:600;
+  color:var(--text-2);
+  margin:1.3em 0 .4em;
+  scroll-margin-top:calc(var(--header-h) + 14px);
+}
+
+/* ---------- 行内元素 ---------- */
+.content-text a{
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid var(--border-subtle);
+  transition:border-color .15s,color .15s;
+}
+.content-text a:hover{
+  color:var(--accent-2);
+  border-bottom-color:var(--accent);
+}
+.content-text strong{ font-weight:600; color:var(--text-strong); }
+.content-text em{ font-style:italic; }
+.content-text code{
+  font-family:var(--font-mono);
+  font-size:.9em;
+  background:var(--paper-2);
+  padding:.1em .35em;
+  border-radius:var(--r-sm);
+  color:var(--text-2);
+  border:1px solid var(--border-subtle);
+}
+.content-text pre{
+  background:var(--paper-2);
+  border:1px solid var(--border);
+  border-radius:var(--r-md);
+  padding:1rem 1.2rem;
+  overflow-x:auto;
+  line-height:1.55;
+  margin:1.2em 0;
+}
+.content-text pre code{
+  background:none;border:none;padding:0;color:var(--text);font-size:.875rem;
+}
+
+/* ---------- 列表 ---------- */
+.content-text ul,
+.content-text ol{
+  margin:0 0 1em;
+  padding-left:1.6em;
+}
+.content-text li{ margin:.25em 0; }
+.content-text li::marker{ color:var(--muted-2); }
+
+/* ---------- 引用块 ---------- */
+.content-text blockquote{
+  margin:1.4em 0 1.7em;
+  padding:1rem 1.25rem;
+  border-left:0;
+  border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(90deg, rgba(226,85,27,.12), transparent);
+  color:var(--text-strong);
+  border-radius:0;
+  font-family:var(--font-serif);
+  font-size:1.12rem;
+}
+.content-text blockquote p:last-child{ margin-bottom:0; }
+.content-text blockquote blockquote{ margin:.6em 0; }
+
+/* ---------- 表格 ---------- */
+.content-text table{
+  width:100%;
+  border-collapse:collapse;
+  margin:1.2em 0;
+  font-size:.9rem;
+  line-height:1.55;
+  display:table;
+  overflow:visible;
+  border:0;
+  border-radius:0;
+}
+.content-text thead{ background:transparent; }
+.content-text th,
+.content-text td{
+  border:0;
+  border-bottom:1px solid var(--border);
+  padding:.68em .78em;
+  text-align:left;
+  vertical-align:top;
+}
+.content-text th{
+  font-weight:700;
+  color:var(--text-strong);
+  background:var(--paper-2);
+  border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+}
+.content-text tbody tr:nth-child(even){ background:rgba(226,224,214,.22); }
+.content-text tbody tr:last-child td{ border-bottom:1px solid var(--border-strong); }
+
+/* ---------- 图片兜底（裸 img，未包 figure 的章节地图等） ---------- */
+.content-text img{
+  max-width:100%;
+  height:auto;
+}
+/* 段落里单独一张图：居中显示 */
+.content-text p > img:only-child{
+  display:block;
+  margin:1.5em auto;
+  border-radius:var(--r-md);
+  border:1px solid var(--border-subtle);
+  box-shadow:var(--shadow-sm);
+}
+
+/* ---------- 图片 figure ---------- */
+.content-text figure{
+  margin:2.1em 0;
+  text-align:center;
+}
+.content-text figure img{
+  max-width:100%;
+  height:auto;
+  border-radius:2px;
+  border:1px solid var(--border-strong);
+  box-shadow:none;
+}
+.content-text figcaption{
+  margin-top:.55em;
+  padding-top:.45em;
+  border-top:1px solid var(--border);
+  font-size:.82rem;
+  color:var(--muted);
+  line-height:1.5;
+  text-align:left;
+}
+.content-text figure.image-figure{
+  max-width:720px;
+  margin:2.2em auto;
+}
+.content-text figure.image-figure img{
+  display:block;
+  width:auto;
+  max-width:100%;
+  max-height:520px;
+  margin:0 auto;
+  object-fit:contain;
+}
+
+/* 表格型 figure：caption 在上，表格在下 */
+.content-text figure.table-figure{
+  display:block;
+  max-width:100%;
+  overflow-x:auto;
+  text-align:left;
+  scrollbar-width:thin;
+  scrollbar-color:var(--border) transparent;
+}
+.content-text figure.table-figure::-webkit-scrollbar{height:6px}
+.content-text figure.table-figure::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.content-text figure.table-figure figcaption{
+  margin-top:0;
+  margin-bottom:.6em;
+  font-weight:600;
+  color:var(--text-2);
+  text-align:left;
+}
+.content-text figure.table-figure > table{
+  margin-top:0;
+}
+
+/* ---------- callout（TIP/NOTE/WARNING） ---------- */
+.content-text aside.callout{
+  margin:1.35em 0;
+  padding:1rem 1.15rem;
+  border-radius:2px;
+  border:1px solid var(--border-strong);
+  border-left:6px solid var(--border-strong);
+  background:var(--surface);
+  font-size:.9375rem;
+  line-height:1.7;
+}
+.content-text aside.callout .callout-title{
+  font-weight:700;
+  margin:0 0 .55em;
+  font-size:.78rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-family:var(--font-mono);
+}
+.content-text aside.callout p:last-child{ margin-bottom:0; }
+.content-text aside.callout.tip{
+  border-left-color:var(--green);
+  background:var(--green-soft);
+}
+.content-text aside.callout.tip .callout-title{ color:var(--green); }
+.content-text aside.callout.note{
+  border-left-color:var(--accent);
+  background:linear-gradient(90deg, var(--accent-soft), var(--surface));
+}
+.content-text aside.callout.note .callout-title{ color:var(--accent-2); }
+.content-text aside.callout.warning{
+  border-left-color:var(--gold);
+  background:var(--gold-soft);
+}
+.content-text aside.callout.warning .callout-title{ color:var(--gold); }
+
+/* ---------- 脚注 ---------- */
+.content-text sup.fn-ref{
+  font-size:.75em;
+  vertical-align:super;
+  line-height:0;
+  margin:0 .1em;
+}
+.content-text sup.fn-ref a{
+  color:var(--accent);
+  border-bottom:none;
+  text-decoration:none;
+}
+.content-text hr.footnotes-sep{
+  border:none;
+  border-top:1px solid var(--border);
+  margin:2.5em 0 1em;
+}
+.content-text ol.footnotes{
+  font-size:var(--fz-sm);
+  color:var(--muted);
+  padding-left:1.5em;
+  line-height:1.6;
+}
+.content-text ol.footnotes li{ margin:.4em 0; }
+.content-text ol.footnotes .fn-back{
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:none;
+  margin-left:.3em;
+}
+
+/* ---------- 定义列表（dl/dt/dd，marked 不原生支持 md 语法，但保留 HTML） ---------- */
+.content-text dl{ margin:1em 0; }
+.content-text dt{
+  font-weight:600;
+  color:var(--text-strong);
+  margin-top:.8em;
+}
+.content-text dd{
+  margin:0 0 .6em 1.6em;
+  color:var(--text-2);
+}
+
+/* ---------- 锚点跳转高亮（支持 #sec_xxx 跳转后短暂高亮） ---------- */
+.content-text :target{
+  animation:content-target-flash 2s ease-out;
+}
+@keyframes content-target-flash{
+  0%   { background:var(--accent-soft); }
+  100% { background:transparent; }
+}
+
+/* ---------- 行内 HTML 残留清理 ---------- */
+.content-text p:empty{ display:none; }
+
+@media(max-width:640px){
+  .content-text{line-height:1.78}
+  .source-title{font-size:1.75rem;margin-bottom:1.5rem;padding-top:.55rem}
+  .content-text h2{font-size:1.22rem;margin-top:2em}
+  .content-text figure,
+  .content-text figure.image-figure{margin:1.6em auto}
+  .content-text figure.image-figure img{max-height:420px}
+  .content-text figcaption{font-size:.78rem}
+  .content-text aside.callout{padding:.9rem 1rem}
+  .content-text figure.table-figure > table{min-width:620px}
+}

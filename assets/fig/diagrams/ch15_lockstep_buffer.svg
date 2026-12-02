@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
+  <title id="title">移动弱网下的帧缓冲</title><desc id="desc">服务器输入流与快慢客户端通过缓冲帧保持定速推进。</desc>
+  <rect width="1100" height="600" fill="#f6f5ef"/>
+  <rect x="40" y="36" width="1020" height="528" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+  <text x="68" y="86" font-family="Consolas,monospace" font-size="20" font-weight="700" fill="#171715">移动弱网下的锁步与缓冲帧</text>
+  <text x="68" y="114" font-family="Consolas,monospace" font-size="13" fill="#7b7464">客户端用若干缓冲帧跟随权威输入；一个慢节点不会阻塞整局。</text>
+
+  <g font-family="Consolas,monospace" font-size="13" fill="#171715">
+    <rect x="68" y="170" width="180" height="44" fill="#171715"/>
+    <text x="80" y="198" fill="#fffdf6" font-weight="700">服务器时钟</text>
+    <text x="200" y="198" fill="#fffdf6">输入 @ f0..f15</text>
+
+    <rect x="68" y="270" width="180" height="44" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+    <text x="80" y="298" font-weight="700">客户端 A（良好）</text>
+    <text x="80" y="314" fill="#7b7464" font-size="11">缓冲=3，推进至 f12</text>
+
+    <rect x="68" y="350" width="180" height="44" fill="#eceae0" stroke="#171715" stroke-width="2"/>
+    <text x="80" y="378" font-weight="700">客户端 B（落后）</text>
+    <text x="80" y="394" fill="#7b7464" font-size="11">缓冲下降，停在 f10</text>
+
+    <rect x="68" y="430" width="180" height="44" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
+    <text x="80" y="458" font-weight="700">客户端 C（断线）</text>
+    <text x="80" y="474" fill="#7b7464" font-size="11">暂停于 f8，等待重连</text>
+  </g>
+
+  <g font-family="Consolas,monospace" font-size="11" fill="#171715">
+    <g stroke="#171715" stroke-width="2">
+      <path d="M260 192h760" stroke-dasharray="0"/>
+      <path d="M260 292h760" stroke-dasharray="0"/>
+      <path d="M260 372h760" stroke-dasharray="0"/>
+      <path d="M260 452h760" stroke-dasharray="0"/>
+    </g>
+
+    <g>
+      <rect x="270" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="320" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="370" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="420" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="470" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="520" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="570" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="620" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="670" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="720" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="770" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="820" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="870" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="920" y="184" width="40" height="16" fill="#2f6b3a"/>
+      <rect x="970" y="184" width="40" height="16" fill="#2f6b3a"/>
+
+      <rect x="320" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="370" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="420" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="470" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="520" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="570" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="620" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="670" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="720" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="770" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="820" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="870" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="920" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="970" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+
+      <rect x="320" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="370" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="420" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="470" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="520" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="570" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="620" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="670" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="720" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+      <rect x="770" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
+
+      <rect x="320" y="444" width="40" height="16" fill="#fce7da" stroke="#a73510" stroke-width="2"/>
+      <rect x="370" y="444" width="40" height="16" fill="#fce7da" stroke="#a73510" stroke-width="2"/>
+      <rect x="420" y="444" width="40" height="16" fill="#fce7da" stroke="#a73510" stroke-width="2"/>
+      <path d="M460 452h240" stroke="#a73510" stroke-width="2" stroke-dasharray="8 6"/>
+      <rect x="700" y="444" width="40" height="16" fill="#fce7da" stroke="#a73510" stroke-width="2"/>
+      <rect x="750" y="444" width="40" height="16" fill="#fce7da" stroke="#a73510" stroke-width="2"/>
+    </g>
+
+    <g font-size="10" fill="#7b7464">
+      <text x="280" y="216">f0</text><text x="330" y="216">f1</text><text x="380" y="216">f2</text>
+      <text x="430" y="216">f3</text><text x="480" y="216">f4</text><text x="530" y="216">f5</text>
+      <text x="580" y="216">f6</text><text x="630" y="216">f7</text><text x="680" y="216">f8</text>
+      <text x="730" y="216">f9</text><text x="780" y="216">f10</text><text x="830" y="216">f11</text>
+      <text x="880" y="216">f12</text><text x="930" y="216">f13</text><text x="980" y="216">f14</text>
+    </g>
+  </g>
+
+  <g font-family="Georgia,serif" font-size="18" fill="#171715">
+    <text x="68" y="540">带缓冲的锁步</text>
+    <text x="240" y="540" font-family="Consolas,monospace" font-size="14" fill="#7b7464">服务器保留完整帧日志；慢节点从快照开始重放</text>
+  </g>
+
+  <defs><marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#171715"/></marker></defs>
+</svg>

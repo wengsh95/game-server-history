@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">AOI 网格</title><desc id="desc">地图被切为固定网格，玩家周边格子构成同步候选集合。</desc>
+  <rect width="960" height="520" fill="#f6f5ef"/>
+  <rect x="80" y="50" width="800" height="400" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+  <g stroke="#d7d1c0" stroke-width="2">
+    <path d="M180 50v400M280 50v400M380 50v400M480 50v400M580 50v400M680 50v400M780 50v400"/>
+    <path d="M80 150h800M80 250h800M80 350h800"/>
+  </g>
+  <rect x="380" y="150" width="300" height="300" fill="#fce7da" stroke="#e2551b" stroke-width="4"/>
+  <circle cx="520" cy="275" r="18" fill="#171715"/>
+  <g fill="#2f6b3a">
+    <circle cx="430" cy="210" r="10"/><circle cx="610" cy="235" r="10"/>
+    <circle cx="460" cy="365" r="10"/><circle cx="720" cy="315" r="10"/>
+    <circle cx="255" cy="225" r="10"/><circle cx="820" cy="380" r="10"/>
+  </g>
+  <text x="80" y="485" font-family="Georgia,serif" font-size="34" fill="#171715">AOI 网格</text>
+  <text x="212" y="486" font-family="Consolas,monospace" font-size="18" fill="#7b7464">邻近格构成同步候选集</text>
+  <text x="545" y="282" font-family="Consolas,monospace" font-size="18" fill="#171715">玩家</text>
+</svg>

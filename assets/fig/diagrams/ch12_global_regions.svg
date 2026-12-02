@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+  <title id="title">全球控制面与地区实时服务</title><desc id="desc">账号、库存与社交身份共享，实时会话按北美、欧洲、亚洲和大洋洲部署。</desc>
+  <rect width="1100" height="620" fill="#f6f5ef"/>
+  <rect x="42" y="36" width="1016" height="548" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+  <text x="70" y="86" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#171715">全球服务：实时会话就近，身份集中共享</text>
+  <text x="70" y="116" font-family="Consolas, monospace" font-size="13" fill="#7b7464">全球游戏通常按地区拆分实时会话，同时共享账号、库存与社交身份。</text>
+  <g font-family="Consolas, monospace">
+    <circle cx="550" cy="320" r="110" fill="#171715"/>
+    <text x="486" y="312" fill="#fffdf6" font-size="18" font-weight="700">全球控制面</text>
+    <text x="492" y="342" fill="#d7d1c0" font-size="13">账号 / 库存 / 社交</text>
+    <g fill="#eceae0" stroke="#171715" stroke-width="3">
+      <rect x="130" y="210" width="190" height="112"/><rect x="780" y="210" width="190" height="112"/>
+      <rect x="205" y="430" width="190" height="112"/><rect x="705" y="430" width="190" height="112"/>
+    </g>
+    <text x="182" y="258" fill="#171715" font-size="18" font-weight="700">北美实时服务</text>
+    <text x="832" y="258" fill="#171715" font-size="18" font-weight="700">欧洲实时服务</text>
+    <text x="252" y="478" fill="#171715" font-size="18" font-weight="700">亚洲实时服务</text>
+    <text x="746" y="478" fill="#171715" font-size="18" font-weight="700">大洋洲实时服务</text>
+    <path d="M320 260L450 300M780 260L650 300M395 455L475 385M705 455L625 385" stroke="#e2551b" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  </g>
+  <defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#e2551b"/></marker></defs>
+</svg>

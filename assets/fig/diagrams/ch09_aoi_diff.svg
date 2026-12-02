@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680" role="img" aria-labelledby="title desc">
+  <title id="title">AOI 可见集合差分</title><desc id="desc">比较移动前后可见集合，得到进入、离开和持续更新三类对象。</desc>
+  <rect width="1100" height="680" fill="#f6f5ef"/>
+  <rect x="42" y="38" width="1016" height="604" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+  <text x="70" y="86" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#171715">AOI 差分：旧可见集合 → 新可见集合</text>
+  <text x="70" y="116" font-family="Consolas, monospace" font-size="13" fill="#7b7464">比较两份快照得到进入、离开与更新集合，而非盲目刷新全部邻近对象。</text>
+
+  <g transform="translate(78,156)">
+    <text x="0" y="-18" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#a73510">T0 旧视野</text>
+    <g stroke="#a09682" stroke-width="2" fill="none">
+      <rect x="0" y="0" width="270" height="270"/>
+      <path d="M90 0v270M180 0v270M0 90h270M0 180h270"/>
+    </g>
+    <circle cx="135" cy="135" r="24" fill="#171715"/>
+    <text x="128" y="143" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#fffdf6">P</text>
+    <circle cx="64" cy="72" r="14" fill="#3f4a4f"/><text x="59" y="77" font-family="Consolas" font-size="13" fill="#fff">A</text>
+    <circle cx="222" cy="76" r="14" fill="#3f4a4f"/><text x="217" y="81" font-family="Consolas" font-size="13" fill="#fff">B</text>
+    <circle cx="76" cy="214" r="14" fill="#3f4a4f"/><text x="71" y="219" font-family="Consolas" font-size="13" fill="#fff">C</text>
+    <circle cx="220" cy="216" r="14" fill="#3f4a4f"/><text x="215" y="221" font-family="Consolas" font-size="13" fill="#fff">D</text>
+    <text x="0" y="306" font-family="Consolas, monospace" font-size="14" fill="#171715">旧集合 = { A, B, C, D }</text>
+  </g>
+
+  <path d="M390 292h128" stroke="#e2551b" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="412" y="270" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#a73510">玩家移动</text>
+
+  <g transform="translate(560,156)">
+    <text x="0" y="-18" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#a73510">T1 新视野</text>
+    <g stroke="#a09682" stroke-width="2" fill="none">
+      <rect x="0" y="0" width="270" height="270"/>
+      <path d="M90 0v270M180 0v270M0 90h270M0 180h270"/>
+    </g>
+    <circle cx="180" cy="135" r="24" fill="#171715"/>
+    <text x="173" y="143" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#fffdf6">P</text>
+    <circle cx="64" cy="72" r="14" fill="#3f4a4f"/><text x="59" y="77" font-family="Consolas" font-size="13" fill="#fff">A</text>
+    <circle cx="222" cy="76" r="14" fill="#3f4a4f"/><text x="217" y="81" font-family="Consolas" font-size="13" fill="#fff">B</text>
+    <circle cx="220" cy="216" r="14" fill="#3f4a4f"/><text x="215" y="221" font-family="Consolas" font-size="13" fill="#fff">D</text>
+    <circle cx="252" cy="140" r="14" fill="#e2551b"/><text x="247" y="145" font-family="Consolas" font-size="13" fill="#171715">E</text>
+    <circle cx="76" cy="214" r="14" fill="#d7d1c0"/><text x="71" y="219" font-family="Consolas" font-size="13" fill="#7b7464">C</text>
+    <text x="0" y="306" font-family="Consolas, monospace" font-size="14" fill="#171715">新集合 = { A, B, D, E }</text>
+  </g>
+
+  <g transform="translate(92,520)">
+    <rect x="0" y="0" width="920" height="82" fill="#171715"/>
+    <text x="24" y="31" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#f6f5ef">集合差分</text>
+    <text x="210" y="31" font-family="Consolas, monospace" font-size="16" fill="#f6f5ef">进入 = 新 − 旧 = { E } → 创建 / 快照</text>
+    <text x="210" y="58" font-family="Consolas, monospace" font-size="16" fill="#f6f5ef">离开 = 旧 − 新 = { C } → 移除 / 销毁</text>
+    <text x="610" y="58" font-family="Consolas, monospace" font-size="16" fill="#f6f5ef">保持 = 旧 ∩ 新 = { A,B,D } → 增量</text>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#e2551b"/>
+    </marker>
+  </defs>
+</svg>

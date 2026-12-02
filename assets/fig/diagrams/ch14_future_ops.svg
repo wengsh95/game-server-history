@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+  <title id="title">基础设施权威边界扩张</title><desc id="desc">反作弊、弹性运维和云游戏把更多客户端职责收归服务器基础设施。</desc>
+  <rect width="1100" height="620" fill="#f6f5ef"/>
+  <rect x="42" y="36" width="1016" height="548" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+  <text x="70" y="86" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#171715">未来运维：权威边界超越玩法逻辑</text>
+  <text x="70" y="116" font-family="Consolas, monospace" font-size="13" fill="#7b7464">反作弊、弹性运维与云游戏都把更多权威收归基础设施。</text>
+  <g font-family="Consolas, monospace">
+    <rect x="102" y="190" width="250" height="250" fill="#171715"/>
+    <text x="148" y="255" fill="#fffdf6" font-size="20" font-weight="700">反作弊</text>
+    <text x="138" y="290" fill="#d7d1c0" font-size="14">客户端完整性</text>
+    <text x="138" y="318" fill="#d7d1c0" font-size="14">服务端校验</text>
+    <text x="138" y="346" fill="#d7d1c0" font-size="14">行为检测</text>
+    <rect x="425" y="190" width="250" height="250" fill="#eceae0" stroke="#171715" stroke-width="3"/>
+    <text x="482" y="255" fill="#171715" font-size="20" font-weight="700">弹性运维</text>
+    <text x="470" y="290" fill="#4d4a41" font-size="14">Kubernetes / Agones</text>
+    <text x="470" y="318" fill="#4d4a41" font-size="14">舰队自动扩缩容</text>
+    <text x="470" y="346" fill="#4d4a41" font-size="14">发布 / 回滚</text>
+    <rect x="748" y="190" width="250" height="250" fill="#e2551b" stroke="#171715" stroke-width="3"/>
+    <text x="810" y="255" fill="#171715" font-size="20" font-weight="700">云游戏</text>
+    <text x="790" y="290" fill="#171715" font-size="14">渲染迁移到服务端</text>
+    <text x="790" y="318" fill="#171715" font-size="14">视频流下行</text>
+    <text x="790" y="346" fill="#171715" font-size="14">输入延迟成为关键</text>
+    <text x="254" y="510" fill="#171715" font-size="17" font-weight="700">仍是同一个问题：谁拥有真相，玩家能容忍多少延迟？</text>
+  </g>
+</svg>

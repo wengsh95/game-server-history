@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第3章 从对等同步到权威服务器：可信裁决 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch03" data-ch-num="3">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第3章 从对等同步到权威服务器：可信裁决</h1>
+<article class="source-text content-text">
+<blockquote>
+<p><em>“只要客户端运行在玩家控制的设备上，影响公平与资产的结果就不能只由客户端裁定。”</em></p>
+</blockquote>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch03_authority_loop.svg" alt="权威服务器回路"><figcaption>权威服务器回路：客户端上行输入或意图，服务器验证并模拟，再下发权威状态。本书自制图。</figcaption></figure>
+<aside class="callout note"><p class="callout-title">案例卡：Valve 的客户端/服务器协议</p><p>Valve 的经典论文把客户端预测、服务器权威、延迟补偿放在同一个客户端/服务器协议框架中解释。它说明权威服务器不是抽象原则，而是输入上行、服务器裁决、状态下行的一整套工程回路。参考：<a href="https://developer.valvesoftware.com/wiki/Latency_Compensating_Methods_in_Client/Server_In-game_Protocol_Design_and_Optimization" target="_blank" rel="noopener noreferrer">Valve latency compensation paper</a>。</p></aside>
+
+<p>第 1 章引入了权威服务器的概念，第 2 章的早期 MUD 也已由服务器集中维护世界。但“由服务器做主”究竟怎样落成一套可运转的网络回路？本章把视角拉回 1990 年代的联机转折：看看客户端为何不能作为可信边界、服务器应当裁决哪些事实，以及“输入上行—模拟—状态下行”这条回路如何成为现代在线游戏的共同基础。</p>
+
+<h2 id="sec_doom_quake">3.1 从《毁灭战士》之痛到 QuakeWorld 之解</h2>
+
+<p>1993 年的《毁灭战士》采用对等输入同步：每台机器接收相同输入并各自模拟世界，没有独立节点持有最终裁决权。正常情况下，各端会算出同一结果；但若某个节点篡改程序、输入或模拟状态，系统缺少一个可信来源来拒绝异常结果或恢复一致状态。</p>
+
+<p>问题不在“P2P”三个字本身，而在系统是否存在可信的最终裁决者。1996 年的《雷神之锤》已经采用客户端—服务器架构，由服务器持续推进世界；但早期版本要求本地移动也等待服务器回传，在互联网高延迟下显得异常迟滞。同年推出的《QuakeWorld》打破了这一僵局：服务器的裁决权没有改变，改变的是客户端不再被动等待，开始先在本地演算并随后校正。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：QuakeWorld 的两次跃迁</p><p>《雷神之锤》初代已由服务器持续维护权威状态，但本地移动缺少预测，在互联网上操作像“隔着糖浆”。QuakeWorld 引入客户端预测，并用增量更新等办法削减传输成本。这两项改进让服务器继续负责裁决，同时允许客户端先预测、后校正，成为后来实时动作游戏的重要范式。</p></aside>
+
+<h2 id="sec_loop">3.2 权威回路的解剖：输入、模拟、快照</h2>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch03_doom_peer_sync.svg" alt="《毁灭战士》四人对等输入同步示意：各端交换输入并本地模拟，没有独立权威服务器"><figcaption>《毁灭战士》多人模式的对等输入同步：各端交换按逻辑帧排序的输入，并从相同初始状态分别模拟世界；图中没有独立权威服务器。本书依据公开网络模型说明自制，不使用游戏截图。</figcaption></figure>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch03_cern_server.jpg" alt="CERN 服务器机房" loading="lazy"><figcaption>CERN 的服务器机房。大型在线游戏的权威服务可能分布在许多进程与机器上；CPU、内存、网络与电力共同承担实时裁决成本。摄影：Florian Hirzinger，<a href="https://commons.wikimedia.org/wiki/File:CERN_Server.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>。</figcaption></figure>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch03_servers_rack.jpg" alt="服务器机柜" loading="lazy"><figcaption>标准服务器机柜内景。从《毁灭战士》的 P2P 到 QuakeWorld 的权威回路，分水岭就在于：世界的最终解释权从“每台玩家机器”收回到了这样一排排机柜里。摄影：Abigor，<a href="https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>。</figcaption></figure>
+
+<p>“权威回路”可以拆成三段，理解它你就理解了现代联机架构的主干。</p>
+
+<p><strong>第一段 · 输入上行。</strong>客户端只提交操作意图（比如移动方向或开火按键），而不是直接上报结果。服务器在此基础上校验身份、权限、频率、顺序与重放，把异常或伪造的请求挡在权威模拟之外。</p>
+
+<p><strong>第二段 · 服务器模拟。</strong>服务器按照自己的<strong>模拟频率（tick rate）</strong>推进世界——例如每秒模拟 20、60 或 128 个逻辑帧——集中计算移动与命中，形成权威状态。决定胜负与公平的关键判定都在这一步完成。</p>
+
+<p><strong>第三段 · 状态下行。</strong>服务器周期性把世界状态打包成<strong>快照（snapshot）</strong>，广播给相关客户端；客户端拿快照来渲染画面。所谓“状态同步”（第 4 章详述），正是这条下行通道的实现方式。</p>
+
+<p>三段连成闭环：客户端采集输入、先行预测并渲染画面，服务器则掌握共享状态的最终裁决权。这就是权威回路。</p>
+
+<aside class="callout warning"><p class="callout-title">快照不是全量世界</p><p>初学者常误以为服务器把“整个世界的每个物体”都发给每个人。实际只会下发“相关实体”的“增量”状态——你看得见、听得见的部分才发。否则几十人同屏就能撑爆带宽。这正是第 8 章兴趣区域（AOI）存在的理由。</p></aside>
+
+<h2 id="sec_untrust">3.3 客户端为什么天生不可信</h2>
+
+<p>“客户端不可信”这句话，经常被误解为对玩家的道德指控。它其实是一个<strong>物理事实</strong>：游戏的可执行代码、配置、内存数据，全都躺在玩家自己的机器上。任何人都可以反编译它、改内存、抓包重放、伪造请求。你没法“相信”一段不在自己控制之下的代码。</p>
+
+<p>看清这一点，各类作弊的本质就清楚了：</p>
+<ul>
+<li><strong>自瞄（aimbot）</strong>：外挂读取客户端已有的目标信息并自动生成瞄准输入；即使服务器负责命中判定，也难以区分熟练操作与自动化输入。</li>
+<li><strong>透视（wallhack）</strong>：客户端可能为渲染和预测提前收到附近实体信息，外挂绕过正常可见性规则将其显示出来；服务器只能尽量减少不必要的数据下发。</li>
+<li><strong>加速作弊（speedhack）</strong>：客户端伪造更快的逻辑帧或时间戳，让角色移动“超频”。根因是“速度判定不在服务器”。</li>
+</ul>
+
+<p>这些作弊的共同本质是同一句话：<strong>客户端持有了过多真相，或关键验证发生在了客户端。</strong>权威架构的全部努力，就是把真相与验证从客户端收回到服务器。</p>
+
+<h2 id="sec_validate">3.4 服务器校验：什么绝不能放客户端</h2>
+
+<p>那么，哪些结果不能直接交给客户端决定？一条基本原则：<strong>足以影响公平或经济系统的判定，不能直接采信客户端结论，必须由服务器验证或裁定。</strong></p>
+
+<p>具体包括：命中判定（你到底打没打中）、伤害与血量（扣多少、谁先死）、拾取归属（这件装备归谁）、交易与掉落（经济流转）、移动合法性（有没有穿墙、有没有超速）。客户端可以预测自己的移动来提升手感，但服务器必须独立校验“这一步移动是否合法”。客户端上报“我打掉他 50 血”，那只能算一个“请求”，服务器按自身模拟决定是否扣、扣多少。</p>
+
+<p>把裁定权交给客户端，会让结果难以验证。服务器裁决则引入确认延迟：客户端可以先表现或预测操作，但共享结果要等服务器确认。第 5 章讨论的预测与延迟补偿，正是用来改善这段等待造成的体验问题。</p>
+
+<aside class="callout note"><p class="callout-title">校验的边界</p><p>服务器只裁决影响共享状态的结果，不承载纯表现。状态、规则与表现如何划分，属于玩法规则内部设计，本书不展开。</p></aside>
+
+<h2 id="sec_tick">3.5 模拟频率、快照与带宽的权衡</h2>
+
+<p>权威回路引入了两个可调旋钮，它们之间是三角博弈：模拟精度、下行频率、带宽成本。</p>
+
+<p><strong>模拟频率越高</strong>，服务器模拟的时间粒度通常越细，但每秒计算次数也越多。<strong>快照下发越频繁</strong>，客户端越快获得新状态，但带宽成本越高。两者可以相同，也可以独立配置：每秒 128 个逻辑帧的模拟并不必然意味着每秒发送 128 份完整快照。竞技游戏通常愿意为更细的模拟和更及时的更新投入更多资源，大规模世界则常以较低频率和分层更新换取容量。</p>
+
+<p>下行本身还有两种思路：<strong>状态同步</strong>直接发世界快照；<strong>事件同步</strong>只发“发生了什么事”，让客户端自己演算。这条路的分野，正是第 4 章两条同步路线的铺垫。而压缩、增量、兴趣区域这三板斧，将分别在第 4、9 章展开；第 5 章则从另一个角度切入——延迟补偿与预测——它们都是在“精度”与“带宽”之间找平衡的手段。</p>
+
+<aside class="callout tip"><p class="callout-title">案例卡：竞技 FPS 的高模拟频率取舍</p><p>进入 2010 年代，部分竞技 FPS 平台和游戏采用每秒 128 个逻辑帧的服务器，以更高的 CPU 与网络成本换取更细的模拟时间粒度；另一些游戏则使用不同模拟频率、子逻辑帧时间戳或插值策略。它说明模拟频率不是统一的“电竞标配”，而是玩法、成本与网络模型共同决定的参数。</p></aside>
+
+<h2 id="sec_summary">3.6 总结</h2>
+
+<p>这一章，我们让第 1 章埋下的“权威”二字真正落地。从《毁灭战士》的“无权威之痛”，到 QuakeWorld 的“权威 + 预测”，客户端-服务器权威架构成为现代联机的默认范式。它的主干是一条<strong>权威回路</strong>：</p>
+<ul>
+<li><strong>输入上行</strong>：客户端只发意图，不发结果。</li>
+<li><strong>服务器模拟与校验</strong>：以自身模拟频率推进世界，验证或计算影响玩法结果的关键判定。</li>
+<li><strong>快照下行</strong>：周期性广播世界状态，客户端据此渲染。</li>
+</ul>
+
+<p>客户端不可信是物理事实，自瞄、透视、加速等作弊本质都是“真相泄露到客户端”或“验证发生在客户端”。因此，命中、伤害、拾取、经济等判定权必须收归服务器——这是后来反作弊体系的架构根基。而模拟频率与快照频率，是精度、跟手与带宽成本的三方权衡，构成了第 4 章（同步路线）、第 5 章（延迟补偿）、第 8 章（兴趣管理）的共同数学前提。</p>
+
+<p>权威解决了信任与公平，却引入了输入往返的延迟。接下来两章，我们先在第 4 章看清“同步”本身的两条根本路线——帧同步与状态同步，再在第 4 章学会如何根据约束为不同游戏选对路。</p>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

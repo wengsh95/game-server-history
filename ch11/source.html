@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第11章 跨服与 Megaserver：重组被切碎的世界 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch11" data-ch-num="11">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第11章 跨服与 Megaserver：重组被切碎的世界</h1>
+<article class="source-text content-text">
+<blockquote><p><em>“分服曾经用边界换来容量；跨服系统要做的，是在不拆掉这些边界的前提下，让玩家重新感觉自己身处同一个世界。”</em></p></blockquote>
+
+<p>上一章的在线平台把身份、好友、大厅与匹配从具体战斗服中抽离出来；而在 MMORPG 领域，这层平台能力恰恰为打通第 7 章留下的“分服孤岛”铺平了道路。此前，shard 与 realm 虽然复制出了容量，却留下长期后遗症：朋友选错服务器便无法一起游戏，新服拥挤而老服空旷，公会、角色名和经济被固定边界切开。进入 2000 年代后半段，厂商开始借助跨服匹配与联合调度，把“服务器”从玩家必须选择的世界，逐步改造成后台可重新组合的资源池。</p>
+
+<p>这不是简单取消分服。角色、资产、拍卖与公会仍需要明确归属，实时地图也仍由有限数量的进程承载。真正改变的是：<strong>玩家看见的社会边界，不再必须等于后台部署边界</strong>。</p>
+
+<p>从固定 realm 到动态切片，服务器演进的重点也由“复制多少个世界”转向“如何在多份世界之间安置玩家”。下面的跨服副本、跨服区域、连接服与 Megaserver，正是这条路线逐步扩大的四个阶段。</p>
+
+<h2 id="sec_matchmaking">11.1 2009：跨服匹配先打穿副本边界</h2>
+
+<p>最容易跨服的是生命周期短、规则封闭的实例。不同 realm 的玩家可以先进入统一队列，匹配完成后被送入临时地下城或战场；活动结束，再把结果写回各自角色。公共世界不必合并，跨服只发生在一个边界清楚的会话中。</p>
+
+<p>《魔兽世界》在 2009 年的 3.3 版本加入跨服务器 Dungeon Finder，使玩家能够自动组成地下城队伍。它缓解了小服和非高峰时段“找不到人”的问题，也改变了社区体验：组队范围扩大、等待缩短，但同服熟人关系在随机匹配中变弱。技术修补了人口密度，社会结构随之改变。</p>
+
+<p>从服务器视角看，这是一套“集合—会合—返回”流程：队列服务读取多个 realm 的角色条件，组成队伍并选择副本实例；实例只在活动期间持有战斗状态，完成后再把奖励、进度与离队状态送回角色原属世界。它不要求不同 realm 共用整套角色数据库，只要求跨服会话拥有稳定身份和明确的结果提交边界。</p>
+
+<aside class="callout note"><p class="callout-title">为什么副本最先跨服</p><p>副本拥有明确的开始、结束与参与名单，状态规模有限，失败后也容易整体回收。开放世界则包含地面物件、事件进度、资源刷新与大量偶遇，把不同世界临时拼接起来困难得多。</p></aside>
+
+<h2 id="sec_crz">11.2 2012：跨服区域让开放地图重新有人</h2>
+
+<p>只跨副本仍救不了空旷的练级地图。2012 年前后，《魔兽世界》开始部署 Cross-Realm Zones：系统把多个 realm 的玩家聚合到同一片低人口区域，使旧地图重新出现足够的人。角色仍属于原 realm，区域进程却可以接纳来自多个 realm 的玩家。</p>
+
+<p>这一步比跨服副本复杂。公共事件由谁推进？资源刷新按哪一套状态？玩家离队、换区或加入好友时应进入哪个实例？系统必须根据队伍、社交关系、负载和区域状态选择目标切片。服务器边界从“登录时决定一次”变成“移动过程中不断重算”。</p>
+
+<p>为了避免玩家每走几步就看见身边人消失，分配结果还要具有黏性：同一队伍尽量进入同一切片，已经相遇的玩家不应因瞬时负载被频繁拆开，切换地图时则要重新寻找合适实例。服务器开始同时优化容量和社会连续性；负载最均匀的分配，未必是体验最自然的分配。</p>
+
+<h2 id="sec_connected">11.3 Connected Realms：不搬角色，也能合并社区</h2>
+
+<p>传统合服会产生重名、经济冲击和身份迁移。2013 年起，《魔兽世界》的 Connected Realms 采用更温和的办法：保留原 realm 名称与角色归属，同时让若干 realm 在公会、拍卖、组队与公共世界层面表现得更像一个共同社区。</p>
+
+<p>这相当于在逻辑世界之上增加联合层。底层数据库可以继续记录原始来源，面向玩家的社交与经济能力则跨越边界。与一次性合库相比，连接关系更容易逐步上线，也能保留角色地址的一部分历史含义。</p>
+
+<p>保留来源意味着命名空间也必须显式化。两个 realm 可以各自拥有同名角色，跨服聊天、组队或交易时便要附带服务器后缀；公会、拍卖和邮件则需要知道哪些连接服属于同一联合范围。过去被机器边界隐式保证的“唯一”，现在必须由身份格式和服务规则明确表达。</p>
+
+<h2 id="sec_megaserver">11.4 2014：Megaserver 把服务器选择藏到后台</h2>
+
+<p>《激战 2》在 2014 年介绍 Megaserver System。系统不再让所有地图实例永久绑定固定世界服务器，而是根据语言、队伍、公会、好友与人口，把玩家放入合适的地图副本。玩家仍拥有世界归属，但日常地图人口由动态实例重新组织。</p>
+
+<p>同年正式运营的《上古卷轴 Online》从产品层面突出 Megaserver：玩家选择大区，而不是从长列表中挑选具体服务器。后台仍有许多地图与服务进程，只是部署拓扑被隐藏。所谓“一个 Megaserver”并非一个进程或一台机器，而是统一入口、共享身份与动态会话共同制造的产品感知。</p>
+
+<p>隐藏列表并不等于随机安置。系统若只按剩余容量填充实例，朋友和公会成员可能被拆散；若只追随社交关系，热门群体又会制造局部拥挤。Megaserver 的核心工作因而不是把机器做得巨大，而是持续回答“此刻应让这名玩家看见哪一份地图”，并在语言、社交与容量之间排序。</p>
+
+<aside class="callout warning"><p class="callout-title">Megaserver 不等于 EVE 单一分片</p><p>EVE Tranquility 追求同一区域内共享一份世界历史；Megaserver 通常允许同一地图同时存在多个实例，并按社交关系与容量分配玩家。两者都弱化服务器列表，但对“世界是否只有一份”的回答不同。</p></aside>
+
+<h2 id="sec_layering">11.5 Layering：人口洪峰下的临时平行世界</h2>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch11_orleans_cluster.svg" alt="多 silo 多 grain 的分布式集群结构"><figcaption>以微软 Orleans 虚拟 Actor 模型为例，可以把 <strong>Silo</strong> 类比为承载计算的服务器节点进程，把 <strong>Grain</strong> 类比为世界里的独立逻辑实体（如一名玩家、一个公会或一块地图实例）。多个 Silo 共同承载一个逻辑世界，每个 Grain 都有确定身份与独立状态，并可按需被消息唤起；Layering 正是这一思路的简化版本：把同一 realm 切成若干平行副本，让玩家在局部保持连续，又避免单进程撑爆。本书自制图，参考 Orleans 集群抽象。</figcaption></figure>
+
+<p>新版本上线、怀旧服开服或大型活动会在短时间内制造人口洪峰。永久开新服会留下日后的空服，单纯排队又浪费需求。Layering 因而成为折中：同一 realm 在高负载时生成若干完整世界层，每层拥有相对完整的区域集合；人口回落后再减少层数。</p>
+
+<p>Layering 与普通地图实例的差别在于范围更大，目的是让玩家在连续移动时尽量留在同一层，避免频繁切片破坏世界感。但全服事件、稀有资源与玩家交易仍可能穿过层边界。2020 年《魔兽世界》怀旧服重建安其拉战争物资时，Blizzard 专门说明了同一 realm 多个 layer 之间如何共享事件进度，显示“临时平行世界”必须重新汇聚到全服事实。</p>
+
+<p>安其拉案例还要求敲响甲虫之锣的关键角色能被不同 layer 的玩家看见。事件进度属于 realm，角色和周围场景却存在于具体 layer；一项设计需要同时协调全服事实与局部可见性。这正是 Layering 比普通扩容更难的地方：复制计算容易，决定哪些事实不能被复制更难。</p>
+
+<h2 id="sec_worldfeel">11.6 动态世界的代价：切片跳跃与共同历史</h2>
+
+<p>动态实例解决人口不均，也可能削弱世界的稳定感。玩家加入队伍后突然进入另一切片，眼前的采集物、敌人或陌生玩家会整体变化；离队后又可能被送回原实例。若切换规则不透明，玩家会把后台重分配理解为消失、抢怪或故障。</p>
+
+<p>系统还必须防止玩家把切片当作资源复制器。反复组队切层可能刷新稀有目标，跨服拍卖可能改变原服价格，跨区邀请也可能绕过排队。厂商因此为切片切换增加冷却、资格和绑定规则。世界边界被隐藏后，并没有消失，而是转化为玩家看不见却仍能碰到的政策。</p>
+
+<p>更深的取舍在于共同历史。固定 realm 让一群人长期分享同样的事件、经济和名声，代价是人口衰退后难以自救；动态世界总能凑出热闹地图，代价是路人关系更短暂。跨服史不是从落后分服走向先进统一服，而是在容量、社群和连续性之间重新选边界。</p>
+
+<h2 id="sec_identity">11.7 世界被重组后，什么仍必须唯一</h2>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch11_orleans_grain.svg" alt="Grain = identity + behavior + state"><figcaption>世界被拆成多份以后，最小可寻址单位需要三个不变量：<strong>身份</strong>（谁）、<strong>行为</strong>（能做什么）、<strong>状态</strong>（现在如何）。在微软 Orleans 的虚拟 Actor 模型中，这种逻辑实体被称为 <strong>Grain</strong>（对应游戏里的角色、队伍或副本实例），它由运行时动态分配到具体的服务器节点（<strong>Silo</strong>）上执行。跨服、Layering、Megaserver 的底层都在做同一件事：把“谁是谁、能做什么、现在什么样”与“它此刻驻留在哪台机器上”解耦。本书自制图，参考 Orleans Grain 抽象。</figcaption></figure>
+
+<p>跨服与动态实例没有消灭所有权，反而要求更精确地声明所有权：</p>
+<ul>
+<li><strong>角色身份</strong>需要全局可区分，或保留 realm 后缀；</li>
+<li><strong>队伍与好友关系</strong>要影响玩家被分配到哪个地图实例；</li>
+<li><strong>公会和拍卖</strong>必须规定跨服范围，避免经济边界含糊；</li>
+<li><strong>世界事件</strong>要明确是实例事实、realm 事实还是全局事实；</li>
+<li><strong>战利品与资源</strong>要避免玩家借切层重复获取；</li>
+<li><strong>故障恢复</strong>必须知道哪项服务对每种事实拥有最终解释权。</li>
+</ul>
+
+<p>早期分服把所有边界绑在一起：同服意味着同地图、同经济、同社交。跨服时代则把这些边界逐项拆开。地图可以临时共享，公会可以跨服，经济可能区域化，角色仍有来源。世界没有真正变成一个，而是从整块镜像变成可组合的多个边界。</p>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch11_datacenter_racks.jpg" alt="空置与半空置的服务器机柜阵列" loading="lazy"><figcaption>所有跨服、Layering、Megaserver 的方案，最终都要落在图里这样的机柜上：一列列标准机架，部分插满服务器、部分空着等待扩容。容量规划在云时代看似是“按需分配”，但在物理层，它仍然意味着这些金属柜子、这些 U 位、这些机柜之间的网络布线。摄影：Jemimus，<a href="https://commons.wikimedia.org/wiki/File:Empty_and_near-empty_server_racks_(2)_-_IMG_3631.jpg" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>。</figcaption></figure>
+
+<h2 id="sec_summary">11.8 总结</h2>
+<ul>
+<li>跨服副本首先利用短生命周期会话突破 realm 边界。</li>
+<li>Cross-Realm Zones 把跨服扩展到开放地图，服务器分配开始随位置和社交关系动态变化。</li>
+<li>Connected Realms 用联合层替代高风险的一次性合服。</li>
+<li>Megaserver 隐藏部署拓扑，但不必然维护唯一世界实例。</li>
+<li>Layering 用临时平行世界吸收人口洪峰，同时要求全服事实跨层汇聚。</li>
+</ul>
+
+<h2 id="sec_refs">11.9 本章史料</h2>
+<ul>
+<li><a href="https://worldofwarcraft.blizzard.com/en-us/news/5393667/cross-realm-zones-coming-to-beta" target="_blank" rel="noopener noreferrer">Blizzard - Cross-Realm Zones Coming to Beta</a></li>
+<li><a href="https://worldofwarcraft.blizzard.com/en-us/news/11393305/connected-realms-update-8-20" target="_blank" rel="noopener noreferrer">Blizzard - Connected Realms Update</a></li>
+<li><a href="https://www.guildwars2.com/en/news/introducing-the-megaserver-system/" target="_blank" rel="noopener noreferrer">Guild Wars 2 - Introducing the Megaserver System</a></li>
+<li><a href="https://worldofwarcraft.blizzard.com/news/23504702/engineers-workshop-recreating-the-ahnqiraj-war-effort" target="_blank" rel="noopener noreferrer">Blizzard - Recreating the Ahn'Qiraj War Effort</a></li>
+</ul>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

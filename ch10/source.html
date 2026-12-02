@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第10章 大厅、目录与匹配：在线平台的形成 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch10" data-ch-num="10">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第10章 大厅、目录与匹配：在线平台的形成</h1>
+<article class="source-text content-text">
+<blockquote><p><em>“网络游戏先解决了怎样运行一局，随后才发现：让玩家找到这一局、加入这一局，并在下一局再次相遇，同样需要服务器。”</em></p></blockquote>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch10_gateway.svg" alt="连接网关把客户端会话路由到大厅、战斗与社交服务"><figcaption>在线平台形成后，玩家不再分别连接每项功能：账号会话经由网关进入大厅、社交与对局服务。图示为现代结构的抽象，用来解释从服务器目录到统一平台的长期演进。本书自制图。</figcaption></figure>
+
+<p>前九章关注一局游戏或一个持续世界内部如何裁决、同步和扩展。但 1990 年代中后期，商业网络游戏遇到另一组问题：玩家怎样知道哪里有服务器？怎样确认版本一致？好友在哪一局？一台服务器满员后去哪里？比赛结束后，身份、好友与战绩又由谁保存？</p>
+
+<p>答案不是继续把战斗服务器做大，而是在战斗之外建立一层在线平台。它先以服务器列表和聊天室出现，随后吸收账号、好友、匹配、更新、反作弊与支付。游戏服务器史由此分成两条并行链路：<strong>对局数据面</strong>负责实时模拟，<strong>平台控制面</strong>负责让玩家与对局相遇。</p>
+
+<h2 id="sec_direct">10.1 直接输入地址的年代</h2>
+
+<p>早期 PC 联机常要求玩家知道主机的 IP 地址，或从论坛、IRC 和熟人那里取得地址后手动连接。这种方式适合固定社群，却不适合大众市场：地址会变，服务器可能满员，地图和模组可能不同，玩家也无法在进入前判断延迟与规则。</p>
+
+<p>服务器浏览器改变了这件事。游戏或外部工具向一个<strong>主服务器（master server）</strong>查询当前公开服务器，再逐个取得名称、地图、人数、延迟和规则。主服务器通常不运行比赛，也不保存比赛中的权威状态；它维护的是“去哪里玩”的目录。目录服务因此成为战斗服之外最早独立出来的平台组件。</p>
+
+<p>这套体系依赖一种轻量的登记关系：战斗服启动后向主服务器报告地址并定期发送心跳，目录据此剔除已经离线的节点；客户端先取得候选列表，再直接探测各服务器的延迟和状态。目录无需承受每一帧游戏流量，却掌握整个社区的入口。后来云端战斗实例的注册与服务发现更自动化，基本分工仍可追溯到这里。</p>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch10_server_room.jpg" alt="小型服务器机房：1U 机架、APC UPS 与黄色以太网线" loading="lazy"><figcaption>早期的游戏服务器目录、登录认证与社区主服务器，最初往往就部署在图中这样的小型机房机架里：几台 1U 服务器、交换机与以太网线，加上一台 UPS 维持不间断在线。与高算力的战斗服不同，目录和平台控制面并不承担每帧模拟，却要求全天候可访问，好让分散在各地的玩家随时查到列表并完成握手。摄影：ProjectManhattan，<a href="https://commons.wikimedia.org/wiki/File:Network_cables_in_server_room.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>。</figcaption></figure>
+
+<p>服务器列表也形成了早期 PC 联机特有的公共空间。玩家按地图、模组、延迟和人数挑选服务器，逐渐记住某些常驻名称和管理员。平台尚未替玩家决定对手，目录只是把选择权从论坛地址搬进游戏界面；这种“浏览后加入”的传统，后来与自动匹配长期并存。</p>
+
+<aside class="callout note"><p class="callout-title">目录不是裁判</p><p>主服务器告诉客户端有哪些对局服务器，战斗服务器才推进具体世界。把二者分开后，目录可以短暂故障而不立即终止已经开始的比赛；战斗服也可以动态上线、下线或迁移，而不要求玩家记住地址。</p></aside>
+
+<h2 id="sec_battlenet">10.2 Battle.net：把聊天室、身份和游戏入口合在一起</h2>
+
+<p>Blizzard 于 1996 年随《暗黑破坏神》推出 Battle.net。它的重要性不只是提供联网入口，而是把聊天室、玩家身份、游戏创建与加入收进同一个客户端体验。玩家不必离开游戏寻找地址；登录平台、进入频道、创建或加入游戏，成为连续流程。</p>
+
+<p>初代 Battle.net 的中心服务并不意味着每一局都采用现代意义上的专用权威服务器。《暗黑破坏神》等早期作品仍可能把具体模拟交给参与者。真正的历史转折是：<strong>发现玩家、组织会话和维持身份开始由厂商运营的常驻服务承担</strong>。网络游戏从一次连接变成了一项持续运营的关系。</p>
+
+<p>此后《星际争霸》《暗黑破坏神 II》和《魔兽争霸 III》不断扩展 Battle.net 的角色。版本更新、天梯、账号与反作弊逐渐与匹配入口绑定。平台掌握的不是某一帧角色坐标，而是“谁可以进入哪个版本、与谁比赛、结果如何被记录”的秩序。</p>
+
+<p>天梯尤其改变了会话的意义。单局服务器只知道这一场的开始和结束，平台却能把许多场结果串成赛季记录，并以此影响下一次配对。游戏由一连串互不相干的 IP 连接，变成有身份、有历史、可治理的竞赛网络；服务器史从实时同步延伸到跨局连续性。</p>
+
+<h2 id="sec_gamespy">10.3 GameSpy：第三方目录成为基础设施</h2>
+
+<p>同一时期，许多厂商没有能力独立建设全球服务器目录。1996 年出现的 QSpy 最初服务于《雷神之锤》服务器搜索，随后演变为 GameSpy。它把服务器浏览、匹配和相关在线能力封装成可供多款游戏使用的中间层。</p>
+
+<p>第三方目录降低了中小团队进入互联网多人市场的门槛，也制造了新的集中风险。只要游戏把发现服务器的入口绑定到某个平台，即使战斗程序仍能运行，目录关闭也会让普通玩家难以找到彼此。2014 年 GameSpy 服务关闭时，大量旧游戏必须迁移、打补丁或失去官方联机入口，清楚展示了平台依赖如何影响游戏的可保存性。</p>
+
+<p>这次关闭也促使一些发行商把目录迁往自营服务，社区则通过替代主服务器、修改 hosts 或直接连接维持旧作。在线游戏保存由此不再只是保留客户端和战斗服二进制，还要记录目录协议、认证流程、密钥关系与版本分发方式。平台层越便利，历史保存需要复原的拼图就越多。</p>
+
+<aside class="callout warning"><p class="callout-title">服务器仍在，不等于游戏仍可联机</p><p>在线游戏至少依赖身份、版本、目录、会话与战斗等多层服务。保存战斗服程序，只能保存其中一层；若登录密钥、主服务器协议或匹配入口消失，玩家依然可能无法抵达对局。</p></aside>
+
+<h2 id="sec_console">10.4 Xbox Live：主机联网成为统一服务</h2>
+
+<p>2002 年上线的 Xbox Live 把统一账号、好友列表、语音与跨游戏在线身份带入主机生态。此前主机联网往往由单个作品自行处理；平台化之后，玩家身份先属于主机网络，再进入具体游戏。开发团队不再需要从零发明登录和好友体系，在线能力也成为硬件平台的长期承诺。</p>
+
+<p>这种统一同时加强了平台治理。谁能登录、谁被封禁、哪些地区可用、服务何时下线，都不再只由单款游戏决定。服务器架构由纯技术选择扩展为平台政策：身份、合规、订阅和内容分发开始与实时联机共享同一入口。</p>
+
+<p>Xbox 360 时代又把水平估计和自动配对系统化。Microsoft Research 公开的 TrueSkill 用概率分布表示玩家能力，并从组队比赛结果更新估计。具体游戏仍可选择自己的规则，但“按水平寻找一场合适比赛”开始成为平台可以提供的通用能力，而不只是每款作品各自维护的一张积分表。</p>
+
+<h2 id="sec_steam">10.5 Steam：分发平台吸收多人基础设施</h2>
+
+<p>Valve 于 2003 年推出 Steam，最初的重要任务包括更新与分发；随着平台扩展，它逐渐提供好友、群组、服务器浏览、Lobby、匹配与 Steamworks 接口。安装版本、在线身份和多人入口由同一客户端管理，解决了早期 PC 联机中“版本不一致”和“找不到服务器”这两个长期问题。</p>
+
+<p>Lobby 是这段演进中的关键抽象。它不是地图里的房间，而是一组准备共同进入游戏的玩家与元数据：队长、成员、模式、地区、权限和连接信息。匹配系统先在平台层形成队伍，再把队伍交给监听主机或专用战斗服。至此，“找人”和“打这一局”成为可独立扩展的两个阶段。</p>
+
+<p>Lobby 还把社交关系与网络拓扑隔开。队伍可以在战斗服创建前成立，也能在比赛结束后继续存在；若某局使用监听主机，平台可协助选择房主和传播连接信息，若使用专用服务器，同一支队伍则被整体分配过去。玩家看到的是稳定队伍，底层承载方式可以逐局变化。</p>
+
+<h2 id="sec_automatch">10.6 从服务器列表到自动匹配</h2>
+
+<p>自动匹配没有简单取代服务器浏览器，而是服务于不同的社区形态。长期运营的社区服强调固定规则、管理员和熟人关系，列表让玩家主动选择；竞技排位强调水平接近、地区延迟与开局速度，队列让平台统一决策。许多 PC 游戏同时保留两者，主机和移动游戏则更多把服务器拓扑完全藏到后台。</p>
+
+<p>匹配算法因此成为容量与公平之间的调节器。条件太严格，玩家等待过久，空闲战斗服也无法开局；条件放宽过快，又会造成水平或网络质量失衡。平台通常随等待时间逐步扩大水平区间、地区范围或队伍组合。这个决策发生在战斗服之外，却直接决定战斗服将承载怎样的一群人。</p>
+
+
+
+<h3 id="sec_rating">评分模型：从 Elo 到 TrueSkill</h3>
+
+<p>自动匹配要决定“谁和谁一局”，前提是估计玩家水平。物理学家 Arpad Elo 为国际象棋设计的等级分（1960 年美国棋协采用、1970 年国际棋联接纳）用双方分差算期望胜率并按赛果调分，成为网游借用的起点，但它专为单挑设计，不支持团队且收敛慢。2004 年《光环 2》在 Xbox Live 推行播放列表匹配后，新手定位不准频繁破坏多方对局，痛点被规模放大。微软剑桥研究院的 Herbrich、Minka 与 Graepel 随后提出 TrueSkill（NIPS 2006），把水平建模为正态分布（均值 μ 为实力、标准差 σ 为不确定性）：新玩家 σ 大、收敛快，原生支持团队与平局，对外常显示保守值 μ−3σ。它随 Xbox Live 落地于《光环 3》等作；2018 年 TrueSkill 2 又纳入局内表现。评分从此由算术记分转向概率推断。</p>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch10_drain.svg" alt="连接网关在升级前优雅排空旧连接"><figcaption>控制面与数据面分家之后，网关可以独立于战斗服做“优雅发布”：先停止接受新会话、再把旧玩家引导到其它网关或等待本场结束。这一节会展开这套分工。图示为该流程的抽象。本书自制图。</figcaption></figure>
+
+<h2 id="sec_controlplane">10.7 控制面与数据面的分家</h2>
+
+<p>从 Battle.net、GameSpy、Xbox Live 到 Steam，在线平台逐步形成一套稳定分工：</p>
+<ul>
+<li><strong>身份与权限</strong>确认玩家是谁、拥有哪些资格；</li>
+<li><strong>目录与大厅</strong>描述有哪些服务器、队伍和玩法入口；</li>
+<li><strong>匹配</strong>按地区、水平、队伍规模和等待时间组织玩家；</li>
+<li><strong>会话分配</strong>选择已有服务器，或启动新的对局实例；</li>
+<li><strong>战斗服务器</strong>只负责这一局的实时模拟与裁决；</li>
+<li><strong>结果服务</strong>接收经过验证的赛果，更新排名与长期记录。</li>
+</ul>
+
+<p>这次分家不仅让战斗服可以短命（一局结束即可销毁），也让接入层的<strong>连接网关</strong>得以独立演进：升级或扩缩容时，网关只需停止接收新会话并优雅排空（drain）旧连接，即可在不中断已开局战斗服的前提下完成切换。账号、好友与排名则跨越许多局长期存在。服务器从“一台承载游戏的机器”变成一组生命周期不同、权威范围不同的服务。现代在线游戏的后台轮廓，就在这一时期形成。</p>
+
+<h2 id="sec_summary">10.8 总结</h2>
+<ul>
+<li>服务器浏览器把“记住地址”改成了可查询的目录。</li>
+<li>Battle.net 把聊天室、身份和游戏入口合成持续运营的平台体验。</li>
+<li>GameSpy 证明第三方多人基础设施可以普及，也暴露了集中停服风险。</li>
+<li>Xbox Live 与 Steam 把在线身份、分发、好友、Lobby 和匹配提升为平台能力。</li>
+<li>平台控制面与实时数据面分开后，对局可以临时创建，身份和关系则长期保存。</li>
+</ul>
+
+<h2 id="sec_refs">10.9 本章史料</h2>
+<ul>
+<li><a href="https://developer.valvesoftware.com/wiki/Master_Server_Query_Protocol" target="_blank" rel="noopener noreferrer">Valve Developer Community - Master Server Query Protocol</a></li>
+<li><a href="https://partner.steamgames.com/doc/features/multiplayer/matchmaking" target="_blank" rel="noopener noreferrer">Steamworks - Matchmaking and Lobbies</a></li>
+<li><a href="https://store.steampowered.com/sale/steam20" target="_blank" rel="noopener noreferrer">Steam 20th Anniversary</a></li>
+<li><a href="https://www.microsoft.com/en-us/research/project/trueskill-ranking-system/" target="_blank" rel="noopener noreferrer">Microsoft Research - TrueSkill Ranking System</a></li>
+<li><a href="https://www.ign.com/articles/2014/04/03/gamespy-multiplayer-shutting-down-hundreds-of-games-at-risk" target="_blank" rel="noopener noreferrer">IGN - GameSpy Multiplayer Shutting Down</a></li>
+<li><a href="https://www.microsoft.com/research/publication/trueskilltm-a-bayesian-skill-rating-system" target="_blank" rel="noopener noreferrer">Herbrich, Minka &amp; Graepel, TrueSkill: A Bayesian Skill Rating System, NIPS 2006（Microsoft Research）</a></li>
+<li><a href="https://www.herbrich.me/papers/Game-Developer-Feature-Article-Graepel-Herbrich.pdf" target="_blank" rel="noopener noreferrer">Graepel &amp; Herbrich, Ranking and Matchmaking, Game Developer Magazine, 2006</a></li>
+<li><a href="https://www.microsoft.com/en-us/research/publication/trueskill-2-improved-bayesian-skill-rating-system/" target="_blank" rel="noopener noreferrer">Minka et al., TrueSkill 2: An improved Bayesian skill rating system（Microsoft Research，2018）</a></li>
+<li><a href="https://www.gameres.com/908465.html" target="_blank" rel="noopener noreferrer">匹配机制 Elo 系统介绍与 TrueSkill 系统原理研究（GameRes，中文技术综述）</a></li>
+</ul>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第12章 全球化联机：中继网络、跨平台与边缘节点 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch12" data-ch-num="12">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第12章 全球化联机：中继网络、跨平台与边缘节点</h1>
+<article class="source-text content-text">
+<blockquote><p><em>“服务器进入全球化阶段后，问题不再只是能否容纳更多玩家，而是如何让相隔半个地球、使用不同平台的人仍能进入一场可信的比赛。”</em></p></blockquote>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch12_global_regions.svg" alt="全球服务把实时会话分布到不同地区，同时共享账号和社交身份"><figcaption>全球在线游戏的常见分层：实时会话靠近玩家，账号、社交与部分长期状态拥有更大的共享范围。它不是固定产品架构，而是区域化实时服务与全球控制面的历史趋势。本书自制图。</figcaption></figure>
+
+<p>早期互联网游戏首先服务同城、同国或同一运营大区。随着宽带普及、数字分发和全球发行成为常态，玩家开始期待同一账号跨设备登录、与海外好友组队，并在任何时间找到对手。物理距离却没有消失：光在光纤中传播仍需要时间，公网路由也不会总走最短路径。</p>
+
+<p>2000 年代后半段到 2020 年代，游戏网络因此出现三项相互关联的变化：实时服务器向多个地区扩散，厂商开始经营或租用更可控的传输路径，主机与 PC 的平台围墙逐步被跨平台身份和联机打通。</p>
+
+<p>这一次扩张不再以“单台服务器能装多少人”为唯一尺度，而以可达性衡量：哪些地区能获得可接受延迟，哪些平台能互认身份，哪些公网故障可以被绕开。服务器开始从机房中的进程，延伸为覆盖全球的连接体系。</p>
+
+<h2 id="sec_regions">12.1 从一个机房到多个实时地区</h2>
+
+<p>当服务器只部署在北美，欧洲和亚洲玩家必须承担跨洋往返。最直接的改进是在主要市场分别部署实时服务器，让匹配系统根据队伍成员的测量延迟选择地区。于是“选择服务器”从玩家手动挑选列表，逐渐变成平台在后台完成的区域决策。</p>
+
+<p>区域化也重新划分状态。位置、技能和命中只需在一场比赛所在地区内保持低延迟；账号、好友、封禁和购买记录则希望跨地区可见。把所有数据做成全球强一致会放大延迟，把所有数据彻底分区又会破坏跨区身份。现代全球游戏通常让不同事实拥有不同地理边界。</p>
+
+<p>这也改变了“服务器容量”的含义。一个游戏可能全球仍有空闲机器，某个晚高峰地区却已经排队；把玩家送往另一洲能够开局，却会明显增加交互延迟。容量从单一总数变成按地区、时段和模式切开的库存，匹配系统必须在等待与网络质量之间决定是否跨区借用。</p>
+
+<aside class="callout note"><p class="callout-title">“全球服”不是所有计算集中在全球中心</p><p>产品可以拥有统一账号和世界观，同时把实时比赛放在多个地区。对玩家而言是一个服务，对底层而言是许多区域会话与若干共享控制面。统一体验与集中部署不是同义词。</p></aside>
+
+<h2 id="sec_routes">12.2 公网不够稳定：专用骨干与中继出现</h2>
+
+<p>传统客户端通常把 UDP 数据交给互联网，由运营商之间的路由协议决定路径。路径可能绕行、拥塞或在会话中改变；开发者只能看见端到端结果，却难以控制中间网络。竞技游戏把几十毫秒差异都暴露给玩家后，网络路径本身开始成为产品能力。</p>
+
+<p>大型厂商逐步把玩家流量尽早引入自己的骨干或合作网络，再从靠近服务器的位置送出。Riot Games 曾公开介绍 Riot Direct：通过与运营商互联和自建骨干，减少不可控的公网段。Valve 的 Steam Datagram Relay 则让数据先进入中继网络，隐藏服务器地址，并可在路径恶化时选择其他路线。</p>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch12_submarine_cable.jpg" alt="历代跨洋海底电缆剖面对照" loading="lazy"><figcaption>专用骨干与中继网络并不是凭空冒出来的——它们在物理层依赖的是图里这种跨洋海底电缆：从早期粗重的同轴电缆，到后来的光纤复合缆，一层包一层地保护里面几根发丝细的光纤。游戏流量经中继提速，也只是借用这些海底光缆中的一条逻辑通道。摄影：Chris 73，<a href="https://commons.wikimedia.org/wiki/File:Cross_section_of_submarine_cables.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>。</figcaption></figure>
+
+<p>中继不创造超越物理极限的低延迟。它的价值是让路径更可测、更稳定，也能缓解直接暴露服务器 IP 带来的拒绝服务攻击风险。服务器权威之外，传输路径本身也开始由平台托管。</p>
+
+<p>隐藏地址在竞技游戏中尤其重要。若客户端直接知道战斗服 IP，攻击者可以在关键比赛中针对具体实例发起流量攻击；经由中继后，公开目标变成可扩展、可清洗的入口，真正的战斗服只接受平台网络转来的数据。中继由单纯“转发包”的工具，演变为服务器身份与防护边界的一部分。</p>
+
+<p>专用骨干与中继代表两种可以组合的路径控制。前者尽量改善长距离主干，后者让玩家先接入附近节点并隐藏终点。它们都不保证每条路线永远更短，因此需要持续测量；当某段网络退化，平台才能在多个入口或路径之间作出调整。</p>
+
+<h2 id="sec_measurement">12.3 匹配系统开始理解网络</h2>
+
+<p>早期匹配主要按玩家数量和水平组队；全球化之后，它还必须考虑每个人到各候选地区的延迟、抖动和丢包。一支跨洲队伍可能不存在让所有人都满意的地区，系统只能在等待时间、公平和社交意愿之间折中。</p>
+
+<p>网络测量通常发生在匹配前，而不是等进入比赛才发现不可用。客户端探测多个入口，平台保存近期质量，再选择战斗服位置。这里形成一个新的反馈回路：部署位置影响测量，测量影响匹配，匹配结果又决定哪些地区需要更多容量。</p>
+
+<p>多人队伍让这个选择更棘手。选择所有成员平均延迟最低的地区，可能让其中一人极差；照顾最慢成员，又可能牺牲多数人的体验。系统还要区分稳定的 80 毫秒与不断抖动的 50 毫秒，并考虑丢包、排队与服务器余量。网络质量从比赛开始后的监控指标，前移成了创建比赛之前的输入。</p>
+
+<h2 id="sec_crossplay">12.4 跨平台联机：统一身份比统一网络更难</h2>
+
+<p>PC、Xbox、PlayStation、Switch 和移动设备长期拥有各自账号、好友、补丁审核与联网政策。即使它们都能发送 IP 数据包，也不代表玩家可以直接互认。跨平台联机首先要解决账号映射、好友关系、邀请、封禁和隐私许可，其次才是把玩家送入同一场比赛。</p>
+
+<p>2010 年代末，《堡垒之夜》等大型在线游戏推动跨平台成为大众预期。Epic 后来把跨平台账号、社交覆盖层和相关能力作为 Epic Online Services 提供给其他开发者。平台层再次扩张：它不仅发现服务器，还要把多个封闭身份系统映射为同一游戏身份。</p>
+
+<p>这种映射通常不能抹掉原平台账号。一个玩家可能同时绑定主机、PC 与移动身份，解绑、儿童账号、隐私设置和平台封禁都要继续生效。游戏平台因此维护的是身份关系图，而不是简单的一张用户名表；跨平台队伍进入战斗服之前，控制面已经完成多方资格判断。</p>
+
+<p>输入设备又带来新的公平边界。手柄辅助瞄准、键鼠转向速度、移动端性能和主机帧率并不相同。匹配系统可能按输入方式分池，允许队伍主动跨池，或由玩法规则补偿差异。跨平台扩大人口池，也把硬件差异带入服务器裁决。</p>
+
+<p>版本同步同样成为硬约束。主机补丁要经过平台流程，PC 更新可能更快，移动商店又有自己的发布时间；只要协议或玩法数据不兼容，统一账号也无法让玩家同场。跨平台联机迫使版本发布、匹配池和服务器兼容窗口共同规划，全球发行由此从网络问题扩展为发布协调问题。</p>
+
+<h2 id="sec_edge">12.5 边缘节点：靠近玩家，但不复制全部世界</h2>
+
+<p>“边缘”在游戏中承担多种工作：下载补丁、分发静态资源、接收登录、转发实时流量，或直接运行短生命周期对局。并非每项功能都适合下沉。内容分发可以复制，账号写入需要明确权威；中继节点可以无状态扩展，持续世界区域则要处理所有权与迁移。</p>
+
+<p>容器编排和云基础设施让按地区启动游戏服务器更容易。Agones 等项目把专用游戏服务器作为可调度资源管理：控制面决定在哪个集群分配实例，具体战斗进程仍按传统实时循环推进。云没有消除游戏服务器的特殊性，只是把部署和回收进一步自动化。</p>
+
+<h2 id="sec_platformization">12.6 全球网络能力走向平台化</h2>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch12_ibm_rack.jpg" alt="IBM 服务器机柜内部：双电源、黄色与蓝色以太网线" loading="lazy"><figcaption>中继与边缘节点背后的硬件仍然长得像图里这样：双电源、机柜内部被彩色的以太网线和光纤塞满，单点故障由冗余消除。把它放在“平台化”这一节，是因为云时代的“租一台机器”实质上仍是租用这样的机柜——只是多了一层调度器把入口藏了起来。摄影：<a href="https://commons.wikimedia.org/wiki/File:Inside_IBM_Server.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by/2.0/deed.en" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>。</figcaption></figure>
+
+<p>早期只有大型发行商能够自建账号体系、机房与网络骨干。进入 2010 年代后，Steamworks、Epic Online Services、云区域和开源游戏服编排工具把其中一部分能力交给更多团队复用。开发者仍要编写权威模拟，却不必从零建设全球入口、中继、跨平台社交和实例调度。</p>
+
+<p>平台化降低了覆盖多个地区的门槛，也延续了第 10 章的依赖问题：一款游戏的可联机性可能绑定身份提供方、中继协议、证书和云区域。战斗服程序即使保存完好，缺少这些外部关系仍可能无法重建原体验。全球化让网络更可靠，同时让完整系统的边界扩展到更多运营者。</p>
+
+<h2 id="sec_tradeoff">12.7 全球化没有统一所有边界</h2>
+
+<p>全球服务最终形成多层地理结构：</p>
+<ul>
+<li>下载与图片尽量广泛缓存；</li>
+<li>登录入口和中继靠近玩家；</li>
+<li>实时会话按地区分配，避免跨洋模拟；</li>
+<li>账号、好友与封禁拥有更大的共享范围；</li>
+<li>经济与合规数据可能继续按运营区域隔离；</li>
+<li>跨区组队由匹配系统显式承担延迟代价。</li>
+</ul>
+
+<p>这段历史的核心不是“所有服务器上云”，而是服务器边界从机器和 realm 继续分解到网络路径、身份平台与地理区域。玩家得到统一入口，后台则比过去更加分布式。</p>
+
+<h2 id="sec_summary">12.8 总结</h2>
+<ul>
+<li>多地区部署用地理复制缩短实时路径，同时迫使不同状态采用不同共享范围。</li>
+<li>专用骨干与中继网络把不可控公网路径变成平台可观测、可切换的能力。</li>
+<li>匹配系统开始把延迟、抖动和地区容量纳入决策。</li>
+<li>跨平台联机的核心是统一身份、社交和政策，不只是网络协议兼容。</li>
+<li>边缘化适合入口、中继和短会话，持续世界仍需要清晰的状态所有权。</li>
+</ul>
+
+<h2 id="sec_refs">12.9 本章史料</h2>
+<ul>
+<li><a href="https://technology.riotgames.com/news/fixing-internet-real-time-applications-part-ii" target="_blank" rel="noopener noreferrer">Riot Games Technology - Fixing the Internet for Real Time Applications</a></li>
+<li><a href="https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay" target="_blank" rel="noopener noreferrer">Steamworks - Steam Datagram Relay</a></li>
+<li><a href="https://onlineservices.epicgames.com/en-US/news/epic-online-services-expands-free-crossplay-overlay-from-pc-to-consoles" target="_blank" rel="noopener noreferrer">Epic Online Services - Crossplay Overlay</a></li>
+<li><a href="https://agones.dev/site/" target="_blank" rel="noopener noreferrer">Agones - Host, Run and Scale Dedicated Game Servers</a></li>
+</ul>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">连接网关路由</title><desc id="desc">客户端通过单一连接网关路由到战斗、大厅和社交服务。</desc>
+  <rect width="960" height="500" fill="#f6f5ef"/>
+  <g font-family="Consolas,monospace" font-size="18" fill="#24231f" text-anchor="middle">
+    <rect x="70" y="180" width="150" height="70" rx="8" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
+    <text x="145" y="222">客户端</text>
+    <rect x="365" y="145" width="210" height="140" rx="8" fill="#fce7da" stroke="#e2551b" stroke-width="4"/>
+    <text x="470" y="208" font-size="24" font-family="Georgia,serif">网关</text>
+    <text x="470" y="238" fill="#7b7464">会话 / 路由</text>
+    <rect x="720" y="60" width="165" height="60" rx="8" fill="#fffdf6" stroke="#3f4a4f" stroke-width="2"/>
+    <text x="802" y="97">战斗服务</text>
+    <rect x="720" y="180" width="165" height="60" rx="8" fill="#fffdf6" stroke="#3f4a4f" stroke-width="2"/>
+    <text x="802" y="217">大厅服务</text>
+    <rect x="720" y="300" width="165" height="60" rx="8" fill="#fffdf6" stroke="#3f4a4f" stroke-width="2"/>
+    <text x="802" y="337">社交服务</text>
+  </g>
+  <g stroke="#171715" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M220 215h145"/>
+    <path d="M575 190c60-70 90-95 145-100"/>
+    <path d="M575 215h145"/>
+    <path d="M575 240c60 70 90 90 145 90"/>
+  </g>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#171715"/></marker></defs>
+  <text x="70" y="440" font-family="Georgia,serif" font-size="34" fill="#171715">连接网关</text>
+  <text x="370" y="440" font-family="Consolas,monospace" font-size="18" fill="#7b7464">一条连接，多条后端路由</text>
+</svg>

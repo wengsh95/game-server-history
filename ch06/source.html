@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第6章 猫鼠三十年：反作弊攻防史 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch06" data-ch-num="6">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第6章 猫鼠三十年：反作弊攻防史</h1>
+<article class="source-text content-text">
+<blockquote><p><em>“权威服务器守住了规则的裁决权，却守不住玩家机器上发生的一切——反作弊，就是把战场推进到敌占区的战争。”</em></p></blockquote>
+
+<p>第 3 章立下了这个行业最重要的一条军规：<strong>永远不要相信客户端</strong>。权威服务器可以拒绝“我一拳打了一万伤害”这种荒谬输入，但它有一个天然盲区——<strong>合法输入背后的非法来源</strong>。透视挂读取的是客户端本来就收到的数据，自瞄挂发出的是完全合法的鼠标移动，加速挂只是把时间戳拨快了一点。服务器看到的每个包都“符合协议”，可背后操纵它们的不是人类的手。于是一场持续三十年的猫鼠游戏开场了：作弊者在玩家的机器上动手，防御者也只能跟进到玩家的机器上作战——这正是反作弊在架构与伦理上双重纠结的根源。紧接前两章的同步路线与延迟战争，本章从 1990 年代末写起，沿着“如何在不可信的客户端机器上守住可信对局”这条线索推进。</p>
+
+<h2 id="sec_serverside">6.1 第一道防线：服务器侧校验</h2>
+
+<p>最早的反作弊就是服务器逻辑本身。早期网游管理员靠肉眼盯日志封号；稍后，服务器开始对输入做合理性校验——移动速度超过上限、攻击间隔短于技能公共冷却、两次位置更新之间的位移在物理上不可能，都可以判定异常。中国玩家熟悉的“变速齿轮”是这类攻防的经典标本：它通过加速客户端的时钟让角色移动、攻击全面提速，而服务器的对策是维护自己的权威时间轴，对客户端上报的动作频率做限速与回滚。服务器侧校验的美妙之处在于作弊者完全无法触碰——检测逻辑跑在机房里；局限也同样明显：它只能抓“结果异常”的作弊，对透视、自瞄这类“结果看似合法”的作弊无能为力。第 5 章讲过的延迟补偿在这里显出它的另一面：服务器为了公平而回放过去，也给了时间类作弊更多可钻的缝隙。</p>
+
+<h2 id="sec_clientside">6.2 客户端反作弊登场：PunkBuster 与 VAC</h2>
+
+<p>2000 年，独立开发商 Even Balance 推出 PunkBuster 测试版，最早针对《半条命》模组（TFC 与《反恐精英》）；2001 年底首次商业集成于《重返德军总部》，2002 年集成至《雷神之锤 3》，后来成为《战地》系列的标配。它的思路直白：在玩家机器上常驻一个进程，扫描内存中已知外挂的特征码，发现即踢出并报告服务器管理员。2001 年，Even Balance 因得不到 Valve 支持而停止维护《反恐精英》版本，Valve 决定自研——2002 年，Valve Anti-Cheat（VAC）随《反恐精英》上线，此后成为 Steam 平台的标准组件。VAC 定义了此后二十年客户端反作弊的两个关键设计：一是<strong>特征码库对抗</strong>，把已知外挂的字节特征入库比对，工程师持续分析新样本；二是<strong>延迟封禁</strong>——检测到作弊后不立即处理，数天甚至数周后才封号，让外挂作者无法通过“改一版试一版”快速定位检测逻辑。仅 2006 年 11 月的一周内，VAC 就侦测到超过一万次作弊企图；至 2012 年，被 VAC 封禁的 Steam 账户已超过 150 万个。</p>
+
+<aside class="callout note"><p class="callout-title">案例卡：延迟封禁的博弈论</p><p>VAC 初版只封 24 小时，2005 年 VAC2 改为永久封禁，且从不告知玩家检测日期与作弊类型。延迟封禁牺牲了“即时正义”，换来的是切断外挂开发者的反馈回路：一批用户在数周后集体被封，外挂作者无法确定是哪一版、哪个特征暴露了。这是反作弊系统第一次显式地把“信息不对称”当成武器。参考：<a href="https://help.steampowered.com/zh-cn/faqs/view/571A-97DA-70E9-FF74" target="_blank" rel="noopener noreferrer">Valve Anti-Cheat 系统说明（Steam 官方）</a>。</p></aside>
+
+<h2 id="sec_warden">6.3 Warden 事件：反作弊撞上隐私红线</h2>
+
+<p>2005 年，安全研究员 Greg Hoglund 逆向了《魔兽世界》内置的反作弊模块 Warden，发现它约每 15 秒扫描一次玩家机器上所有运行进程的窗口标题等信息并回传暴雪，用以识别自动打怪的“机器人”程序。Hoglund 与密码学家 Bruce Schneier 公开将其定性为“间谍软件”，电子前哨基金会（EFF）称之为“对隐私的大规模侵犯”；暴雪则援引最终用户许可协议（EULA），强调不收集个人身份信息。Hoglund 甚至发布了监视 Warden 行为的工具“The Governor”作为回应。这场争论没有输赢，却给行业划出了一条永久的张力线：<strong>反作弊软件与间谍软件使用同样的技术手段，区别只在目的与授权</strong>——而“玩家点了同意”是否构成充分授权，从 2005 年争论至今。Hoglund 后来把这段研究写成了《Exploiting Online Games》，成为游戏安全领域的经典文献。</p>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch18_hacker_binary.jpg" alt="披着兜帽的身影在二进制数字背景下操作键盘" loading="lazy"><figcaption>把战场推进到玩家机器上之后，反作弊也开始在媒体里被这样视觉化：二进制数据流、匿名身影、屏幕之外的操作。现实没有这么戏剧化，但“反作弊需要拿到比普通应用更深的权限”这一事实，确实让“权限让渡”成为反作弊三十年里始终未解的伦理命题。摄影：David Whelan，<a href="https://commons.wikimedia.org/wiki/File:Cliche_Hacker_and_Binary_Code_(26614834084).jpg" target="_blank" rel="noopener noreferrer">CC0 1.0</a>。</figcaption></figure>
+
+<h2 id="sec_kernel">6.4 军备竞赛下沉：内核级反作弊</h2>
+
+<p>2010 年代后期，外挂产业化：付费订阅、客服答疑、“过检测”承诺写进商品页。为躲避用户态扫描，高端外挂把自己做成 Windows 内核驱动——在内核里，它可以读写任意进程内存而不被用户态程序察觉。防御方被迫跟进：BattlEye、Easy Anti-Cheat（EAC）先后进入内核；2020 年 Riot 随《无畏契约》推出 Vanguard，把激进推到极致——驱动随系统启动加载、持续运行，哪怕游戏没开。内核级反作弊终于和外挂站在了同一特权层级，代价是玩家必须把机器的最高权限交给一家游戏公司：一个有漏洞的反作弊驱动不只是崩游戏，而是崩系统、甚至成为攻击入口。Warden 时代“扫描进程列表算不算过界”的争论，升级成了“游戏公司该不该住进我的内核”。</p>
+
+<h2 id="sec_statistical">6.5 回到服务器：统计、众裁与机器学习</h2>
+
+<p>客户端战场永无宁日，行业的另一条思路是撤回服务器——作弊者可以伪装每一个输入，却很难伪装长期统计规律。GameBlocks 的 FairFight 用统计分析在服务器侧给玩家画像：命中率、爆头率、视角变化速度长期显著偏离人类分布即触发审查。Valve 在《CS:GO》里引入了两件武器：一是 CS:GO 的“监察”（Overwatch）陪审系统，把可疑对局的录像交给资深玩家陪审团裁决——用人类的模式识别弥补规则引擎的盲区；二是 2018 年在 GDC 公开的 VACnet，用深度学习在服务器端从对局数据里识别自瞄，把“这条转向轨迹像不像人”变成了一个可训练的分类问题。后来的移动时代（第 14 章将会看到）则贡献了另一件武器：帧同步游戏的全量输入天然构成“作弊证据链”，服务器随时可以重放校验。反作弊的钟摆，正在从“潜入玩家机器”摆回“在机房里做数学”。</p>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch18_anticheat_layers.svg" alt="反作弊分层防御与攻击升级对照"><figcaption>把 6.1 至 6.5 串起来，可以画成一张分层防御图：越往上，越接近“合法输入但非法意图”的灰色地带；越往下，越便宜也越容易被绕过。作弊在升级，防御也在升级，没有任何一层能单独负责安全。这是反作弊三十年的真实结构。本书自制图。</figcaption></figure>
+
+<h2 id="sec_summary">6.6 一场没有终局的战争</h2>
+
+<p>三十年攻防沉淀下一个清晰的分层模型：<strong>服务器侧校验</strong>拦截结果异常，<strong>客户端扫描</strong>猎杀已知外挂，<strong>延迟封禁</strong>切断对手的反馈回路，<strong>内核驱动</strong>争夺特权层级，<strong>统计与机器学习</strong>在服务器端捕捉行为指纹，<strong>人类陪审团</strong>兜底边界案例。没有任何一层是银弹，每一层都有代价——性能、隐私、误封率与研发成本。反作弊或许是本书所有主题里最“西西弗斯”的一个：它注定没有终局，因为它对抗的不是某个 bug，而是坐在另一台电脑前、和防御者智力相当的人。权威服务器解决了“谁说了算”，反作弊要回答的是难得多的问题：<strong>如何在不信任的机器上，维持一场可信的游戏</strong>。至此，第二部分关于同步、延迟与信任防线的主线收束；下一部分将把视野从单局比赛推向成千上万人长期共存的持续世界。</p>
+
+<h2 id="sec_refs">6.7 本章史料</h2>
+<ul>
+<li><a href="https://help.steampowered.com/zh-cn/faqs/view/571A-97DA-70E9-FF74" target="_blank" rel="noopener noreferrer">Valve Anti-Cheat 系统说明（Steam 官方支持文档）</a></li>
+<li><a href="https://www.tomshardware.com/news/world-warcraft-warden-spyware,1609.html" target="_blank" rel="noopener noreferrer">Does a "World of Warcraft" EULA compliance mechanism count as spyware?（Tom's Hardware，2005）</a></li>
+<li><a href="https://www.gamesindustry.biz/spies-like-us-the-law-and-blizzards-warden" target="_blank" rel="noopener noreferrer">Spies Like Us? The Law and Blizzard's Warden（GamesIndustry.biz）</a></li>
+<li><a href="https://games.sina.com.cn/y/n/2005-10-27/1019130579.shtml" target="_blank" rel="noopener noreferrer">评论：魔兽世界反作弊插件是非难定（新浪游戏，2005）</a></li>
+<li><a href="https://www.gdcvault.com/play/1024994/Deep-Learning-to-Combat-Cheating" target="_blank" rel="noopener noreferrer">Deep Learning to Combat Cheating in CSGO（GDC 2018，VACnet）</a></li>
+<li>Greg Hoglund &amp; Gary McGraw, <em>Exploiting Online Games: Cheating Massively Distributed Systems</em>, Addison-Wesley, 2007</li>
+</ul>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>

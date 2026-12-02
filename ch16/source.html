@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第16章 无银弹的年代：现代框架与服务器编排 | 游戏服务器发展史</title>
+<link rel="icon" href="../assets/brand.svg?v=20261202-history16" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/index.css?v=20261202-history16">
+<link rel="stylesheet" href="../assets/source.css?v=20261202-history16">
+</head>
+<body data-page="source" data-ch="ch16" data-ch-num="16">
+<div id="nav-mount"></div>
+<div class="source-wrap content-wrap">
+<h1 class="source-title">第16章 无银弹的年代：现代框架与服务器编排</h1>
+<article class="source-text content-text">
+<blockquote><p><em>“这个行业最贵的一课是用五亿美元买来的：游戏服务器没有银弹，只有被工程化得越来越好的旧权衡。”</em></p></blockquote>
+
+<p>走到 2010 年代中期，本书前面讲过的所有难题——权威裁决、同步、分服、承载、持久化——都已有了成熟解法，新的问题变成了：这些解法能不能<strong>产品化</strong>？能不能让一个十人团队不必重走 CCP 和暴雪的路，就拥有工业级的游戏后端？这条线要从 1996 年说起：id Software 在 QuakeWorld 里确立的 dedicated server 模型，用了整整二十年才从“每家自研的私有工程”变成“行业共享的标准件”。这二十年里出现了两种截然相反的产品化回答。一种是激进的重新发明：用分布式计算平台一举消灭分服，让“真正的单一大世界”成为现实。另一种是保守的工程化：不发明新架构，把行业用了二十年的专用服务器模型装进云原生的容器编排里。前者的代表是 SpatialOS，后者的代表是 Agones——这两条路线的胜负，为全书的“无银弹”命题提供了最后一个、也是最昂贵的一个证据。</p>
+
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch20_three_topologies.svg" alt="专用服务器 / 监听主机 / P2P 三种部署模型对照"><figcaption>专用服务器（dedicated）、监听主机（listen）、P2P（peer-to-peer）是同一份游戏逻辑在网络层的三种不同部署方式：权威可以交给一台无渲染服务器、某位玩家机器、或每个客户端互相验证。引擎通常把这三种做成可配置项，让不同游戏品类按“对局稳定 vs 部署便宜 vs 反作弊弱”做取舍。本书自制图。</figcaption></figure>
+
+<h2 id="sec_dedicated">16.1 事实标准：专用服务器模型的三十年</h2>
+
+<p>先看被挑战的“旧世界”是什么。1996 年，John Carmack 在 .plan 文件里宣布 QuakeWorld：它把客户端与服务器拆成两个独立程序，专门为互联网对战重写了网络栈。这就是<strong>专用服务器</strong>（dedicated server）模型的起点——一个无渲染的游戏进程，跑完整的权威模拟，每场对局一个实例，打完即弃。Carmack 当时描述的形态至今未变：服务器以固定帧率“取输入、推进世界、下发更新”，一台 p6-200 机器能同时跑约十个八人对局。第 4、5 章讲过的同步路线与延迟补偿，正是从 QuakeWorld 这套 client/server 分离的架构里长出来的。</p>
+
+<p>QuakeWorld 同时确立了 dedicated server 模型的两个伴生物。其一是<strong>master server</strong>：每个对局服务器启动时向 id 的中心服务器注册，客户端要找服务器必须先问 master——这正是第 10 章 Battle.net、Steam 等在线平台“目录与发现”功能的史前形态。其二是三种部署模型的分野：<strong>dedicated server</strong>（独立进程、无渲染、为对局而生）、<strong>listen server</strong>（某位玩家兼任主机，既玩又服务，主机退出则对局结束）、<strong>P2P</strong>（第 3 章讲过的对等拓扑，无中心主机）。PC 对局制游戏天然倾向 dedicated server，主机与休闲游戏常用 listen server 或 P2P——这个分工从 1996 年延续至今。</p>
+
+<p>这个模型很快被引擎吸收为标准件。Valve 的 Source 引擎把 dedicated server 做成 <code>srcds</code>（Source dedicated server），同一份工程既能编译出客户端也能编译出服务器，网络复制由引擎接管，成为《反恐精英》《军团要塞 2》等的事实标准；Epic 的虚幻引擎从 1998 年初代起就支持 dedicated server，UE3/UE4/UE5 持续把 replication 打磨成引擎级约定。到了 2010 年代，“用引擎自带的 dedicated server 开对局制游戏”已是行业默认。需要强调的是，这个模型适用于<strong>对局制</strong>——一局开始、进行、结束、进程销毁；第 7 章讲过的 MMORPG 持续世界走的是另一条路（长驻进程 + 持久化），dedicated server 模型并不直接适用。这条模型边界，是理解后面 SpatialOS 为何要“消灭分服”的前提。</p>
+
+<p>dedicated server 模型的美德是“无聊”：进程生命周期短、状态不出进程、崩了只影响一局，天然适合水平扩展。它的问题从来不在架构，而在运营——谁来启动这几万个进程？高峰开多少、低谷关多少？玩家匹配到的实例该落在哪个机房？在云时代之前，每家发行商都养着一套自研的、彼此不通用的集群管理系统来回答这些问题。把这件事做成通用产品，是接下来二十年的主线。</p>
+
+<h2 id="sec_middleware">16.2 中间件时代：BaaS 的前身</h2>
+
+<p>在 SpatialOS 和 Agones 出现之前，“把开服与匹配做成商品”的尝试就已持续了十几年，只是形态不同。最早的中间件是第 10 章已讲过的 GameSpy：它 1996 年以 QSpy 起家，为《雷神之锤》提供服务器浏览器，1997 年改名 GameSpy3D 并开始支持多款游戏，2000 年升级为 GameSpy Arcade，把服务器发现、好友列表、语音聊天和匹配大厅打包成一个客户端。GameSpy 的“Powered by GameSpy”技术一度为超过 300 款 PC 与主机游戏提供在线功能，是 BaaS（后端即服务）概念的最早雏形——只不过它还停留在“发现与匹配”层，没有触及服务器进程本身的编排。GameSpy 于 2014 年关闭，其生态被 Steam 等平台吸收。</p>
+
+<p>与 GameSpy 平行的还有一类房间/中继中间件：2000 年代，SmartFoxServer、ElectroServer 等为 Flash 游戏与轻量多人游戏提供托管的中继与房间服务，让中小团队不必自建服务器就能开房间对战。Exit Games 的 Photon（2008 年起逐步成为主流）则把“中继与房间同步”做成了跨引擎的托管服务，撑起了海量中小多人游戏——它比 PlayFab 早了近十年，是中继服务商品化的早期形态。这些中间件共同把“开服、找房、中继”从每家自研的私有工程逐步推向商品化，但它们都回避了一个问题：对局服务器进程本身的调度与扩缩容，仍需团队自己解决。这个问题，要等到云原生时代才有了标准答案。</p>
+
+<h2 id="sec_spatialos">16.3 SpatialOS：消灭分服的豪赌</h2>
+
+<p>2012 年成立于伦敦的 Improbable 给出了激进得多的愿景。它的 SpatialOS 平台把世界按空间切分给多个云端“worker”进程分担模拟，实体在 worker 之间无缝交接——理论上，世界可以靠加机器无限扩展，MMO 不再需要分服，也不再需要自建后端。资本为这个故事狂热：2015 年 Andreessen Horowitz 领投 2000 万美元，2017 年软银豪掷 5.02 亿美元，Improbable 成为估值超十亿美元的独角兽，还拉来 Google 云做基础设施盟友。第一批建在其上的游戏承载了全部期待：Bossa 的《Worlds Adrift》是漂浮岛屿间的物理沙盒 MMO，Automaton 的《Mavericks》宣称支持千人大逃杀。</p>
+
+<p>然后现实开始收账。《Worlds Adrift》2019 年关服——销量只有内部最坏预期的三分之一，而按小时计费的分布式基础设施成本随玩家增长同步膨胀；《Mavericks》连正式上线都没撑到；《Lazarus》关停时，开发商直言运营成本“会给独立工作室带来危险的财务压力”。2019 年 1 月，Improbable 又与 Unity 爆发条款冲突，虽有 Epic 联手设立 2500 万美元基金救场，但信任已难挽回。Improbable 后来自己承认“高并发用户技术仍是真正的难题”，并逐步撤出游戏平台业务。SpatialOS 的空间切分技术本身并非骗局——EVE 用类似思想撑起过单一宇宙——真正被证伪的是那个商业命题：<strong>把本书前十五章的全部权衡外包给一个通用平台，成本会在规模化的那一刻反噬</strong>。</p>
+
+<aside class="callout note"><p class="callout-title">案例卡：五亿美元买来的反证</p><p>Improbable 融资总额超过 6 亿美元，先后与 Google、Unity、Epic 结盟或冲突；建于 SpatialOS 的《Worlds Adrift》《Mavericks》《Lazarus》均在 2019 年前后关停，成本与收入的剪刀差是各家公告的共同关键词。本书第 7 章讲过的分服与单一分片之争，在这里以商业实验的形式重演了一次——结论没有变。参考：<a href="https://www.eurogamer.net/worlds-adrift-is-shutting-down" target="_blank" rel="noopener noreferrer">Worlds Adrift is shutting down（Eurogamer，2019）</a>。</p></aside>
+
+<figure class="image-figure"><img src="../assets/fig/photos/ch20_wmf_servers.jpg" alt="维基媒体基金会在 CyrusOne 数据中心的服务器机柜走廊" loading="lazy"><figcaption>Agones 与 Kubernetes 接管“开对局服”这件事的物理底座，长得像图里这样：一条条机柜走廊，前端柜门反光、后方是带硬盘指示灯闪烁的 1U 服务器。二十年前，每家发行商都要为每款游戏维护一套自研的集群调度；今天，Agones 让 Kubernetes 把“游戏服务器是短命的、有状态的、不能随便杀掉的进程”当成一等公民来调度——底层硬件没变，变的只是这一排排机柜前面那一层抽象。摄影：Wikimedia Foundation，<a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_servers_-_CyrusOne_(Carrollton,_Texas)_(20).jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>。</figcaption></figure>
+
+<h2 id="sec_agones">16.4 Agones：让 Kubernetes 学会开服</h2>
+
+<p>与 SpatialOS 同期，另一条路线安静得多。2017 年，Google 与育碧启动共同开发，2018 年 3 月开源了 Agones——它不发明任何新的游戏架构，只做一件事：教通用容器编排系统 Kubernetes 理解游戏服务器的特殊性。普通 Web 服务无状态、可随时重启，而对局服务器是<strong>有状态的短命进程</strong>：对局进行中绝不能被调度器杀掉，玩家需要直连 IP 端口而不是经过负载均衡。Agones 用自定义资源（CRD）把“GameServer”变成 Kubernetes 的一等公民：匹配系统（第 10 章）通过 API 申请实例，编排层负责扩缩容、健康检查与生命周期保护。到 2026 年，Agones 拥有 250 多名贡献者、被育碧用于全球多云部署，并捐赠给云原生计算基金会（CNCF）（进入 CNCF Sandbox 阶段）。“开服”这件曾经每家自研的私有工程，终于变成了行业共享的开源标准件。Agones 的意义正在于它的“不发明”——它承认 dedicated server 模型已经成熟了三十年，需要标准化的不是架构，而是运营。</p>
+
+<h2 id="sec_baas">16.5 后端即服务：把地基做成商品</h2>
+
+<p>编排解决“对局服务器怎么跑”，围绕对局的一切——账号、存档、排行榜、匹配、经济系统——则被打包成了商品。微软 2018 年收购 PlayFab，把游戏后端即服务（Backend-as-a-Service）并入 Azure；前述的 Photon 持续以托管的同步中继服务海量中小多人游戏；开源阵营的 Nakama（Heroic Labs）则让团队可以自托管一整套社交与对局后端。对照第 2 章——MUD 时代要拥有在线世界，你得自己写全部服务端——今天一个独立团队用引擎自带的 dedicated server、Agones 的编排、BaaS 的账号存档，几周就能搭出二十年前大厂级别的后端。地基商品化没有消灭架构师，只是把他们的战场推向了更高层：买什么、自建什么，成了新的核心决策。</p>
+
+<h2 id="sec_summary">16.6 总结：工程化的胜利</h2>
+
+<p>这一章的结局充满反讽：从 1996 年 QuakeWorld 确立 dedicated server 模型，到 2026 年 Agones 成为 CNCF 项目，中间件与平台来来去去，最耀眼的技术革命失败了，最“无聊”的工程整理胜出了。SpatialOS 想一次性替玩家世界回答所有权衡，结果证明权衡不可外包；GameSpy、Photon、Agones 与 BaaS 不回答任何权衡，只把每个团队自己做出的选择变得更便宜、更可复制。结语将要总结的“六组权衡”在 2020 年代依然全部有效——变化的只是：做出选择之后，落地它的成本从自研机房降到了几行 YAML。dedicated server 模型用了三十年才有了自己的标准件，而游戏服务器的历史没有终结，它只是终于把地基做成了商品。</p>
+
+<h2 id="sec_refs">16.7 本章史料</h2>
+<ul>
+<li><a href="https://github.com/ESWAT/john-carmack-plan-archive/blob/master/by_day/johnc_plan_19960802.txt" target="_blank" rel="noopener noreferrer">John Carmack .plan（1996-08-02，QuakeWorld 架构与 dedicated server）</a></li>
+<li><a href="https://en.wikipedia.org/wiki/GameSpy" target="_blank" rel="noopener noreferrer">GameSpy（Wikipedia，QSpy/GameSpy3D/GameSpy Arcade 编年）</a></li>
+<li><a href="https://www.cncf.io/blog/2026/03/23/agones-moves-to-the-cncf-a-new-era-for-open-source-multiplayer-game-infrastructure/" target="_blank" rel="noopener noreferrer">Agones Moves to the CNCF（CNCF 官方博客，2026）</a></li>
+<li><a href="https://agones.dev/" target="_blank" rel="noopener noreferrer">Agones 官方站点（Google &amp; Ubisoft，2018 开源）</a></li>
+<li><a href="https://www.eurogamer.net/worlds-adrift-is-shutting-down" target="_blank" rel="noopener noreferrer">Worlds Adrift is shutting down（Eurogamer，2019）</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Improbable_(company)" target="_blank" rel="noopener noreferrer">Improbable（Wikipedia，融资与项目编年）</a></li>
+<li><a href="https://news.microsoft.com/2018/01/29/microsoft-to-acquire-playfab-accelerating-game-development-innovation-in-the-intelligent-cloud/" target="_blank" rel="noopener noreferrer">Microsoft to acquire PlayFab（微软官方新闻，2018）</a></li>
+<li><a href="https://docs.unrealengine.com/en-US/setting-up-dedicated-servers-in-unreal-engine/" target="_blank" rel="noopener noreferrer">Setting Up Dedicated Servers（Unreal Engine 官方文档）</a></li>
+</ul>
+</article>
+</div>
+<script src="../assets/util.js?v=20261202-history16" defer></script>
+<script src="../assets/nav.js?v=20261202-history16" defer></script>
+</body>
+</html>
