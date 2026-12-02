@@ -284,8 +284,12 @@
     // 翻页走 READING_ORDER（单一真相源），容忍章号不连续
     var prev = D.pageNeighbor(-1);
     var next = D.pageNeighbor(1);
-    var prevHtml = prev ? '<a class="chapter-prev" href="' + esc(prev.href) + '" title="' + esc(prev.label) + '">← 上一章</a>' : '<span></span>';
-    var nextHtml = next ? '<a class="chapter-next" href="' + esc(next.href) + '" title="' + esc(next.label) + '">下一章 →</a>' : '<span></span>';
+    var prevHtml = prev
+      ? '<a class="chapter-prev" href="' + esc(prev.href) + '" title="' + esc(prev.label) + '"><span>← 上一章</span><span class="pager-sub">' + esc(prev.label) + '</span></a>'
+      : '<span></span>';
+    var nextHtml = next
+      ? '<a class="chapter-next" href="' + esc(next.href) + '" title="' + esc(next.label) + '"><span>下一章 →</span><span class="pager-sub">' + esc(next.label) + '</span></a>'
+      : '<span></span>';
 
     return '<nav class="chapter-pager" aria-label="章节翻页">' + prevHtml + nextHtml + '</nav>';
   }
@@ -523,6 +527,23 @@
         var activeLink = target.querySelector('.is-active');
         if (activeLink && activeLink.scrollIntoView) {
           activeLink.scrollIntoView({ block: 'center' });
+        }
+      } else if (kind === 'toc') {
+        var headerH = 58;
+        var links = target.querySelectorAll('a[data-toc-target]');
+        if (links.length) {
+          var activeTocLink = links[0];
+          links.forEach(function (a) {
+            a.classList.remove('is-active');
+            var el = document.getElementById(a.getAttribute('data-toc-target'));
+            if (el && el.getBoundingClientRect().top <= headerH + 36) {
+              activeTocLink = a;
+            }
+          });
+          activeTocLink.classList.add('is-active');
+          if (activeTocLink.scrollIntoView) {
+            activeTocLink.scrollIntoView({ block: 'center' });
+          }
         }
       }
     }

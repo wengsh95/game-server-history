@@ -187,8 +187,8 @@ body:not([data-page="home"]) .site-header .header-cta{display:none}
   justify-content:center;
   gap:.35rem;
   flex:0 0 auto;
-  height:2.1rem;
-  padding:0 .68rem;
+  height:2.35rem;
+  padding:0 .72rem;
   border:1px solid var(--border-strong);
   border-radius:var(--r-sm);
   background:var(--surface);
@@ -216,22 +216,22 @@ body:not([data-page="home"]) .site-header .header-cta{display:none}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:2rem;
-  height:2rem;
+  width:2.25rem;
+  height:2.25rem;
   border:1px solid var(--border);
   border-radius:var(--r-sm);
   background:var(--surface);
   color:var(--text-strong);
-  font-size:1.1rem;
+  font-size:1.15rem;
   line-height:1;
   cursor:pointer;
 }
 .drawer-close:hover{background:var(--paper-2)}
 .drawer-backdrop{
   position:fixed;
-  inset:var(--header-h) 0 0 0;
+  inset:0;
   z-index:60;
-  background:rgba(17,17,15,.4);
+  background:rgba(17,17,15,.42);
   backdrop-filter:blur(2px);
 }
 .drawer-backdrop[hidden]{display:none}
@@ -735,6 +735,9 @@ body[data-page="home"] .main{max-width:920px;margin:0 auto}
   font-size:.74rem;
   white-space:nowrap;
 }
+.book-toc{
+  scroll-margin-top:calc(var(--header-h) + 12px);
+}
 .book-toc h2,
 .book-appendix h2{
   margin-top:2.2rem;
@@ -788,13 +791,13 @@ body[data-page="home"] .main{max-width:920px;margin:0 auto}
 .toc-chapter-title{
   font-weight:600;
 }
-.appendix-list{
+.main .appendix-list{
   list-style:none;
   margin:0;
   padding:0;
   columns:3;
 }
-.appendix-list li{
+.main .appendix-list li{
   margin:0 0 .45rem;
 }
 @media(max-width:640px){
@@ -809,9 +812,22 @@ body[data-page="home"] .main{max-width:920px;margin:0 auto}
   .book-cover-meta{margin:1.15rem 0 1.35rem}
   .book-start{min-height:44px}
   .toc-part a{grid-template-columns:1fr;gap:.2rem}
-  .appendix-list{columns:1}
-  .appendix-list li{margin:0}
-  .appendix-list a{display:block;padding:.65rem 0;border-bottom:1px solid var(--border-subtle)}
+  .main .appendix-list{columns:1;border-top:1px solid var(--border-subtle)}
+  .main .appendix-list li{margin:0;border-bottom:1px solid var(--border-subtle)}
+  .main .appendix-list a{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:48px;
+    padding:.65rem .2rem;
+    font-weight:600;
+  }
+  .main .appendix-list a::after{
+    content:"→";
+    color:var(--muted-2);
+    font-family:var(--font-mono);
+    font-weight:400;
+  }
 }
 
 /* ============================================================
@@ -885,7 +901,7 @@ body[data-page="home"] .main{max-width:920px;margin:0 auto}
   body[data-page="source"][data-ch-num] .toc-right{
     display:block;
     position:fixed;
-    top:var(--header-h);
+    top:0;
     right:0;
     bottom:0;
     width:min(82vw,290px);
@@ -914,7 +930,7 @@ body[data-page="home"] .main{max-width:920px;margin:0 auto}
   .sidebar{
     display:block;
     position:fixed;
-    top:var(--header-h);
+    top:0;
     left:0;
     bottom:0;
     width:min(84vw,300px);
@@ -944,8 +960,8 @@ body[data-page="home"] .main{max-width:920px;margin:0 auto}
   .site-header{gap:.5rem;padding:0 .85rem}
   .site-header .header-context{display:none}
   .site-header .brand > span:last-child{display:none}
-  .reader-font-controls button{min-width:2.1rem;height:2.1rem;padding:0 .35rem}
-  .reader-font-controls .reader-font-reset{min-width:2.75rem}
+  .reader-font-controls button{min-width:2.35rem;height:2.35rem;padding:0 .4rem}
+  .reader-font-controls .reader-font-reset{min-width:2.8rem}
   .main{padding:1.3rem 1rem calc(2.75rem + env(safe-area-inset-bottom,0px))}
   .hero h1{font-size:var(--fz-2xl)}
   .main h1{font-size:var(--fz-2xl)}
