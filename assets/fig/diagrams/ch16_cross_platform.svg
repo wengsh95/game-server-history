@@ -1,67 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
-  <title id="title">跨平台统一账号与地区战斗服</title><desc id="desc">多个设备平台映射到统一账号和角色状态，再连接不同地区的实时战斗服。</desc>
-  <rect width="1100" height="600" fill="#f6f5ef"/>
-  <rect x="40" y="36" width="1020" height="528" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-  <text x="68" y="86" font-family="Consolas,monospace" font-size="20" font-weight="700" fill="#171715">跨平台统一账号 + 地区战斗服</text>
-  <text x="68" y="114" font-family="Consolas,monospace" font-size="13" fill="#7b7464">各设备身份汇入统一账号；实时玩法状态部署在玩家附近。</text>
-
-  <g font-family="Consolas,monospace" font-size="13" fill="#171715">
-    <g>
-      <rect x="100" y="170" width="120" height="60" rx="6" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-      <text x="160" y="200" text-anchor="middle" font-weight="700">iOS</text>
-      <text x="160" y="218" text-anchor="middle" font-size="11" fill="#7b7464">Apple ID</text>
-
-      <rect x="280" y="170" width="120" height="60" rx="6" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-      <text x="340" y="200" text-anchor="middle" font-weight="700">Android</text>
-      <text x="340" y="218" text-anchor="middle" font-size="11" fill="#7b7464">Google / 应用商店</text>
-
-      <rect x="460" y="170" width="120" height="60" rx="6" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-      <text x="520" y="200" text-anchor="middle" font-weight="700">PC</text>
-      <text x="520" y="218" text-anchor="middle" font-size="11" fill="#7b7464">Steam / Epic</text>
-
-      <rect x="640" y="170" width="120" height="60" rx="6" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-      <text x="700" y="200" text-anchor="middle" font-weight="700">PlayStation</text>
-      <text x="700" y="218" text-anchor="middle" font-size="11" fill="#7b7464">PSN</text>
-    </g>
-
-    <g stroke="#171715" stroke-width="2.5" fill="none">
-      <path d="M160 230v40" marker-end="url(#arrow3)"/>
-      <path d="M340 230v40" marker-end="url(#arrow3)"/>
-      <path d="M520 230v40" marker-end="url(#arrow3)"/>
-      <path d="M700 230v40" marker-end="url(#arrow3)"/>
-    </g>
-
-    <rect x="240" y="270" width="360" height="64" fill="#171715"/>
-    <text x="420" y="300" text-anchor="middle" fill="#fffdf6" font-weight="700" font-size="16">统一账号服务</text>
-    <text x="420" y="320" text-anchor="middle" fill="#d7d1c0" font-size="11">身份图谱 · 权益 · 购买历史 · 社交</text>
-
-    <g stroke="#171715" stroke-width="2.5" fill="none">
-      <path d="M420 334v40" marker-end="url(#arrow3)"/>
-    </g>
-
-    <rect x="240" y="374" width="360" height="50" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-    <text x="420" y="395" text-anchor="middle" font-weight="700" font-size="14">角色与库存数据库</text>
-    <text x="420" y="412" text-anchor="middle" font-size="11" fill="#7b7464">服务端持有进度的单一事实源</text>
-
-    <g stroke="#e2551b" stroke-width="3" fill="none">
-      <path d="M420 424v40" marker-end="url(#arrow3o)"/>
-    </g>
-
-    <rect x="120" y="464" width="180" height="58" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
-    <text x="210" y="488" text-anchor="middle" font-weight="700">北美战斗服</text>
-    <text x="210" y="506" text-anchor="middle" font-size="11">低延迟</text>
-
-    <rect x="350" y="464" width="180" height="58" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
-    <text x="440" y="488" text-anchor="middle" font-weight="700">欧洲战斗服</text>
-    <text x="440" y="506" text-anchor="middle" font-size="11">GDPR 数据区</text>
-
-    <rect x="580" y="464" width="180" height="58" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
-    <text x="670" y="488" text-anchor="middle" font-weight="700">亚洲战斗服</text>
-    <text x="670" y="506" text-anchor="middle" font-size="11">中国 / 韩国 / 日本</text>
-  </g>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">跨端同服工程骨架</title>
+  <desc id="svg-desc">展示 PC、主机、手机三端经统一账号中心与匹配公平策略汇入同一区域战斗服的架构。</desc>
   <defs>
-    <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#171715"/></marker>
-    <marker id="arrow3o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#e2551b"/></marker>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
   </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 14</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">跨端同服架构：统一身份与差异化同步适配</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">PC、主机与手机同场竞技时，后台必须先合并账号与存档，再在匹配与网络层消化硬件差距</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="32" y="120" width="238" height="86" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="48" y="152" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">PC 端（Steam / 官网）</text>
+<text x="48" y="178" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">键鼠高频输入 · 144Hz · 有线网</text>
+<path d="M270 163H334" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+<rect x="32" y="235" width="238" height="86" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="48" y="267" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">主机端（PS5 / Xbox）</text>
+<text x="48" y="293" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">手柄辅助瞄准 · 平台实名合规</text>
+<path d="M270 278H334" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+<rect x="32" y="350" width="238" height="86" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="48" y="382" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">移动端（iOS / Android）</text>
+<text x="48" y="408" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">触屏操作 · 弱网抖动 · 省电限帧</text>
+<path d="M270 393H334" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+<rect x="340" y="120" width="250" height="152" rx="10" fill="#171715" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="358" y="136" width="178" height="24" rx="12.0" fill="#e2551b"/><text x="447.0" y="152.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">统一账号与跨端存档中心</text>
+<text x="358" y="184" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#e6e0d2">· 平台 OpenID → 唯一全局 UID</text>
+  <text x="358" y="208" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#e6e0d2">· 背包 / 皮肤 / 进度实时互通</text>
+  <text x="358" y="232" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#e6e0d2">· 分离支付账本（规避平台分成冲突）</text>
+<rect x="340" y="290" width="250" height="146" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="358" y="306" width="166" height="24" rx="12.0" fill="#b86b11"/><text x="441.0" y="322.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">匹配隔离与输入公平层</text>
+<text x="358" y="354" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">· 键鼠池 vs 手柄/触屏池隔离</text>
+  <text x="358" y="378" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">· 主机开关“允许跨平台组队”</text>
+  <text x="358" y="402" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">· 面向手机端下调快照频率/包体</text>
+<path d="M590 196H648" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+<path d="M590 363H648" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+<rect x="654" y="156" width="274" height="246" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="2" filter="url(#shadow)"/>
+<rect x="674" y="174" width="178" height="26" rx="13.0" fill="#355060"/><text x="763.0" y="191.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">统一区域战斗服（同场竞技）</text>
+<text x="674" y="226" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">· 运行同一套权威物理与规则</text>
+  <text x="674" y="252" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">· 兼容不同端上行频率（30Hz/60Hz）</text>
+  <text x="674" y="278" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">· 按客户端能力做视野实体裁剪</text>
+  <text x="674" y="304" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">  （手机端远景减量，PC 全量）</text>
+<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">跨端不只是“协议通了”，核心难点在于“平台账号/合规隔离”与“不同输入设备之间的竞技公平”。</text>
 </svg>

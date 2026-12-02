@@ -1,1 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="360" viewBox="0 0 780 360" role="img" aria-labelledby="title desc"><title id="title">Orleans 集群</title><desc id="desc">三个 Silo 共同承载多个 Grain 逻辑实体。</desc><rect width="780" height="360" fill="#f6f5ef"/><rect x="28" y="24" width="724" height="312" fill="#fffdf6" stroke="#171715" stroke-width="3"/><text x="52" y="60" font-family="Consolas,monospace" font-size="18" font-weight="700" fill="#171715">集群（1/n）</text><g font-family="Consolas,monospace" font-size="14" stroke="#171715" stroke-width="2.5" fill="#fffdf6"><rect x="60" y="90" width="200" height="220" rx="4"/><rect x="290" y="90" width="200" height="220" rx="4"/><rect x="520" y="90" width="200" height="220" rx="4"/></g><g font-family="Consolas,monospace" font-size="15" font-weight="700" fill="#171715"><text x="130" y="118">Silo</text><text x="360" y="118">Silo</text><text x="590" y="118">Silo</text></g><g font-family="Consolas,monospace" font-size="13" fill="#fffdf6"><circle cx="120" cy="165" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="200" cy="165" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="120" cy="240" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="200" cy="240" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="350" cy="165" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="430" cy="165" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="350" cy="240" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="430" cy="240" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="580" cy="165" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="660" cy="165" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="580" cy="240" r="28" stroke="#171715" stroke-width="2.5"/><circle cx="660" cy="240" r="28" stroke="#171715" stroke-width="2.5"/></g><g font-family="Consolas,monospace" font-size="11" fill="#171715"><text x="105" y="169">G</text><text x="185" y="169">G</text><text x="105" y="244">G</text><text x="185" y="244">G</text><text x="335" y="169">G</text><text x="415" y="169">G</text><text x="335" y="244">G</text><text x="415" y="244">G</text><text x="565" y="169">G</text><text x="645" y="169">G</text><text x="565" y="244">G</text><text x="645" y="244">G</text></g><g font-family="Consolas,monospace" font-size="13" fill="#e2551b"><text x="104" y="295">Grains</text><text x="334" y="295">Grains</text><text x="564" y="295">Grains</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Orleans 集群与 Layering 架构</title>
+  <desc id="svg-desc">展示多个 Silo 节点承载玩家、公会、地图 Layer 等 Grain 实体及透明迁移机制。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 11</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">虚拟 Actor 集群与 Layering：把逻辑实体从物理机器解耦</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">以 Orleans 模型为例：世界由成千上万个 Grain 组成，它们按需激活在 Silo 节点上，并可随负载迁移</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="36" y="108" width="270" height="260" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="52" y="124" width="152" height="24" rx="12.0" fill="#171715"/><text x="128.0" y="140.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">Silo 节点 1</text>
+<text x="52" y="168" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">承载主城 Layer A + 玩家</text>
+<rect x="54" y="188" width="234" height="64" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.6"/>
+<text x="171" y="225" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">Grain: 玩家 #1024</text>
+<rect x="54" y="270" width="234" height="64" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.6"/>
+<text x="171" y="307" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">Grain: 暴风城 Layer-A</text>
+<rect x="345" y="108" width="270" height="260" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="361" y="124" width="152" height="24" rx="12.0" fill="#171715"/><text x="437.0" y="140.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">Silo 节点 2</text>
+<text x="361" y="168" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">承载主城 Layer B + 公会</text>
+<rect x="363" y="188" width="234" height="64" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.6"/>
+<text x="480" y="225" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">Grain: 暴风城 Layer-B</text>
+<rect x="363" y="270" width="234" height="64" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.6"/>
+<text x="480" y="307" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">Grain: 公会 #77</text>
+<rect x="654" y="108" width="270" height="260" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="670" y="124" width="152" height="24" rx="12.0" fill="#171715"/><text x="746.0" y="140.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">Silo 节点 3（新扩容）</text>
+<text x="670" y="168" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">自动分担热点迁移实体</text>
+<rect x="672" y="188" width="234" height="64" rx="8" fill="#f3efe4" stroke="#171715" stroke-width="1.6"/>
+<text x="789" y="225" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">Grain: 拍卖行全局</text>
+<rect x="672" y="270" width="234" height="64" rx="8" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.6"/>
+<text x="789" y="307" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">Grain: 玩家 #1024 (迁移后)</text>
+<path d="M288 214C440 164 620 260 672 296" fill="none" stroke="#e2551b" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arr-red)"/>
+<rect x="410" y="174" width="186" height="24" rx="12.0" fill="#e2551b"/><text x="503.0" y="189.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#fff">故障恢复或跨区时透明迁移</text>
+<rect x="36" y="390" width="888" height="86" rx="8" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1.4"/>
+<text x="56" y="418" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">1. 位置透明寻址：调用者只发消息给 ID=&quot;玩家 #1024&quot;，运行时自动定位它此刻驻留在哪台 Silo；</text>
+  <text x="56" y="442" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">2. Layering（位面分层）：当同一主城塞满玩家，后台动态切出 Layer-A / Layer-B，既保持统一大服身份又避免单节点爆内存。</text>
+<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">这一抽象支撑了现代 Megaserver（单一大服）与跨服无缝切换的底层路由。</text>
+</svg>

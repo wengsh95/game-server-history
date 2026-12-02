@@ -1,60 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
-  <title id="title">反作弊分层防御</title><desc id="desc">客户端完整性、服务端校验与行为检测组成纵深防御。</desc>
-  <rect width="1100" height="600" fill="#f6f5ef"/>
-  <rect x="40" y="36" width="1020" height="528" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-  <text x="68" y="86" font-family="Consolas,monospace" font-size="20" font-weight="700" fill="#171715">反作弊分层防御：结果 → 行为 → 权限 → 裁决</text>
-  <text x="68" y="114" font-family="Consolas,monospace" font-size="13" fill="#7b7464">每一层都假设下层可能被绕过；没有任何单层是银弹。</text>
-
-  <g font-family="Consolas,monospace" font-size="13" fill="#171715">
-    <rect x="120" y="160" width="320" height="56" fill="#171715"/>
-    <text x="280" y="186" text-anchor="middle" fill="#fffdf6" font-weight="700" font-size="14">服务端校验</text>
-    <text x="280" y="204" text-anchor="middle" fill="#d7d1c0" font-size="11">速度上限 · 冷却 · 距离检查</text>
-
-    <rect x="120" y="232" width="320" height="56" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-    <text x="280" y="258" text-anchor="middle" font-weight="700" font-size="14">客户端扫描与签名</text>
-    <text x="280" y="276" text-anchor="middle" font-size="11" fill="#7b7464">PunkBuster / VAC · 签名库</text>
-
-    <rect x="120" y="304" width="320" height="56" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-    <text x="120" y="324" font-size="11" fill="#7b7464">+ 延迟封禁（数日或数周后）</text>
-    <text x="120" y="346" font-size="11" fill="#7b7464">+ 内核驱动（BattlEye / Vanguard）</text>
-
-    <rect x="120" y="376" width="320" height="56" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-    <text x="280" y="402" text-anchor="middle" font-weight="700" font-size="14">统计与机器学习检测</text>
-    <text x="280" y="420" text-anchor="middle" font-size="11" fill="#7b7464">FairFight · VACnet · 行为嵌入</text>
-
-    <rect x="120" y="448" width="320" height="56" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
-    <text x="280" y="474" text-anchor="middle" font-weight="700" font-size="14">人工裁决与回放</text>
-    <text x="280" y="492" text-anchor="middle" font-size="11" fill="#171715">Overwatch · 争议复核 · 逐帧回放</text>
-
-    <g stroke="#171715" stroke-width="2" fill="none">
-      <path d="M440 188h60v44h60"/>
-      <path d="M440 260h60"/>
-      <path d="M440 404h60"/>
-      <path d="M440 476h60"/>
-    </g>
-
-    <rect x="560" y="200" width="420" height="280" fill="#171715"/>
-    <text x="770" y="232" text-anchor="middle" fill="#fffdf6" font-weight="700" font-size="15">攻击升级</text>
-
-    <g fill="#fffdf6" font-size="12">
-      <text x="586" y="262">初级：加速、瞬移</text>
-      <text x="586" y="282">→ 由服务端校验发现</text>
-
-      <text x="586" y="316">内存修改、自瞄</text>
-      <text x="586" y="336">→ 由客户端签名发现</text>
-
-      <text x="586" y="370">用户态绕过、调试器</text>
-      <text x="586" y="390">→ 内核 / 虚拟机监控层</text>
-
-      <text x="586" y="424">貌似合法的输入、小号炸鱼</text>
-      <text x="586" y="444">→ 统计 / 机器学习</text>
-
-      <text x="586" y="468" fill="#e2551b">边界案例、误报</text>
-      <text x="586" y="478" fill="#e2551b">→ 人工裁决 + 回放</text>
-    </g>
-  </g>
-
-  <g font-family="Georgia,serif" font-size="16" fill="#171715">
-    <text x="68" y="540">作弊在升级，防御也在升级</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">反作弊四层纵深防御图</title>
+  <desc id="svg-desc">展示客户端内核、协议限制、权威服务端校验与行为遥测四层反作弊架构及其拦截对象与代价。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#fcfaf4"/>
+  <rect width="960" height="540" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 06</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">反作弊的四层纵深防御结构</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">没有银弹：从端侧加固到云端行为裁决，越往上越能识别“合法输入但非法意图”</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="36" y="112" width="550" height="76" rx="8" fill="#171715" stroke="#171715" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="56" y="140" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="700" fill="#fff">L4 · 服务端行为遥测与统计/AI 检测</text>
+<text x="56" y="166" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#d7d1c0">抓取对象：平滑自瞄、透视预瞄、脚本挂机（输入完全合法）</text>
+<rect x="608" y="120" width="316" height="60" rx="8" fill="#ffffff" stroke="#c8c0ae" stroke-width="1.2"/>
+<text x="624" y="154" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">成本最高 · 存在误封风险（需人工/复核）</text>
+<path d="M586 150H608" fill="none" stroke="#6b6456" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+<rect x="36" y="200" width="550" height="76" rx="8" fill="#355060" stroke="#171715" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="56" y="228" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="700" fill="#fff">L3 · 权威服务器物理与规则校验</text>
+<text x="56" y="254" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#d7d1c0">抓取对象：瞬移、飞天、穿墙、无限弹药、改伤害</text>
+<rect x="608" y="208" width="316" height="60" rx="8" fill="#ffffff" stroke="#c8c0ae" stroke-width="1.2"/>
+<text x="624" y="242" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">零误杀 · 所有核心数值的最后防线</text>
+<path d="M586 238H608" fill="none" stroke="#6b6456" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+<rect x="36" y="288" width="550" height="76" rx="8" fill="#b86b11" stroke="#171715" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="56" y="316" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="700" fill="#fff">L2 · 通信加密、协议混淆与速率限制</text>
+<text x="56" y="342" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#d7d1c0">抓取对象：重放攻击、封包篡改、变速齿轮（加速包）</text>
+<rect x="608" y="296" width="316" height="60" rx="8" fill="#ffffff" stroke="#c8c0ae" stroke-width="1.2"/>
+<text x="624" y="330" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">低成本 · 防脚本自动化扫接口</text>
+<path d="M586 326H608" fill="none" stroke="#6b6456" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+<rect x="36" y="376" width="550" height="76" rx="8" fill="#f3efe4" stroke="#171715" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="56" y="404" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14.5" font-weight="700" fill="#171715">L1 · 客户端加壳、内存扫描与内核驱动</text>
+<text x="56" y="430" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">抓取对象：CE 改内存、DLL 注入、外挂驱动读取坐标</text>
+<rect x="608" y="384" width="316" height="60" rx="8" fill="#ffffff" stroke="#c8c0ae" stroke-width="1.2"/>
+<text x="624" y="418" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">最容易被逆向绕过 · 却能抬高大众外挂门槛</text>
+<path d="M586 414H608" fill="none" stroke="#6b6456" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+<rect x="36" y="472" width="230" height="26" rx="13.0" fill="#fdf0e9"/><text x="151.0" y="489.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#a73510">▲ 越往上：越接近“意图判断”</text>
+<rect x="282" y="472" width="250" height="26" rx="13.0" fill="#edf3f6"/><text x="407.0" y="489.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#355060">▼ 越往下：越便宜但易被本地破解</text>
+<rect x="548" y="472" width="376" height="26" rx="13.0" fill="#ebf4ec"/><text x="736.0" y="489.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#2f6b3a">根本原则：不给客户端发它不该知道的数据（如迷雾外坐标）</text>
+<text x="32" y="522" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">反作弊不是单点功能，而是“信息裁剪（AOI/迷雾）+ 权威校验 + 端侧对抗 + 事后检测”的组合拳。</text>
 </svg>

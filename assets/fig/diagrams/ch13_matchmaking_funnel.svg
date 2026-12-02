@@ -1,21 +1,63 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
-  <title id="title">匹配约束放宽漏斗</title><desc id="desc">等待时间增加时逐步放宽水平、地区与角色约束，最终组局并分配服务器。</desc>
-  <rect width="1100" height="620" fill="#f6f5ef"/>
-  <rect x="42" y="36" width="1016" height="548" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-  <text x="70" y="86" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#171715">匹配漏斗：公平、延迟与等待时间</text>
-  <text x="70" y="116" font-family="Consolas, monospace" font-size="13" fill="#7b7464">匹配器随等待时间逐步放宽约束，直到足够多的兼容玩家组成一局。</text>
-  <g font-family="Consolas, monospace" font-size="15">
-    <path d="M185 168h730l-105 330H290z" fill="#eceae0" stroke="#171715" stroke-width="3"/>
-    <line x1="230" y1="265" x2="870" y2="265" stroke="#a09682" stroke-width="2"/>
-    <line x1="260" y1="355" x2="840" y2="355" stroke="#a09682" stroke-width="2"/>
-    <line x1="290" y1="435" x2="810" y2="435" stroke="#a09682" stroke-width="2"/>
-    <text x="300" y="220" fill="#171715" font-weight="700">0-15 秒：严格 MMR + 同地区 + 角色适配</text>
-    <text x="322" y="315" fill="#171715" font-weight="700">15-45 秒：扩大 MMR + 邻近地区</text>
-    <text x="350" y="402" fill="#171715" font-weight="700">45-90 秒：扩大水平范围 / 补齐缺失角色</text>
-    <text x="388" y="480" fill="#171715" font-weight="700">匹配成功：创建会话 + 分配服务器</text>
-    <circle cx="160" cy="198" r="18" fill="#e2551b"/><text x="154" y="204" fill="#171715" font-weight="700">P</text>
-    <circle cx="940" cy="198" r="18" fill="#e2551b"/><text x="934" y="204" fill="#171715" font-weight="700">P</text>
-    <circle cx="192" cy="322" r="18" fill="#3f4a4f"/><text x="186" y="328" fill="#fffdf6" font-weight="700">P</text>
-    <circle cx="908" cy="322" r="18" fill="#3f4a4f"/><text x="902" y="328" fill="#fffdf6" font-weight="700">P</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">百人对局匹配漏斗与弹性战斗服</title>
+  <desc id="svg-desc">展示匹配等待时间逐步放宽约束的漏斗，以及成局后动态分配与回收短生命周期战斗服的流程。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 13</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">百人对局匹配漏斗与弹性战斗服分配</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">大逃杀需要 100 名水平相近的玩家同时开局：等待越久约束越宽，一旦成局立刻动态拉起短命战斗服</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="32" y="108" width="430" height="358" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="50" y="124" width="186" height="24" rx="12.0" fill="#b86b11"/><text x="143.0" y="140.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">1. 动态放宽匹配漏斗</text>
+<rect x="52.0" y="166" width="390" height="52" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.5"/>
+<text x="247" y="197" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">0~5s · 严苛模式：±100 分差 + 同城低延迟机房</text>
+<path d="M247 218V238" fill="none" stroke="#171715" stroke-width="2" marker-end="url(#arr-ink)"/>
+<rect x="72.0" y="238" width="350" height="52" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.5"/>
+<text x="247" y="269" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">5~20s · 放宽模式：±300 分差 + 邻近机房</text>
+<path d="M247 290V310" fill="none" stroke="#171715" stroke-width="2" marker-end="url(#arr-ink)"/>
+<rect x="92.0" y="310" width="310" height="52" rx="8" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.5"/>
+<text x="247" y="341" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">20s+ · 兜底凑齐：跨大区拼车 / 少量 Bot 补位</text>
+<path d="M247 362V392" fill="none" stroke="#2f6b3a" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<rect x="142" y="396" width="210" height="32" rx="16.0" fill="#171715"/><text x="247.0" y="416.55" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#fff">集齐 100 人 → 组局成功!</text>
+<path d="M462 287H512" fill="none" stroke="#e2551b" stroke-width="2.6" marker-end="url(#arr-red)"/>
+<rect x="518" y="108" width="410" height="358" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="536" y="124" width="216" height="24" rx="12.0" fill="#e2551b"/><text x="644.0" y="140.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">2. 弹性分配短生命周期战斗服</text>
+<rect x="538" y="168" width="370" height="68" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.5"/>
+<text x="556" y="194" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">① Matchmaker 请求空闲实例</text>
+<text x="556" y="218" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">向 Agones / Fleet 调度器申请 1 个 Ready Pod</text>
+<path d="M723 236V256" fill="none" stroke="#171715" stroke-width="2" marker-end="url(#arr-ink)"/>
+<rect x="538" y="256" width="370" height="68" rx="8" fill="#171715" stroke="#171715" stroke-width="1.5"/>
+<text x="556" y="282" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#fff">② 下发战斗服 IP:Port 给 100 名玩家</text>
+<text x="556" y="306" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#d7d1c0">玩家从大厅断开，直连该独占战斗进程</text>
+<path d="M723 324V344" fill="none" stroke="#171715" stroke-width="2" marker-end="url(#arr-ink)"/>
+<rect x="538" y="344" width="370" height="68" rx="8" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1.5"/>
+<text x="556" y="370" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">③ 25 分钟决赛结束 → 结算并销毁</text>
+<text x="556" y="394" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">战绩写入持久库，Pod 自动回收释放云主机成本</text>
+<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">与 MMO“世界永远在线”相反，开房间/大逃杀的战斗服是“用完即焚”的云原生无状态容器。</text>
 </svg>

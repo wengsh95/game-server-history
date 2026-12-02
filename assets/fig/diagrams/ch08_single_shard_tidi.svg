@@ -1,1 +1,76 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" role="img" aria-labelledby="title desc"><title id="title">EVE 单一分片、节点切分与时间膨胀</title><desc id="desc">同一逻辑宇宙按星系分配给多个模拟节点，热点星系在负载过高时把模拟速度降至百分之十。</desc><rect width="980" height="560" fill="#f6f5ef"/><rect x="36" y="34" width="908" height="492" fill="#fffdf6" stroke="#171715" stroke-width="3"/><g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif"><text x="64" y="78" font-size="22" font-weight="700" fill="#171715">一个逻辑宇宙，不等于一个进程</text><rect x="70" y="112" width="520" height="350" fill="#eceae0" stroke="#171715" stroke-width="3"/><text x="95" y="150" font-size="19" font-weight="700">Tranquility：共享经济、政治与战争史</text><g stroke="#171715" stroke-width="3"><circle cx="180" cy="235" r="55" fill="#fffdf6"/><circle cx="340" cy="235" r="55" fill="#fffdf6"/><circle cx="500" cy="235" r="55" fill="#fce7da" stroke="#e2551b"/><circle cx="260" cy="370" r="55" fill="#fffdf6"/><circle cx="430" cy="370" r="55" fill="#fffdf6"/></g><g font-size="15" text-anchor="middle"><text x="180" y="230">星系 A</text><text x="180" y="252">节点 1</text><text x="340" y="230">星系 B</text><text x="340" y="252">节点 2</text><text x="500" y="230" font-weight="700">热点星系</text><text x="500" y="252">强化节点</text><text x="260" y="365">星系 C/D</text><text x="260" y="387">共享节点</text><text x="430" y="365">市场/全局状态</text><text x="430" y="387">协调服务</text></g><rect x="635" y="135" width="260" height="300" fill="#171715"/><text x="670" y="180" font-size="21" font-weight="700" fill="#fffdf6">热点治理</text><text x="670" y="225" font-size="17" fill="#fffdf6">负载超过实时预算</text><path d="M670 252h180" stroke="#e2551b" stroke-width="6"/><text x="670" y="295" font-size="17" fill="#fffdf6">TiDi 降低模拟速度</text><text x="670" y="335" font-size="30" font-weight="700" fill="#e98a58">100% → 10%</text><text x="670" y="382" font-size="16" fill="#d7d1c0">现实时间换处理空间</text><text x="670" y="410" font-size="16" fill="#d7d1c0">保持顺序与一致性</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">EVE 单一分片、节点切分与时间膨胀</title>
+  <desc id="svg-desc">展示 EVE 通过多节点映射不同星系，并在会战超载时利用 TiDi 放慢模拟时间流速以保一致性。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#fcfaf4"/>
+  <rect width="960" height="540" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 07</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">EVE 单一宇宙：多节点星系切分与时间膨胀（TiDi）</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">不靠“鬼服/分服”，而是把 7000+ 星系拆到数百个物理节点；当数千艘战舰挤进同一星系时，放慢时间流速</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="32" y="104" width="490" height="384" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="50" y="120" width="224" height="26" rx="13.0" fill="#171715"/><text x="162.0" y="137.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">Tranquility 单一宇宙（多节点集群）</text>
+<line x1="150" y1="220" x2="290" y2="200" stroke="#c8c0ae" stroke-width="2.5"/>
+<line x1="290" y1="200" x2="415" y2="255" stroke="#c8c0ae" stroke-width="2.5"/>
+<line x1="150" y1="220" x2="210" y2="345" stroke="#c8c0ae" stroke-width="2.5"/>
+<line x1="210" y1="345" x2="415" y2="255" stroke="#c8c0ae" stroke-width="2.5"/>
+<line x1="210" y1="345" x2="360" y2="395" stroke="#c8c0ae" stroke-width="2.5"/>
+<circle cx="150" cy="220" r="46" fill="#f3efe4" stroke="#171715" stroke-width="2" filter="url(#shadow)"/>
+<text x="150" y="216" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">普通星系 A/B</text>
+<text x="150" y="235" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#6b6456">共享物理节点 1</text>
+<circle cx="290" cy="200" r="44" fill="#f3efe4" stroke="#171715" stroke-width="2" filter="url(#shadow)"/>
+<text x="290" y="196" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">星系 C</text>
+<text x="290" y="215" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#6b6456">共享物理节点 2</text>
+<circle cx="210" cy="345" r="46" fill="#f3efe4" stroke="#171715" stroke-width="2" filter="url(#shadow)"/>
+<text x="210" y="341" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">星系 D/E</text>
+<text x="210" y="360" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#6b6456">共享物理节点 3</text>
+<circle cx="415" cy="255" r="58" fill="#fdf0e9" stroke="#e2551b" stroke-width="3" filter="url(#shadow)"/>
+<text x="415" y="251" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#a73510">会战星系</text>
+<text x="415" y="270" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#6b6456">独占强化节点!</text>
+<rect x="270" y="365" width="225" height="62" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.5"/>
+<text x="382" y="390" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">全局市场 / 资产 / 军团数据库</text>
+  <text x="382" y="409" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">跨星系共享同一套经济账本</text>
+<text x="50" y="466" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">玩家过星门 = 会话与状态无缝迁移到目标星系对应的计算节点</text>
+<rect x="542" y="104" width="386" height="384" rx="10" fill="#171715" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="562" y="122" width="198" height="26" rx="13.0" fill="#e2551b"/><text x="661.0" y="139.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">热点救命阀：TiDi 时间膨胀</text>
+<text x="562" y="176" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#fff">平时负载（100% 实时流速）</text>
+<rect x="562" y="188" width="346" height="32" rx="4" fill="#2c2b27" stroke="#555" stroke-width="1"/>
+<rect x="562" y="188" width="110" height="32" rx="4" fill="#2f6b3a"/>
+<text x="617" y="209" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" fill="#fff">计算 300ms</text>
+<text x="795" y="209" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11.5" fill="#d7d1c0">1 Tick = 1.0 秒现实</text>
+<text x="562" y="256" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#fff">4000 人会战（算力超载 8 倍）</text>
+<rect x="562" y="268" width="346" height="32" rx="4" fill="#2c2b27" stroke="#e2551b" stroke-width="1.5"/>
+<rect x="562" y="268" width="346" height="32" rx="4" fill="#e2551b"/>
+<text x="735" y="289" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" fill="#fff">单帧计算耗时 8.0s → 游戏时间拉长到 10% 速!</text>
+<rect x="562" y="326" width="346" height="138" rx="8" fill="#252420" stroke="#4b483f" stroke-width="1.2"/>
+<text x="580" y="354" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#e6e0d2">为什么宁愿“变慢”也不愿“降帧丢包”？</text>
+  <text x="580" y="378" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#e6e0d2">· 导弹飞行、炮台冷却、护盾恢复全部等比放慢</text>
+  <text x="580" y="402" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#e6e0d2">· 每一发指令按严格因果顺序算完再推进下一帧</text>
+  <text x="580" y="426" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#e6e0d2">· 用“现实时间变长”换取“世界零回滚、零崩溃”</text>
+<text x="32" y="522" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">核心洞察：一个逻辑宇宙 ≠ 一个进程；空间切分解决常态规模，TiDi 兜底极端千人同屏。</text>
+</svg>

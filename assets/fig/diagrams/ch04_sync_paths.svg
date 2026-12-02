@@ -1,1 +1,77 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" role="img" aria-labelledby="title desc"><title id="title">帧同步与状态同步对照</title><desc id="desc">从传输内容、模拟位置、一致性恢复和成本增长四个维度对比两条同步路线。</desc><rect width="980" height="520" fill="#f6f5ef"/><rect x="36" y="34" width="908" height="452" fill="#fffdf6" stroke="#171715" stroke-width="3"/><g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif"><text x="64" y="78" font-size="22" font-weight="700" fill="#171715">两条同步路线：输入驱动 vs 权威状态</text><rect x="76" y="110" width="385" height="330" fill="#eceae0" stroke="#171715" stroke-width="3"/><rect x="519" y="110" width="385" height="330" fill="#171715"/><text x="105" y="155" font-size="22" font-weight="700" fill="#171715">帧同步 / 确定性锁步</text><text x="548" y="155" font-size="22" font-weight="700" fill="#fffdf6">状态同步</text><g font-size="17"><text x="105" y="205" fill="#171715">传输：输入、帧号、确认</text><text x="105" y="250" fill="#171715">模拟：各参与端重复演算</text><text x="105" y="295" fill="#171715">一致：确定性 + 状态摘要</text><text x="105" y="340" fill="#171715">恢复：检查点 + 输入补播</text><text x="105" y="385" fill="#a73510">成本随命令量与参与者增长</text><text x="548" y="205" fill="#fffdf6">传输：快照、增量、校正</text><text x="548" y="250" fill="#fffdf6">模拟：服务器持有权威世界</text><text x="548" y="295" fill="#fffdf6">一致：客户端向权威收敛</text><text x="548" y="340" fill="#fffdf6">恢复：基准快照 + 新增量</text><text x="548" y="385" fill="#e98a58">成本随实体与接收者增长</text></g><path d="M461 275h58" stroke="#e2551b" stroke-width="5"/><text x="470" y="260" font-size="14" fill="#a73510">可混合</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">帧同步与状态同步数据流对照</title>
+  <desc id="svg-desc">用两条端到端数据流管线对比帧同步（服务器转发输入、客户端演算）与状态同步（服务器演算并下发快照）。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#fcfaf4"/>
+  <rect width="960" height="540" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 04</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">两条同步路线：帧同步 vs 状态同步</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">核心分叉在于“世界模拟在哪里运行”，这直接决定了带宽、防作弊能力与断线恢复方式</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="32" y="102" width="896" height="178" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="50" y="118" width="172" height="26" rx="13.0" fill="#b86b11"/><text x="136.0" y="135.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">路线 A：帧同步（输入驱动）</text>
+<text x="236" y="136" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">典型：RTS（星际/魔兽）、早期 MOBA、格斗游戏</text>
+<rect x="50" y="160" width="170" height="74" rx="8" fill="#f3efe4" stroke="#171715" stroke-width="1.4"/>
+<text x="135" y="186" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">客户端 A/B 采集</text>
+  <text x="135" y="206" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">纯操作输入 (按键+帧号)</text>
+<path d="M220 197H276" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<text x="248" y="187" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#a73510">几百 B/s</text>
+<rect x="280" y="160" width="195" height="74" rx="8" fill="#171715" stroke="#171715" stroke-width="1.4"/>
+<text x="377" y="186" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">服务器：只定序与转发</text>
+  <text x="377" y="206" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">不跑物理与战斗逻辑</text>
+<path d="M475 197H531" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<text x="503" y="187" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#a73510">广播帧输入</text>
+<rect x="535" y="160" width="215" height="74" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.5"/>
+<text x="642" y="186" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">各客户端本地独立演算</text>
+  <text x="642" y="206" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">必须保证 100% 确定性</text>
+<text x="768" y="174" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">✓ 带宽极省（只传按键）</text>
+  <text x="768" y="196" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">✓ 录像/回放天然极小</text>
+  <text x="768" y="218" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">✗ 怕不同步、防透视弱</text>
+<text x="50" y="262" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">断线重连：需从头（或最近检查点）快速重放历史输入序列</text>
+<rect x="32" y="300" width="896" height="190" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="50" y="316" width="172" height="26" rx="13.0" fill="#355060"/><text x="136.0" y="333.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">路线 B：状态同步（权威状态）</text>
+<text x="236" y="334" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">典型：FPS（CS/守望先锋）、MMORPG、吃鸡大逃杀</text>
+<rect x="50" y="358" width="170" height="78" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.4"/>
+<text x="135" y="384" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">客户端上报移动/开火</text>
+  <text x="135" y="404" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">（可辅以本地预测）</text>
+<path d="M220 397H276" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<text x="248" y="387" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#a73510">输入意图</text>
+<rect x="280" y="358" width="225" height="78" rx="8" fill="#171715" stroke="#171715" stroke-width="1.4"/>
+<text x="392" y="384" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">服务器：唯一完整演算世界</text>
+  <text x="392" y="404" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">碰撞检测 · 视野裁决 · 扣血</text>
+<path d="M505 397H561" fill="none" stroke="#355060" stroke-width="2.4" marker-end="url(#arr-slate)"/>
+<text x="533" y="387" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#355060">状态快照</text>
+<rect x="565" y="358" width="185" height="78" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.5"/>
+<text x="657" y="384" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">客户端收到权威快照</text>
+  <text x="657" y="404" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">只渲染可见实体状态</text>
+<text x="768" y="372" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">✓ 权威防作弊与视野隔离</text>
+  <text x="768" y="394" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">✓ 断线重连直传当前快照</text>
+  <text x="768" y="416" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">✗ 服务器算力与带宽开销大</text>
+<text x="50" y="468" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">工程演进：现代手游与竞技游戏常混合使用（如移动预测用状态同步思想 + 技能帧/回放用输入定序）。</text>
+<text x="32" y="522" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">一图看懂：帧同步省服务器算力与带宽，状态同步买来安全边界与大世界扩展性。</text>
+</svg>

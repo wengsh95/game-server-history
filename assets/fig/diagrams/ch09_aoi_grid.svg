@@ -1,19 +1,80 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
-  <title id="title">AOI 网格</title><desc id="desc">地图被切为固定网格，玩家周边格子构成同步候选集合。</desc>
-  <rect width="960" height="520" fill="#f6f5ef"/>
-  <rect x="80" y="50" width="800" height="400" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-  <g stroke="#d7d1c0" stroke-width="2">
-    <path d="M180 50v400M280 50v400M380 50v400M480 50v400M580 50v400M680 50v400M780 50v400"/>
-    <path d="M80 150h800M80 250h800M80 350h800"/>
-  </g>
-  <rect x="380" y="150" width="300" height="300" fill="#fce7da" stroke="#e2551b" stroke-width="4"/>
-  <circle cx="520" cy="275" r="18" fill="#171715"/>
-  <g fill="#2f6b3a">
-    <circle cx="430" cy="210" r="10"/><circle cx="610" cy="235" r="10"/>
-    <circle cx="460" cy="365" r="10"/><circle cx="720" cy="315" r="10"/>
-    <circle cx="255" cy="225" r="10"/><circle cx="820" cy="380" r="10"/>
-  </g>
-  <text x="80" y="485" font-family="Georgia,serif" font-size="34" fill="#171715">AOI 网格</text>
-  <text x="212" y="486" font-family="Consolas,monospace" font-size="18" fill="#7b7464">邻近格构成同步候选集</text>
-  <text x="545" y="282" font-family="Consolas,monospace" font-size="18" fill="#171715">玩家</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">AOI 九宫格两步过滤</title>
+  <desc id="svg-desc">用左侧 4x4 网格与视野圆圈、右侧两级过滤漏斗解释兴趣区域算法如何将 O(N^2) 广播降维。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 08</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">AOI 兴趣区域：从 O(N²) 广播到九宫格两步过滤</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">服务器如果把每名玩家的消息发给全服所有人，带宽会瞬间爆炸；AOI 只同步“你周围看得见的人”</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="36" y="108" width="430" height="362" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="54" y="124" width="184" height="24" rx="12.0" fill="#e2551b"/><text x="146.0" y="140.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">第一步：九宫格空间粗筛</text>
+<rect x="95" y="166" width="70" height="70" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="165" y="166" width="70" height="70" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="235" y="166" width="70" height="70" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="305" y="166" width="70" height="70" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="95" y="236" width="70" height="70" fill="#fdf0e9" stroke="#e2551b" stroke-width="2"/>
+<rect x="165" y="236" width="70" height="70" fill="#fdf0e9" stroke="#e2551b" stroke-width="2"/>
+<rect x="235" y="236" width="70" height="70" fill="#fdf0e9" stroke="#e2551b" stroke-width="2"/>
+<rect x="305" y="236" width="70" height="70" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="95" y="306" width="70" height="70" fill="#fdf0e9" stroke="#e2551b" stroke-width="2"/>
+<rect x="165" y="306" width="70" height="70" fill="#fbe0d0" stroke="#e2551b" stroke-width="2"/>
+<rect x="235" y="306" width="70" height="70" fill="#fdf0e9" stroke="#e2551b" stroke-width="2"/>
+<rect x="305" y="306" width="70" height="70" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="95" y="376" width="70" height="70" fill="#fdf0e9" stroke="#e2551b" stroke-width="2"/>
+<rect x="165" y="376" width="70" height="70" fill="#fdf0e9" stroke="#e2551b" stroke-width="2"/>
+<rect x="235" y="376" width="70" height="70" fill="#fdf0e9" stroke="#e2551b" stroke-width="2"/>
+<rect x="305" y="376" width="70" height="70" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1"/>
+<circle cx="203" cy="338" r="88" fill="none" stroke="#171715" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="203" cy="338" r="11" fill="#e2551b" stroke="#fff" stroke-width="2"/>
+<text x="203" y="362" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#a73510">玩家 P</text>
+<circle cx="161" cy="303" r="6" fill="#2f6b3a"/>
+<circle cx="251" cy="316" r="6" fill="#2f6b3a"/>
+<circle cx="225" cy="384" r="6" fill="#2f6b3a"/>
+<circle cx="125" cy="266" r="6" fill="#6b6456"/>
+<circle cx="285" cy="412" r="6" fill="#6b6456"/>
+<circle cx="340" cy="201" r="6" fill="#6b6456"/>
+<circle cx="333" cy="341" r="6" fill="#6b6456"/>
+<circle cx="125" cy="196" r="6" fill="#6b6456"/>
+<text x="54" y="456" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">● 绿点：视野内（发送同步）   ● 灰点：九宫格外或视野外（忽略）</text>
+<rect x="490" y="108" width="434" height="362" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="508" y="124" width="184" height="24" rx="12.0" fill="#171715"/><text x="600.0" y="140.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">第二步：几何精筛与收益</text>
+<rect x="516" y="170" width="382" height="68" rx="8" fill="#f3efe4" stroke="#171715" stroke-width="1.6"/>
+<text x="534" y="196" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">全地图在线实体：5,000 人</text>
+<text x="534" y="220" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">若两两广播，每秒需发 25,000,000 条消息（直接崩溃）</text>
+<path d="M707 238V262" fill="none" stroke="#171715" stroke-width="2" marker-end="url(#arr-ink)"/>
+<rect x="516" y="262" width="382" height="68" rx="8" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.6"/>
+<text x="534" y="288" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">1. 查所在九宫格（O(1) 哈希）：18 人</text>
+<text x="534" y="312" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">跳过全图 99.6% 无关实体，只取相邻 9 个格子</text>
+<path d="M707 330V354" fill="none" stroke="#171715" stroke-width="2" marker-end="url(#arr-ink)"/>
+<rect x="516" y="354" width="382" height="68" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.6"/>
+<text x="534" y="380" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">2. 精确距离 / 遮挡裁剪：6 人</text>
+<text x="534" y="404" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">只向这 6 名真正可见的邻居下发坐标与动作更新</text>
+<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">工程效果：把与全服总人数平方成正比的同步成本，压低到只与“局部密度”相关的常数级。</text>
 </svg>

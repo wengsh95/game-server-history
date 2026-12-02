@@ -1,1 +1,73 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" role="img" aria-labelledby="ch03-loop-title ch03-loop-desc"><title id="ch03-loop-title">权威服务器回路</title><desc id="ch03-loop-desc">客户端上行输入与意图，服务器模拟裁决并下发快照和结果。</desc><rect width="980" height="420" fill="#f6f5ef"/><rect x="36" y="34" width="908" height="352" fill="#fffdf6" stroke="#171715" stroke-width="3"/><text x="64" y="82" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="700" fill="#171715">权威回路：输入上行，状态下行</text><g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="15"><rect x="130" y="160" width="180" height="100" fill="#eceae0" stroke="#171715" stroke-width="3"/><text x="185" y="215">客户端</text><rect x="650" y="140" width="200" height="140" fill="#171715"/><text x="702" y="203" fill="#fffdf6">权威</text><text x="702" y="230" fill="#fffdf6">服务器</text><path d="M310 185h340" stroke="#e2551b" stroke-width="4"/><path d="M650 242H310" stroke="#3f4a4f" stroke-width="4"/><text x="420" y="174" fill="#a73510">输入 / 意图</text><text x="410" y="264" fill="#3f4a4f">快照 / 结果</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">权威服务器标准闭环</title>
+  <desc id="svg-desc">展示客户端采样输入上行、服务器校验模拟并按固定步长下发权威快照的闭环。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" fill="#fcfaf4"/>
+  <rect width="960" height="500" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 03</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">权威服务器的标准闭环</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">客户端只是一台“输入采集器 + 状态播放器”，所有规则裁决都在固定步长的服务端帧内完成</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="36" y="112" width="260" height="326" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="2" filter="url(#shadow)"/>
+<rect x="56" y="128" width="120" height="24" rx="12.0" fill="#355060"/><text x="116.0" y="144.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">客户端（展示端）</text>
+<rect x="56" y="170" width="220" height="74" rx="8" fill="#fff" stroke="#355060" stroke-width="1.4"/>
+<text x="70" y="194" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">1. 采样本地输入</text>
+  <text x="70" y="214" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">键盘 / 鼠标 / 开火意图 + 序号</text>
+<rect x="56" y="338" width="220" height="82" rx="8" fill="#fff" stroke="#355060" stroke-width="1.4"/>
+<text x="70" y="362" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">4. 接收快照并渲染</text>
+  <text x="70" y="381" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">按服务器坐标更新画面/音效</text>
+  <text x="70" y="400" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">（无权私自改写胜负与血量）</text>
+<path d="M296 205H384" fill="none" stroke="#e2551b" stroke-width="2.6" marker-end="url(#arr-red)"/>
+<rect x="302" y="174" width="78" height="22" rx="11.0" fill="#fdf0e9"/><text x="341.0" y="188.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#a73510">上行输入</text>
+<path d="M384 378H296" fill="none" stroke="#355060" stroke-width="2.6" marker-end="url(#arr-slate)"/>
+<rect x="302" y="347" width="78" height="22" rx="11.0" fill="#edf3f6"/><text x="341.0" y="361.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#355060">下行快照</text>
+<rect x="390" y="112" width="534" height="326" rx="8" fill="#ffffff" stroke="#171715" stroke-width="2.2" filter="url(#shadow)"/>
+<rect x="412" y="128" width="198" height="24" rx="12.0" fill="#171715"/><text x="511.0" y="144.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">权威服务器（固定逻辑帧 Tick）</text>
+<rect x="412" y="170" width="148" height="122" rx="8" fill="#f3efe4" stroke="#171715" stroke-width="1.5"/>
+<text x="424" y="196" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">2A. 收包与合法性校验</text>
+  <text x="424" y="216" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">· 速度是否超限？</text>
+  <text x="424" y="236" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">· 弹药/冷却是否足够？</text>
+  <text x="424" y="256" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">· 丢弃非法或伪造包</text>
+<path d="M560 231H584" fill="none" stroke="#171715" stroke-width="2" marker-end="url(#arr-ink)"/>
+<rect x="588" y="170" width="152" height="122" rx="8" fill="#171715" stroke="#171715" stroke-width="1.5"/>
+<text x="600" y="196" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#fff">2B. 固定步长模拟</text>
+  <text x="600" y="216" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#fff">dt = 16ms / 50ms</text>
+  <text x="600" y="236" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#fff">物理碰撞 · 伤害结算</text>
+  <text x="600" y="256" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#fff">更新权威世界状态</text>
+<path d="M740 231H764" fill="none" stroke="#171715" stroke-width="2" marker-end="url(#arr-ink)"/>
+<rect x="768" y="170" width="136" height="122" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.5"/>
+<text x="780" y="196" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">3. 生成状态快照</text>
+  <text x="780" y="216" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">提取可见实体变化</text>
+  <text x="780" y="236" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">压缩序列化并下发</text>
+  <text x="780" y="256" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">给所有相关客户端</text>
+<path d="M836 292V378H394" fill="none" stroke="#355060" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-slate)"/>
+<text x="615" y="368" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#355060">每个 Tick 周期性广播权威世界快照（Snapshot）</text>
+<rect x="412" y="314" width="328" height="36" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.2"/>
+<text x="576" y="337" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#2f6b3a">铁律：服务器不等待慢客户端，按固定时钟独立推进 Tick</text>
+<text x="32" y="482" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">对比图 3-2：客户端与服务器职责彻底解耦，是 QuakeWorld 以来所有竞技与 MMO 服务器的基础范式。</text>
+</svg>

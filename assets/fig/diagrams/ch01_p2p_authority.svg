@@ -1,1 +1,86 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" role="img" aria-labelledby="ch01-title ch01-desc"><title id="ch01-title">从对等联机到权威服务器</title><desc id="ch01-desc">对等节点互连与客户端集中连接权威服务器的拓扑对照。</desc><rect width="980" height="420" fill="#f6f5ef"/><rect x="36" y="34" width="908" height="352" fill="#fffdf6" stroke="#171715" stroke-width="3"/><text x="64" y="82" font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="20" font-weight="700" fill="#171715">P2P / 监听服务器 → 权威服务器</text><g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="15"><circle cx="160" cy="200" r="46" fill="#eceae0" stroke="#171715" stroke-width="3"/><circle cx="300" cy="138" r="38" fill="#eceae0" stroke="#171715" stroke-width="3"/><circle cx="300" cy="262" r="38" fill="#eceae0" stroke="#171715" stroke-width="3"/><path d="M205 180L260 152M205 220L260 248M300 176v48" stroke="#e2551b" stroke-width="3"/><text x="138" y="205">玩家 1</text><text x="278" y="143">玩家 2</text><text x="278" y="267">玩家 3</text><rect x="590" y="154" width="150" height="92" fill="#171715"/><text x="620" y="207" fill="#fffdf6" font-weight="700">权威服务器</text><circle cx="500" cy="118" r="32" fill="#eceae0" stroke="#171715" stroke-width="3"/><circle cx="500" cy="282" r="32" fill="#eceae0" stroke="#171715" stroke-width="3"/><circle cx="830" cy="200" r="32" fill="#eceae0" stroke="#171715" stroke-width="3"/><path d="M525 130L590 176M525 270L590 224M740 200h58" stroke="#e2551b" stroke-width="3"/><text x="486" y="123">客户端</text><text x="486" y="287">客户端</text><text x="816" y="205">客户端</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">从对等联机到权威服务器</title>
+  <desc id="svg-desc">对比 P2P 网状拓扑与权威服务器星型拓扑在连接数、冲突裁决与防作弊上的差异。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 01</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">从对等互信到权威裁判</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">为什么联机游戏最终要把“世界真相”收归单一服务器？</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="32" y="102" width="430" height="372" rx="8" fill="#ffffff" stroke="#c8c0ae" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="50" y="118" width="178" height="26" rx="13.0" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.2"/><text x="139.0" y="135.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#a73510">P2P 对等网 / 各自为政</text>
+<text x="242" y="136" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">N 个人需要 N(N-1)/2 条连接</text>
+<line x1="145" y1="210" x2="345" y2="210" stroke="#e2551b" stroke-width="1.8" stroke-dasharray=""/>
+<line x1="145" y1="210" x2="145" y2="345" stroke="#e2551b" stroke-width="1.8" stroke-dasharray=""/>
+<line x1="145" y1="210" x2="345" y2="345" stroke="#e2551b" stroke-width="1.8" stroke-dasharray=""/>
+<line x1="345" y1="210" x2="145" y2="345" stroke="#6b6456" stroke-width="1.8" stroke-dasharray="4 4"/>
+<line x1="345" y1="210" x2="345" y2="345" stroke="#6b6456" stroke-width="1.8" stroke-dasharray="4 4"/>
+<line x1="145" y1="345" x2="345" y2="345" stroke="#6b6456" stroke-width="1.8" stroke-dasharray="4 4"/>
+<circle cx="145" cy="210" r="34" fill="#fdf0e9" stroke="#e2551b" stroke-width="2.2" filter="url(#shadow)"/>
+<text x="145" y="214" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">玩家 A</text>
+<rect x="93" y="156" width="104" height="22" rx="11.0" fill="#e2551b"/><text x="145.0" y="170.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#fff">篡改本地血量!</text>
+<circle cx="345" cy="210" r="34" fill="#f3efe4" stroke="#171715" stroke-width="2.2" filter="url(#shadow)"/>
+<text x="345" y="214" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">玩家 B</text>
+<circle cx="145" cy="345" r="34" fill="#f3efe4" stroke="#171715" stroke-width="2.2" filter="url(#shadow)"/>
+<text x="145" y="349" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">玩家 C</text>
+<circle cx="345" cy="345" r="34" fill="#f3efe4" stroke="#171715" stroke-width="2.2" filter="url(#shadow)"/>
+<text x="345" y="349" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">玩家 D</text>
+<rect x="52" y="396" width="390" height="62" rx="8" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.2"/>
+<text x="68" y="418" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#a73510">✗ 无人裁决冲突：同一发子弹“打中没”各执一词</text>
+  <text x="68" y="439" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#a73510">✗ 信任成本崩塌：只要一端改内存，全盘状态被污染</text>
+<path d="M470 288H496" fill="none" stroke="#e2551b" stroke-width="3" marker-end="url(#arr-red)"/>
+<rect x="502" y="102" width="426" height="372" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="520" y="118" width="176" height="26" rx="13.0" fill="#171715"/><text x="608.0" y="135.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">权威服务器（星型裁判）</text>
+<text x="708" y="136" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">客户端只发意图，不直接改状态</text>
+<rect x="640" y="222" width="150" height="108" rx="10" fill="#171715" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="715" y="250" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#fff">权威服务器</text>
+  <text x="715" y="270" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#fff">唯一世界真相</text>
+<text x="715" y="294" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#d7d1c0">校验输入 · 物理模拟</text>
+  <text x="715" y="311" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#d7d1c0">规则裁决 · 广播快照</text>
+<rect x="521" y="166" width="88" height="48" rx="6" fill="#edf3f6" stroke="#355060" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="565" y="195" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">客户端 1</text>
+<rect x="821" y="166" width="88" height="48" rx="6" fill="#edf3f6" stroke="#355060" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="865" y="195" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">客户端 2</text>
+<rect x="521" y="341" width="88" height="48" rx="6" fill="#edf3f6" stroke="#355060" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="565" y="370" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">客户端 3</text>
+<rect x="821" y="341" width="88" height="48" rx="6" fill="#edf3f6" stroke="#355060" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="865" y="370" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">客户端 4</text>
+<path d="M609 196L640 242" fill="none" stroke="#e2551b" stroke-width="2" marker-end="url(#arr-red)"/>
+<path d="M640 260L609 212" fill="none" stroke="#355060" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+<path d="M821 196L790 242" fill="none" stroke="#e2551b" stroke-width="2" marker-end="url(#arr-red)"/>
+<path d="M790 260L821 212" fill="none" stroke="#355060" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+<path d="M609 354L640 310" fill="none" stroke="#e2551b" stroke-width="2" marker-end="url(#arr-red)"/>
+<path d="M790 310L821 354" fill="none" stroke="#355060" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+<rect x="522" y="266" width="98" height="22" rx="11.0" fill="#fdf0e9"/><text x="571.0" y="280.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#a73510">上行：按键意图</text>
+<rect x="806" y="266" width="104" height="22" rx="11.0" fill="#edf3f6"/><text x="858.0" y="280.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#355060">下行：权威状态</text>
+<rect x="522" y="396" width="386" height="62" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.2"/>
+<text x="538" y="418" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#2f6b3a">✓ 统一裁判：非法移动/改血量在服务端直接被驳回</text>
+  <text x="538" y="439" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#2f6b3a">✓ 复杂度降为 O(N)：玩家只需连向一台服务器</text>
+<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">核心权衡：P2P 部署零成本但无法防作弊；权威服务器付出机房成本，换取公平性与一致性。</text>
+</svg>

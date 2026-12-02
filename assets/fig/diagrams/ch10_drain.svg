@@ -1,23 +1,75 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
-  <title id="title">网关优雅排空</title><desc id="desc">旧网关停止接受新会话并排空旧连接，新网关继续连接稳定的游戏服务。</desc>
-  <rect width="960" height="500" fill="#f6f5ef"/>
-  <g font-family="Consolas,monospace" text-anchor="middle">
-    <rect x="90" y="110" width="190" height="110" rx="8" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-    <text x="185" y="165" font-size="22" fill="#24231f">网关 A</text>
-    <text x="185" y="192" font-size="16" fill="#a73510">正在排空</text>
-    <rect x="90" y="300" width="190" height="90" rx="8" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-    <text x="185" y="352" font-size="22" fill="#24231f">网关 B</text>
-    <rect x="660" y="160" width="210" height="130" rx="8" fill="#fce7da" stroke="#e2551b" stroke-width="4"/>
-    <text x="765" y="220" font-size="24" fill="#171715" font-family="Georgia,serif">游戏服务</text>
-    <text x="765" y="252" font-size="16" fill="#7b7464">稳定的会话所有者</text>
-  </g>
-  <g stroke="#171715" stroke-width="3" fill="none" marker-end="url(#arrow)">
-    <path d="M280 165c130 0 230 30 380 35"/>
-    <path d="M280 345c130 0 230-80 380-95"/>
-  </g>
-  <path d="M328 109h250" stroke="#e2551b" stroke-width="4" stroke-dasharray="10 10"/>
-  <text x="453" y="91" font-family="Consolas,monospace" font-size="18" text-anchor="middle" fill="#a73510">停止接受新会话</text>
-  <text x="92" y="445" font-family="Georgia,serif" font-size="34" fill="#171715">网关优雅发布</text>
-  <text x="455" y="445" font-family="Consolas,monospace" font-size="18" fill="#7b7464">发布前排空旧连接</text>
-  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#171715"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">网关优雅发布 Drain 流程</title>
+  <desc id="svg-desc">三步展示控制面摘流、旧连接自然排空与新版本无缝接管的优雅下线机制。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 10</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">控制面与数据面分家：网关优雅下线（Drain）</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">怎么做到“不停服更新”？让旧节点只出不进，新会话切往新版本，等旧对局自然结束后再回收</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="36" y="108" width="270" height="344" rx="8" fill="#ffffff" stroke="#355060" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="52" y="124" width="176" height="24" rx="12.0" fill="#355060"/><text x="140.0" y="140.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">Step 1 · 正常服务期</text>
+<rect x="52" y="166" width="238" height="44" rx="8" fill="#171715" stroke="#171715" stroke-width="1.2"/>
+<text x="171" y="193" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">控制面：50% / 50% 分流</text>
+<rect x="52" y="230" width="238" height="86" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.4"/>
+<text x="66" y="256" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="13" font-weight="700" fill="#171715">GW-1 (v1.0)</text>
+<text x="66" y="280" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">承接新连接 + 转发旧对局</text>
+  <text x="66" y="298" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456"></text>
+<rect x="52" y="336" width="238" height="92" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.4"/>
+<text x="66" y="362" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="13" font-weight="700" fill="#171715">GW-2 (v1.0)</text>
+<text x="66" y="386" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">承接新连接 + 转发旧对局</text>
+  <text x="66" y="404" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715"></text>
+<rect x="345" y="108" width="270" height="344" rx="8" fill="#ffffff" stroke="#b86b11" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="361" y="124" width="176" height="24" rx="12.0" fill="#b86b11"/><text x="449.0" y="140.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">Step 2 · 摘流（Draining）</text>
+<rect x="361" y="166" width="238" height="44" rx="8" fill="#171715" stroke="#171715" stroke-width="1.2"/>
+<text x="480" y="193" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">控制面：把 GW-1 摘出新流量池</text>
+<rect x="361" y="230" width="238" height="86" rx="8" fill="#fdf0e9" stroke="#b86b11" stroke-width="1.4"/>
+<text x="375" y="256" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="13" font-weight="700" fill="#171715">GW-1 (Draining)</text>
+<text x="375" y="280" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">拒绝新连接！旧玩家继续打完本局</text>
+  <text x="375" y="298" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456"></text>
+<rect x="361" y="336" width="238" height="92" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.4"/>
+<text x="375" y="362" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="13" font-weight="700" fill="#171715">GW-3 (v2.0 新版)</text>
+<text x="375" y="386" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">接管 100% 新登录与新开局</text>
+  <text x="375" y="404" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715"></text>
+<rect x="654" y="108" width="270" height="344" rx="8" fill="#ffffff" stroke="#2f6b3a" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="670" y="124" width="176" height="24" rx="12.0" fill="#2f6b3a"/><text x="758.0" y="140.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">Step 3 · 安全回收</text>
+<rect x="670" y="166" width="238" height="44" rx="8" fill="#171715" stroke="#171715" stroke-width="1.2"/>
+<text x="789" y="193" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">发布完成：零掉线热升级</text>
+<rect x="670" y="230" width="238" height="86" rx="8" fill="#f3efe4" stroke="#2f6b3a" stroke-width="1.4"/>
+<text x="684" y="256" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="13" font-weight="700" fill="#171715">GW-1 (已清空)</text>
+<text x="684" y="280" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">活跃连接数 = 0 → 安全关机下</text>
+  <text x="684" y="298" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">线</text>
+<rect x="670" y="336" width="238" height="92" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.4"/>
+<text x="684" y="362" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="13" font-weight="700" fill="#171715">GW-3 (v2.0 接管)</text>
+<text x="684" y="386" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">全量平稳运行，全程零踢人</text>
+  <text x="684" y="404" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715"></text>
+<path d="M306 280H345" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<path d="M615 280H654" fill="none" stroke="#2f6b3a" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">前提条件：网关/大厅（控制面）必须与长连接战斗服（数据面）分离，才能做到发布不中断正在进行的对局。</text>
 </svg>

@@ -1,100 +1,164 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
-  <title id="title">移动弱网下的帧缓冲</title><desc id="desc">服务器输入流与快慢客户端通过缓冲帧保持定速推进。</desc>
-  <rect width="1100" height="600" fill="#f6f5ef"/>
-  <rect x="40" y="36" width="1020" height="528" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-  <text x="68" y="86" font-family="Consolas,monospace" font-size="20" font-weight="700" fill="#171715">移动弱网下的锁步与缓冲帧</text>
-  <text x="68" y="114" font-family="Consolas,monospace" font-size="13" fill="#7b7464">客户端用若干缓冲帧跟随权威输入；一个慢节点不会阻塞整局。</text>
-
-  <g font-family="Consolas,monospace" font-size="13" fill="#171715">
-    <rect x="68" y="170" width="180" height="44" fill="#171715"/>
-    <text x="80" y="198" fill="#fffdf6" font-weight="700">服务器时钟</text>
-    <text x="200" y="198" fill="#fffdf6">输入 @ f0..f15</text>
-
-    <rect x="68" y="270" width="180" height="44" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-    <text x="80" y="298" font-weight="700">客户端 A（良好）</text>
-    <text x="80" y="314" fill="#7b7464" font-size="11">缓冲=3，推进至 f12</text>
-
-    <rect x="68" y="350" width="180" height="44" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-    <text x="80" y="378" font-weight="700">客户端 B（落后）</text>
-    <text x="80" y="394" fill="#7b7464" font-size="11">缓冲下降，停在 f10</text>
-
-    <rect x="68" y="430" width="180" height="44" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
-    <text x="80" y="458" font-weight="700">客户端 C（断线）</text>
-    <text x="80" y="474" fill="#7b7464" font-size="11">暂停于 f8，等待重连</text>
-  </g>
-
-  <g font-family="Consolas,monospace" font-size="11" fill="#171715">
-    <g stroke="#171715" stroke-width="2">
-      <path d="M260 192h760" stroke-dasharray="0"/>
-      <path d="M260 292h760" stroke-dasharray="0"/>
-      <path d="M260 372h760" stroke-dasharray="0"/>
-      <path d="M260 452h760" stroke-dasharray="0"/>
-    </g>
-
-    <g>
-      <rect x="270" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="320" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="370" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="420" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="470" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="520" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="570" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="620" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="670" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="720" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="770" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="820" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="870" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="920" y="184" width="40" height="16" fill="#2f6b3a"/>
-      <rect x="970" y="184" width="40" height="16" fill="#2f6b3a"/>
-
-      <rect x="320" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="370" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="420" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="470" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="520" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="570" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="620" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="670" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="720" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="770" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="820" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="870" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="920" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="970" y="284" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-
-      <rect x="320" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="370" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="420" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="470" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="520" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="570" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="620" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="670" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="720" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-      <rect x="770" y="364" width="40" height="16" fill="#eceae0" stroke="#171715" stroke-width="1.5"/>
-
-      <rect x="320" y="444" width="40" height="16" fill="#fce7da" stroke="#a73510" stroke-width="2"/>
-      <rect x="370" y="444" width="40" height="16" fill="#fce7da" stroke="#a73510" stroke-width="2"/>
-      <rect x="420" y="444" width="40" height="16" fill="#fce7da" stroke="#a73510" stroke-width="2"/>
-      <path d="M460 452h240" stroke="#a73510" stroke-width="2" stroke-dasharray="8 6"/>
-      <rect x="700" y="444" width="40" height="16" fill="#fce7da" stroke="#a73510" stroke-width="2"/>
-      <rect x="750" y="444" width="40" height="16" fill="#fce7da" stroke="#a73510" stroke-width="2"/>
-    </g>
-
-    <g font-size="10" fill="#7b7464">
-      <text x="280" y="216">f0</text><text x="330" y="216">f1</text><text x="380" y="216">f2</text>
-      <text x="430" y="216">f3</text><text x="480" y="216">f4</text><text x="530" y="216">f5</text>
-      <text x="580" y="216">f6</text><text x="630" y="216">f7</text><text x="680" y="216">f8</text>
-      <text x="730" y="216">f9</text><text x="780" y="216">f10</text><text x="830" y="216">f11</text>
-      <text x="880" y="216">f12</text><text x="930" y="216">f13</text><text x="980" y="216">f14</text>
-    </g>
-  </g>
-
-  <g font-family="Georgia,serif" font-size="18" fill="#171715">
-    <text x="68" y="540">带缓冲的锁步</text>
-    <text x="240" y="540" font-family="Consolas,monospace" font-size="14" fill="#7b7464">服务器保留完整帧日志；慢节点从快照开始重放</text>
-  </g>
-
-  <defs><marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#171715"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">移动弱网下的帧缓冲与断线追帧</title>
+  <desc id="svg-desc">用四条并行帧时间轴展示服务器定速发帧、良好端缓冲播放、抖动端吃缓冲与断线端重连快进追帧。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#fcfaf4"/>
+  <rect width="960" height="540" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 14</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">移动弱网下的帧同步改进：缓冲帧 + 断线追帧</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">手机 4G/Wi-Fi 随时抖动，传统“一端卡、全员停”根本没法玩；手游靠缓冲窗口隔离慢节点</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="32" y="106" width="206" height="58" rx="8" fill="#171715" stroke="#171715" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="46" y="130" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#fff">服务器权威时钟</text>
+<text x="46" y="150" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#d7d1c0">持续收集并广播 f0..f15</text>
+<rect x="32" y="190" width="206" height="58" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="46" y="214" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">玩家 A（网络良好）</text>
+<text x="46" y="234" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#2f6b3a">保持 3 帧安全缓冲平滑播</text>
+<rect x="32" y="274" width="206" height="58" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="46" y="298" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">玩家 B（轻微抖动）</text>
+<text x="46" y="318" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#b86b11">消耗缓冲扛住延迟不卡死</text>
+<rect x="32" y="358" width="206" height="58" rx="8" fill="#fdf0e9" stroke="#a73510" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="46" y="382" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#171715">玩家 C（进电梯断线）</text>
+<text x="46" y="402" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#a73510">不拖累 A/B；重连后快进追平</text>
+<text x="275" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f0</text>
+<rect x="258" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="275" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f0</text>
+<rect x="258" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="275" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f0</text>
+<rect x="258" y="284" width="34" height="30" rx="4" fill="#b86b11"/>
+<text x="275" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f0</text>
+<rect x="258" y="368" width="34" height="30" rx="4" fill="#355060"/>
+<text x="275" y="387" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f0</text>
+<text x="319" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f1</text>
+<rect x="302" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="319" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f1</text>
+<rect x="302" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="319" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f1</text>
+<rect x="302" y="284" width="34" height="30" rx="4" fill="#b86b11"/>
+<text x="319" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f1</text>
+<rect x="302" y="368" width="34" height="30" rx="4" fill="#355060"/>
+<text x="319" y="387" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f1</text>
+<text x="363" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f2</text>
+<rect x="346" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="363" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f2</text>
+<rect x="346" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="363" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f2</text>
+<rect x="346" y="284" width="34" height="30" rx="4" fill="#b86b11"/>
+<text x="363" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f2</text>
+<rect x="346" y="368" width="34" height="30" rx="4" fill="#355060"/>
+<text x="363" y="387" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f2</text>
+<text x="407" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f3</text>
+<rect x="390" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="407" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f3</text>
+<rect x="390" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="407" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f3</text>
+<rect x="390" y="284" width="34" height="30" rx="4" fill="#b86b11"/>
+<text x="407" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f3</text>
+<rect x="390" y="368" width="34" height="30" rx="4" fill="#355060"/>
+<text x="407" y="387" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f3</text>
+<text x="451" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f4</text>
+<rect x="434" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="451" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f4</text>
+<rect x="434" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="451" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f4</text>
+<rect x="434" y="284" width="34" height="30" rx="4" fill="#b86b11"/>
+<text x="451" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f4</text>
+<text x="495" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f5</text>
+<rect x="478" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="495" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f5</text>
+<rect x="478" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="495" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f5</text>
+<rect x="478" y="284" width="34" height="30" rx="4" fill="#b86b11"/>
+<text x="495" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f5</text>
+<text x="539" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f6</text>
+<rect x="522" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="539" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f6</text>
+<rect x="522" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="539" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f6</text>
+<rect x="522" y="284" width="34" height="30" rx="4" fill="#b86b11"/>
+<text x="539" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f6</text>
+<text x="583" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f7</text>
+<rect x="566" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="583" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f7</text>
+<rect x="566" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="583" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f7</text>
+<rect x="566" y="284" width="34" height="30" rx="4" fill="#b86b11"/>
+<text x="583" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f7</text>
+<text x="627" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f8</text>
+<rect x="610" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="627" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f8</text>
+<rect x="610" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="627" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f8</text>
+<rect x="610" y="284" width="34" height="30" rx="4" fill="#b86b11"/>
+<text x="627" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f8</text>
+<text x="671" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f9</text>
+<rect x="654" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="671" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f9</text>
+<rect x="654" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="671" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f9</text>
+<rect x="654" y="284" width="34" height="30" rx="4" fill="#b86b11"/>
+<text x="671" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f9</text>
+<text x="715" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f10</text>
+<rect x="698" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="715" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f10</text>
+<rect x="698" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="715" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f10</text>
+<rect x="698" y="284" width="34" height="30" rx="4" fill="#fdf5e6" stroke="#b86b11" stroke-dasharray="3 2"/>
+<text x="715" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10" fill="#b86b11">补帧</text>
+<rect x="698" y="368" width="166" height="30" rx="4" fill="#e2551b"/>
+<text x="781" y="387" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">重连：拉快照 + 2x 快进追帧</text>
+<text x="759" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f11</text>
+<rect x="742" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="759" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f11</text>
+<rect x="742" y="200" width="34" height="30" rx="4" fill="#2f6b3a"/>
+<text x="759" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#fff">f11</text>
+<rect x="742" y="284" width="34" height="30" rx="4" fill="#fdf5e6" stroke="#b86b11" stroke-dasharray="3 2"/>
+<text x="759" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10" fill="#b86b11">补帧</text>
+<text x="803" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f12</text>
+<rect x="786" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="803" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f12</text>
+<rect x="786" y="200" width="34" height="30" rx="4" fill="#ebf4ec" stroke="#2f6b3a" stroke-dasharray="3 2"/>
+<text x="803" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10" fill="#2f6b3a">缓冲</text>
+<rect x="786" y="284" width="34" height="30" rx="4" fill="#fdf5e6" stroke="#b86b11" stroke-dasharray="3 2"/>
+<text x="803" y="303" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10" fill="#b86b11">补帧</text>
+<text x="847" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f13</text>
+<rect x="830" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="847" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f13</text>
+<rect x="830" y="200" width="34" height="30" rx="4" fill="#ebf4ec" stroke="#2f6b3a" stroke-dasharray="3 2"/>
+<text x="847" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10" fill="#2f6b3a">缓冲</text>
+<text x="891" y="100" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10.5" fill="#6b6456">f14</text>
+<rect x="874" y="116" width="34" height="30" rx="4" fill="#171715"/>
+<text x="891" y="135" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fff">f14</text>
+<rect x="874" y="200" width="34" height="30" rx="4" fill="#ebf4ec" stroke="#2f6b3a" stroke-dasharray="3 2"/>
+<text x="891" y="219" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="10" fill="#2f6b3a">缓冲</text>
+<line x1="434" y1="383" x2="694" y2="383" stroke="#e2551b" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="476" y="371" width="170" height="24" rx="12.0" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.2"/><text x="561.0" y="386.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#a73510">断线丢失 f4~f9（不卡别人）</text>
+<rect x="32" y="444" width="896" height="56" rx="8" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1.2"/>
+<text x="50" y="477" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">两大关键改造：① 服务器按固定时钟发帧，不死等慢端；② 保留完整输入日志 + 周期快照，断线者重连可秒级追平。</text>
+<text x="32" y="522" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">《王者荣耀》等移动 MOBA 正是靠“客户端输入缓冲 + 服务器定时推进 + 断线快进”，让帧同步跑在 4G/5G 弱网上。</text>
 </svg>

@@ -1,25 +1,61 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
-  <title id="title">基础设施权威边界扩张</title><desc id="desc">反作弊、弹性运维和云游戏把更多客户端职责收归服务器基础设施。</desc>
-  <rect width="1100" height="620" fill="#f6f5ef"/>
-  <rect x="42" y="36" width="1016" height="548" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-  <text x="70" y="86" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#171715">未来运维：权威边界超越玩法逻辑</text>
-  <text x="70" y="116" font-family="Consolas, monospace" font-size="13" fill="#7b7464">反作弊、弹性运维与云游戏都把更多权威收归基础设施。</text>
-  <g font-family="Consolas, monospace">
-    <rect x="102" y="190" width="250" height="250" fill="#171715"/>
-    <text x="148" y="255" fill="#fffdf6" font-size="20" font-weight="700">反作弊</text>
-    <text x="138" y="290" fill="#d7d1c0" font-size="14">客户端完整性</text>
-    <text x="138" y="318" fill="#d7d1c0" font-size="14">服务端校验</text>
-    <text x="138" y="346" fill="#d7d1c0" font-size="14">行为检测</text>
-    <rect x="425" y="190" width="250" height="250" fill="#eceae0" stroke="#171715" stroke-width="3"/>
-    <text x="482" y="255" fill="#171715" font-size="20" font-weight="700">弹性运维</text>
-    <text x="470" y="290" fill="#4d4a41" font-size="14">Kubernetes / Agones</text>
-    <text x="470" y="318" fill="#4d4a41" font-size="14">舰队自动扩缩容</text>
-    <text x="470" y="346" fill="#4d4a41" font-size="14">发布 / 回滚</text>
-    <rect x="748" y="190" width="250" height="250" fill="#e2551b" stroke="#171715" stroke-width="3"/>
-    <text x="810" y="255" fill="#171715" font-size="20" font-weight="700">云游戏</text>
-    <text x="790" y="290" fill="#171715" font-size="14">渲染迁移到服务端</text>
-    <text x="790" y="318" fill="#171715" font-size="14">视频流下行</text>
-    <text x="790" y="346" fill="#171715" font-size="14">输入延迟成为关键</text>
-    <text x="254" y="510" fill="#171715" font-size="17" font-weight="700">仍是同一个问题：谁拥有真相，玩家能容忍多少延迟？</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">权威边界的三重外扩</title>
+  <desc id="svg-desc">以同心圆与说明卡展示服务器权威从游戏逻辑向反作弊环境、云原生编排与云端 GPU 渲染外扩的过程。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 15</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">“权威”边界的三重外扩：从规则裁决到云端渲染</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">服务器最初只管“谁打中谁”，如今已把反作弊环境、容器编排甚至 GPU 画面渲染全部收归机房</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<circle cx="245" cy="290" r="178" fill="#fdf0e9" stroke="#e2551b" stroke-width="2.2"/>
+<circle cx="245" cy="290" r="134" fill="#fdf5e6" stroke="#b86b11" stroke-width="2.2"/>
+<circle cx="245" cy="290" r="90" fill="#edf3f6" stroke="#355060" stroke-width="2.2"/>
+<circle cx="245" cy="290" r="48" fill="#171715" stroke="#171715" stroke-width="2.2"/>
+<text x="245" y="286" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">1. 游戏逻辑</text>
+  <text x="245" y="302" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">权威核心</text>
+<text x="245" y="224" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#355060">2. 环境与作弊裁决</text>
+<text x="245" y="180" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#b86b11">3. 容器与弹性编排</text>
+<text x="245" y="136" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#a73510">4. 机房 GPU 渲染视频流</text>
+<rect x="468" y="114" width="456" height="100" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="488" y="146" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#171715">第一重外扩：环境权威（反作弊与行为裁决）</text>
+<text x="488" y="174" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">不仅裁决坐标与血量，还通过遥测与 AI 模型在云端判断“玩</text>
+  <text x="488" y="194" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">家行为像不像外挂”。</text>
+<path d="M423 164H468" fill="none" stroke="#355060" stroke-width="2" marker-end="url(#arr-ink)"/>
+<rect x="468" y="232" width="456" height="100" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="488" y="264" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#171715">第二重外扩：运维权威（K8s / Agones 自动编排）</text>
+<text x="488" y="292" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">服务器本身不再手工开机；由编排系统按在线波峰秒级拉起、缩容</text>
+  <text x="488" y="312" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">与回收战斗服 Pod。</text>
+<path d="M423 282H468" fill="none" stroke="#b86b11" stroke-width="2" marker-end="url(#arr-ink)"/>
+<rect x="468" y="350" width="456" height="100" rx="8" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="488" y="382" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#171715">第三重外扩：渲染权威（云游戏 / 云手机）</text>
+<text x="488" y="410" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">连“画这一帧画面”的 GPU 也收归机房，终端只剩输入采集</text>
+  <text x="488" y="430" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">与音视频解码器（回归瘦客户端）。</text>
+<path d="M423 400H468" fill="none" stroke="#e2551b" stroke-width="2" marker-end="url(#arr-ink)"/>
+<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">三十年大螺旋：“算力与权威放在哪里”从终端走向机房，又在边缘与云端之间不断寻找新平衡。</text>
 </svg>

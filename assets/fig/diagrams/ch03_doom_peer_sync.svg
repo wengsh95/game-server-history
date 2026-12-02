@@ -1,1 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="480" viewBox="0 0 980 480" role="img" aria-labelledby="title desc"><title id="title">Doom 对等输入同步示意</title><desc id="desc">四台玩家计算机交换带逻辑帧编号的输入，各自在相同初始状态上模拟，没有独立权威服务器。</desc><rect width="980" height="480" fill="#f6f5ef"/><rect x="36" y="34" width="908" height="412" fill="#fffdf6" stroke="#171715" stroke-width="3"/><g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif"><text x="64" y="80" font-size="22" font-weight="700" fill="#171715">Doom 多人模式：对等输入同步（自制示意）</text><circle cx="490" cy="255" r="72" fill="#171715"/><text x="490" y="245" text-anchor="middle" font-size="19" fill="#fffdf6">同一输入流</text><text x="490" y="275" text-anchor="middle" font-size="15" fill="#d7d1c0">按逻辑帧排序</text><g fill="#eceae0" stroke="#171715" stroke-width="3"><rect x="100" y="135" width="190" height="95"/><rect x="690" y="135" width="190" height="95"/><rect x="100" y="300" width="190" height="95"/><rect x="690" y="300" width="190" height="95"/></g><g font-size="17" text-anchor="middle"><text x="195" y="175">玩家 1 本地模拟</text><text x="195" y="205">输入 f0…fn</text><text x="785" y="175">玩家 2 本地模拟</text><text x="785" y="205">输入 f0…fn</text><text x="195" y="340">玩家 3 本地模拟</text><text x="195" y="370">输入 f0…fn</text><text x="785" y="340">玩家 4 本地模拟</text><text x="785" y="370">输入 f0…fn</text></g><g stroke="#e2551b" stroke-width="4"><path d="M290 195L420 235"/><path d="M690 195L560 235"/><path d="M290 345L420 275"/><path d="M690 345L560 275"/></g><text x="355" y="420" font-size="16" fill="#a73510">无独立权威服务器：一致性依赖相同程序、初始状态与输入顺序</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">毁灭战士对等输入同步</title>
+  <desc id="svg-desc">展示三端互换按逻辑帧排序的输入、确定性本地模拟以及单端卡顿导致全员锁步等待的机制。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 03</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">《毁灭战士》对等输入锁步（Peer-to-Peer Lockstep）</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">没有中心服务器：三台机器从完全相同的初始世界出发，互换按键输入并在本地各自演算</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="36" y="108" width="270" height="290" rx="8" fill="#ffffff" stroke="#355060" stroke-width="2" filter="url(#shadow)"/>
+<rect x="50" y="122" width="242" height="42" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.4"/>
+<text x="171" y="148" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#171715">节点 1（玩家 A）</text>
+<rect x="56" y="180" width="230" height="48" rx="8" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1.2"/>
+<text x="171" y="200" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#171715">相同初始状态 + 确定性引擎 (35Hz)</text>
+  <text x="171" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#171715">本地演算 Frame 41 完成</text>
+<rect x="56" y="244" width="230" height="86" rx="8" fill="#fff" stroke="#171715" stroke-width="1.4"/>
+<text x="68" y="264" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">Frame 42 输入收集槽：</text>
+<rect x="68" y="274" width="62" height="22" rx="11.0" fill="#ebf4ec"/><text x="99.0" y="288.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#2f6b3a">P1: 前进</text>
+<rect x="136" y="274" width="62" height="22" rx="11.0" fill="#ebf4ec"/><text x="167.0" y="288.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#2f6b3a">P2: 开火</text>
+<rect x="204" y="274" width="68" height="22" rx="11.0" fill="#e2551b"/><text x="238.0" y="288.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#fff">P3: 缺席!</text>
+<text x="171" y="318" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#a73510">未集齐 3 人输入 → 原地锁步等待</text>
+<rect x="71" y="348" width="200" height="28" rx="14.0" fill="#171715"/><text x="171.0" y="366.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">已收到 Frame 42 输入</text>
+<rect x="345" y="108" width="270" height="290" rx="8" fill="#ffffff" stroke="#355060" stroke-width="2" filter="url(#shadow)"/>
+<rect x="359" y="122" width="242" height="42" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.4"/>
+<text x="480" y="148" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#171715">节点 2（玩家 B）</text>
+<rect x="365" y="180" width="230" height="48" rx="8" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1.2"/>
+<text x="480" y="200" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#171715">相同初始状态 + 确定性引擎 (35Hz)</text>
+  <text x="480" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#171715">本地演算 Frame 41 完成</text>
+<rect x="365" y="244" width="230" height="86" rx="8" fill="#fff" stroke="#171715" stroke-width="1.4"/>
+<text x="377" y="264" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">Frame 42 输入收集槽：</text>
+<rect x="377" y="274" width="62" height="22" rx="11.0" fill="#ebf4ec"/><text x="408.0" y="288.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#2f6b3a">P1: 前进</text>
+<rect x="445" y="274" width="62" height="22" rx="11.0" fill="#ebf4ec"/><text x="476.0" y="288.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#2f6b3a">P2: 开火</text>
+<rect x="513" y="274" width="68" height="22" rx="11.0" fill="#e2551b"/><text x="547.0" y="288.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#fff">P3: 缺席!</text>
+<text x="480" y="318" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#a73510">未集齐 3 人输入 → 原地锁步等待</text>
+<rect x="380" y="348" width="200" height="28" rx="14.0" fill="#171715"/><text x="480.0" y="366.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">已收到 Frame 42 输入</text>
+<rect x="654" y="108" width="270" height="290" rx="8" fill="#ffffff" stroke="#e2551b" stroke-width="2" filter="url(#shadow)"/>
+<rect x="668" y="122" width="242" height="42" rx="8" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.4"/>
+<text x="789" y="148" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#171715">节点 3（玩家 C · 卡顿）</text>
+<rect x="674" y="180" width="230" height="48" rx="8" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1.2"/>
+<text x="789" y="200" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#171715">相同初始状态 + 确定性引擎 (35Hz)</text>
+  <text x="789" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#171715">本地演算 Frame 41 完成</text>
+<rect x="674" y="244" width="230" height="86" rx="8" fill="#fff" stroke="#171715" stroke-width="1.4"/>
+<text x="686" y="264" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">Frame 42 输入收集槽：</text>
+<rect x="686" y="274" width="62" height="22" rx="11.0" fill="#ebf4ec"/><text x="717.0" y="288.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#2f6b3a">P1: 前进</text>
+<rect x="754" y="274" width="62" height="22" rx="11.0" fill="#ebf4ec"/><text x="785.0" y="288.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#2f6b3a">P2: 开火</text>
+<rect x="822" y="274" width="68" height="22" rx="11.0" fill="#e2551b"/><text x="856.0" y="288.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#fff">P3: 缺席!</text>
+<text x="789" y="318" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#a73510">未集齐 3 人输入 → 原地锁步等待</text>
+<rect x="689" y="348" width="200" height="28" rx="14.0" fill="#e2551b"/><text x="789.0" y="366.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">Frame 42 输入迟到!</text>
+<path d="M306 204H345" fill="none" stroke="#2f6b3a" stroke-width="2.2" marker-end="url(#arr-green)" marker-start="url(#arr-green)"/>
+<path d="M615 204H654" fill="none" stroke="#e2551b" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+<rect x="36" y="418" width="888" height="62" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.5"/>
+<rect x="54" y="438" width="108" height="24" rx="12.0" fill="#b86b11"/><text x="108.0" y="454.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">锁步的代价</text>
+<text x="178" y="443" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">只要任何一端（如节点 3）丢包或掉帧，其余所有机器都必须卡在 Frame 42 等待；</text>
+  <text x="178" y="463" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">同时若两端浮点/随机数结果差 1 bit，世界就会彻底分叉（Desync）。这正是后来转向权威服务器的原因。</text>
+<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">1993 年《毁灭战士》在局域网带宽极低的年代，用纯输入广播实现了四人联机，但暴露了锁步的脆弱性。</text>
+</svg>

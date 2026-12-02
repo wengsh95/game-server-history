@@ -1,22 +1,69 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
-  <title id="title">全球控制面与地区实时服务</title><desc id="desc">账号、库存与社交身份共享，实时会话按北美、欧洲、亚洲和大洋洲部署。</desc>
-  <rect width="1100" height="620" fill="#f6f5ef"/>
-  <rect x="42" y="36" width="1016" height="548" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-  <text x="70" y="86" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#171715">全球服务：实时会话就近，身份集中共享</text>
-  <text x="70" y="116" font-family="Consolas, monospace" font-size="13" fill="#7b7464">全球游戏通常按地区拆分实时会话，同时共享账号、库存与社交身份。</text>
-  <g font-family="Consolas, monospace">
-    <circle cx="550" cy="320" r="110" fill="#171715"/>
-    <text x="486" y="312" fill="#fffdf6" font-size="18" font-weight="700">全球控制面</text>
-    <text x="492" y="342" fill="#d7d1c0" font-size="13">账号 / 库存 / 社交</text>
-    <g fill="#eceae0" stroke="#171715" stroke-width="3">
-      <rect x="130" y="210" width="190" height="112"/><rect x="780" y="210" width="190" height="112"/>
-      <rect x="205" y="430" width="190" height="112"/><rect x="705" y="430" width="190" height="112"/>
-    </g>
-    <text x="182" y="258" fill="#171715" font-size="18" font-weight="700">北美实时服务</text>
-    <text x="832" y="258" fill="#171715" font-size="18" font-weight="700">欧洲实时服务</text>
-    <text x="252" y="478" fill="#171715" font-size="18" font-weight="700">亚洲实时服务</text>
-    <text x="746" y="478" fill="#171715" font-size="18" font-weight="700">大洋洲实时服务</text>
-    <path d="M320 260L450 300M780 260L650 300M395 455L475 385M705 455L625 385" stroke="#e2551b" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
-  </g>
-  <defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#e2551b"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">全球控制面与区域战斗集群</title>
+  <desc id="svg-desc">展示全球统一账号社交控制面与北美、欧洲、亚太就近实时战斗集群的分层部署。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 12</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">全球同服的分层现实：全球控制面 + 区域战斗面</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">光速无法突破：实时战斗必须留在玩家身边的区域机房，但账号、好友与社交可以全球打通</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="36" y="108" width="888" height="124" rx="10" fill="#171715" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="56" y="124" width="210" height="26" rx="13.0" fill="#e2551b"/><text x="161.0" y="141.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">全球统一控制面（Global Control）</text>
+<text x="282" y="142" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#d7d1c0">容忍 150~300ms 跨洋延迟 · 强调全网强一致与数据互通</text>
+<rect x="56" y="166" width="196" height="48" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
+<text x="154" y="195" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">统一账号与皮肤资产</text>
+<rect x="274" y="166" width="196" height="48" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
+<text x="372" y="195" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">全球好友与组队邀请</text>
+<rect x="492" y="166" width="196" height="48" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
+<text x="590" y="195" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">跨区排行榜与赛季战绩</text>
+<rect x="710" y="166" width="196" height="48" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
+<text x="808" y="195" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">智能延迟路由（选最近区）</text>
+<path d="M171 232V282" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)" marker-start="url(#arr-ink)"/>
+<rect x="36" y="286" width="270" height="176" rx="8" fill="#ffffff" stroke="#355060" stroke-width="2" filter="url(#shadow)"/>
+<rect x="52" y="302" width="160" height="24" rx="12.0" fill="#355060"/><text x="132.0" y="318.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">北美区域战斗集群</text>
+<text x="52" y="348" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#6b6456">us-east / us-west</text>
+<rect x="52" y="364" width="238" height="44" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.2"/>
+<text x="171" y="391" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">本地玩家 RTT: 15~35ms</text>
+<text x="171" y="440" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">只运行短时对局 / 局部实时世界</text>
+<path d="M480 232V282" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)" marker-start="url(#arr-ink)"/>
+<rect x="345" y="286" width="270" height="176" rx="8" fill="#ffffff" stroke="#2f6b3a" stroke-width="2" filter="url(#shadow)"/>
+<rect x="361" y="302" width="160" height="24" rx="12.0" fill="#2f6b3a"/><text x="441.0" y="318.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">欧洲区域战斗集群</text>
+<text x="361" y="348" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#6b6456">eu-central (法兰克福)</text>
+<rect x="361" y="364" width="238" height="44" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.2"/>
+<text x="480" y="391" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">本地玩家 RTT: 15~35ms</text>
+<text x="480" y="440" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">只运行短时对局 / 局部实时世界</text>
+<path d="M789 232V282" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)" marker-start="url(#arr-ink)"/>
+<rect x="654" y="286" width="270" height="176" rx="8" fill="#ffffff" stroke="#b86b11" stroke-width="2" filter="url(#shadow)"/>
+<rect x="670" y="302" width="160" height="24" rx="12.0" fill="#b86b11"/><text x="750.0" y="318.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">亚太区域战斗集群</text>
+<text x="670" y="348" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#6b6456">ap-east (东京/新加坡/香港)</text>
+<rect x="670" y="364" width="238" height="44" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.2"/>
+<text x="789" y="391" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">本地玩家 RTT: 15~40ms</text>
+<text x="789" y="440" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">只运行短时对局 / 局部实时世界</text>
+<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">物理法则决定了“全球同一个低延迟实时战场”不存在；全球同服靠的是控制面统一、数据面就近。</text>
 </svg>

@@ -1,59 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
-  <title id="title">游戏状态持久化演进</title><desc id="desc">从扁平文件、关系数据库到内存态异步落库与事件溯源的四阶段演进。</desc>
-  <rect width="1100" height="600" fill="#f6f5ef"/>
-  <rect x="40" y="36" width="1020" height="528" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-  <text x="68" y="86" font-family="Consolas,monospace" font-size="20" font-weight="700" fill="#171715">持久化演进：扁平文件 → 关系库 → 内存态+异步 → 事件溯源</text>
-  <text x="68" y="114" font-family="Consolas,monospace" font-size="13" fill="#7b7464">每一代都回应上一代的痛点；现代技术栈往往让多层并存。</text>
-
-  <g font-family="Consolas,monospace" font-size="13" fill="#171715">
-    <line x1="80" y1="170" x2="1020" y2="170" stroke="#171715" stroke-width="2"/>
-    <line x1="80" y1="170" x2="80" y2="500" stroke="#171715" stroke-width="2"/>
-
-    <text x="60" y="174" text-anchor="end" font-size="11" fill="#7b7464">1978</text>
-    <text x="60" y="270" text-anchor="end" font-size="11" fill="#7b7464">2000</text>
-    <text x="60" y="370" text-anchor="end" font-size="11" fill="#7b7464">2010</text>
-    <text x="60" y="470" text-anchor="end" font-size="11" fill="#7b7464">2018+</text>
-
-    <g>
-      <rect x="100" y="195" width="200" height="120" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-      <text x="200" y="222" text-anchor="middle" font-weight="700">扁平文件与 fork()</text>
-      <text x="200" y="245" text-anchor="middle" font-size="11">玩家文件、内存快照</text>
-      <text x="200" y="265" text-anchor="middle" font-size="11">UO 1997：每 30 分钟 fork()</text>
-      <text x="200" y="285" text-anchor="middle" font-size="11" fill="#a73510">无事务 → 复制漏洞</text>
-    </g>
-
-    <g>
-      <rect x="340" y="195" width="200" height="120" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-      <text x="440" y="222" text-anchor="middle" font-weight="700">支持 ACID 的关系库</text>
-      <text x="440" y="245" text-anchor="middle" font-size="11">MySQL / SQL Server</text>
-      <text x="440" y="265" text-anchor="middle" font-size="11">周期存盘 → 状态回滚</text>
-      <text x="440" y="285" text-anchor="middle" font-size="11" fill="#a73510">数据库跟不上逻辑帧</text>
-    </g>
-
-    <g>
-      <rect x="580" y="320" width="200" height="120" fill="#eceae0" stroke="#171715" stroke-width="2"/>
-      <text x="680" y="347" text-anchor="middle" font-weight="700">内存态 + 异步刷盘</text>
-      <text x="680" y="370" text-anchor="middle" font-size="11">Redis 队列 → MySQL</text>
-      <text x="680" y="390" text-anchor="middle" font-size="11">流水 + 乐观锁</text>
-      <text x="680" y="410" text-anchor="middle" font-size="11" fill="#a73510">崩溃窗口 = 最近数分钟</text>
-    </g>
-
-    <g>
-      <rect x="820" y="420" width="200" height="120" fill="#fce7da" stroke="#a73510" stroke-width="3"/>
-      <text x="920" y="447" text-anchor="middle" font-weight="700">事件溯源</text>
-      <text x="920" y="470" text-anchor="middle" font-size="11">仅追加事件日志</text>
-      <text x="920" y="490" text-anchor="middle" font-size="11">状态 = 重放（快照，日志）</text>
-      <text x="920" y="510" text-anchor="middle" font-size="11" fill="#171715">回滚转化为重放</text>
-    </g>
-
-    <g stroke="#171715" stroke-width="2" fill="none">
-      <path d="M300 255h40"/>
-      <path d="M540 255h40"/>
-      <path d="M780 380h40"/>
-    </g>
-  </g>
-
-  <g font-family="Georgia,serif" font-size="16" fill="#171715">
-    <text x="68" y="540">回档从灾难变为重放</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">游戏持久化演进四阶段</title>
+  <desc id="svg-desc">横向对比扁平文件、关系库周期存盘、内存主态异步落库与事件溯源四代持久化架构。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#fcfaf4"/>
+  <rect width="960" height="540" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 09</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">游戏数据持久化的四代演进</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">每代架构都在修补上一代的致命漏洞：从“断电丢档/停机存盘”到“内存主态 + 异步落库 + 事件可重放”</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="36" y="114" width="204" height="316" rx="8" fill="#ffffff" stroke="#c8c0ae" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="50" y="128" width="176" height="24" rx="12.0" fill="#171715"/><text x="138.0" y="144.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">阶段 1 · 早期 MUD</text>
+<rect x="50" y="166" width="176" height="62" rx="8" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1.2"/>
+<text x="138" y="202" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">扁平文件 + fork() 快照</text>
+<text x="52" y="256" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">做法：定时复制内存写文本</text>
+  <text x="52" y="282" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">痛点：无事务、易写坏文件</text>
+  <text x="52" y="308" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">丢失：两次快照间全丢</text>
+<path d="M240 272H264" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<rect x="264" y="114" width="204" height="316" rx="8" fill="#ffffff" stroke="#355060" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="278" y="128" width="176" height="24" rx="12.0" fill="#355060"/><text x="366.0" y="144.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">阶段 2 · 经典 MMO</text>
+<rect x="278" y="166" width="176" height="62" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.2"/>
+<text x="366" y="202" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">关系型数据库 + 周期存盘</text>
+<text x="280" y="256" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">做法：每 5 分钟 SQL UPDATE</text>
+  <text x="280" y="282" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">痛点：全服同时存盘会卡顿</text>
+  <text x="280" y="308" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">改进：引入 ACID 与背包事务</text>
+<path d="M468 272H492" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<rect x="492" y="114" width="204" height="316" rx="8" fill="#ffffff" stroke="#b86b11" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="506" y="128" width="176" height="24" rx="12.0" fill="#b86b11"/><text x="594.0" y="144.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">阶段 3 · 现代在线后端</text>
+<rect x="506" y="166" width="176" height="62" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.2"/>
+<text x="594" y="202" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">内存主态 + Redis/异步队列</text>
+<text x="508" y="256" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">做法：主循环只读写内存</text>
+  <text x="508" y="282" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">痛点：进程崩溃会丢未刷脏页</text>
+  <text x="508" y="308" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">改进：DB 不再阻塞游戏主循环</text>
+<path d="M696 272H720" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<rect x="720" y="114" width="204" height="316" rx="8" fill="#ffffff" stroke="#2f6b3a" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="734" y="128" width="176" height="24" rx="12.0" fill="#2f6b3a"/><text x="822.0" y="144.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">阶段 4 · 高可靠账本</text>
+<rect x="734" y="166" width="176" height="62" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.2"/>
+<text x="822" y="202" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">事件溯源（快照 + 事件流）</text>
+<text x="736" y="256" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">做法：先写 Append-Only 日志</text>
+  <text x="736" y="282" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">痛点：重放历史需定期打快照</text>
+  <text x="736" y="308" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">改进：可审计、可回溯任意时刻</text>
+<rect x="36" y="448" width="888" height="52" rx="8" fill="#171715" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="54" y="479" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#fff">现代混合架构：高频移动/血量放内存，金币/充值走阶段 4 强一致流水，角色档案走阶段 3 异步落库。</text>
+<text x="32" y="522" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">核心权衡：实时游戏循环要求微秒级读写，而磁盘数据库天然慢几个数量级——持久化设计就是在这两者之间搭桥。</text>
 </svg>

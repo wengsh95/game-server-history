@@ -1,54 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680" role="img" aria-labelledby="title desc">
-  <title id="title">AOI 可见集合差分</title><desc id="desc">比较移动前后可见集合，得到进入、离开和持续更新三类对象。</desc>
-  <rect width="1100" height="680" fill="#f6f5ef"/>
-  <rect x="42" y="38" width="1016" height="604" fill="#fffdf6" stroke="#171715" stroke-width="3"/>
-  <text x="70" y="86" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#171715">AOI 差分：旧可见集合 → 新可见集合</text>
-  <text x="70" y="116" font-family="Consolas, monospace" font-size="13" fill="#7b7464">比较两份快照得到进入、离开与更新集合，而非盲目刷新全部邻近对象。</text>
-
-  <g transform="translate(78,156)">
-    <text x="0" y="-18" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#a73510">T0 旧视野</text>
-    <g stroke="#a09682" stroke-width="2" fill="none">
-      <rect x="0" y="0" width="270" height="270"/>
-      <path d="M90 0v270M180 0v270M0 90h270M0 180h270"/>
-    </g>
-    <circle cx="135" cy="135" r="24" fill="#171715"/>
-    <text x="128" y="143" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#fffdf6">P</text>
-    <circle cx="64" cy="72" r="14" fill="#3f4a4f"/><text x="59" y="77" font-family="Consolas" font-size="13" fill="#fff">A</text>
-    <circle cx="222" cy="76" r="14" fill="#3f4a4f"/><text x="217" y="81" font-family="Consolas" font-size="13" fill="#fff">B</text>
-    <circle cx="76" cy="214" r="14" fill="#3f4a4f"/><text x="71" y="219" font-family="Consolas" font-size="13" fill="#fff">C</text>
-    <circle cx="220" cy="216" r="14" fill="#3f4a4f"/><text x="215" y="221" font-family="Consolas" font-size="13" fill="#fff">D</text>
-    <text x="0" y="306" font-family="Consolas, monospace" font-size="14" fill="#171715">旧集合 = { A, B, C, D }</text>
-  </g>
-
-  <path d="M390 292h128" stroke="#e2551b" stroke-width="4" marker-end="url(#arrow)"/>
-  <text x="412" y="270" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#a73510">玩家移动</text>
-
-  <g transform="translate(560,156)">
-    <text x="0" y="-18" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#a73510">T1 新视野</text>
-    <g stroke="#a09682" stroke-width="2" fill="none">
-      <rect x="0" y="0" width="270" height="270"/>
-      <path d="M90 0v270M180 0v270M0 90h270M0 180h270"/>
-    </g>
-    <circle cx="180" cy="135" r="24" fill="#171715"/>
-    <text x="173" y="143" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#fffdf6">P</text>
-    <circle cx="64" cy="72" r="14" fill="#3f4a4f"/><text x="59" y="77" font-family="Consolas" font-size="13" fill="#fff">A</text>
-    <circle cx="222" cy="76" r="14" fill="#3f4a4f"/><text x="217" y="81" font-family="Consolas" font-size="13" fill="#fff">B</text>
-    <circle cx="220" cy="216" r="14" fill="#3f4a4f"/><text x="215" y="221" font-family="Consolas" font-size="13" fill="#fff">D</text>
-    <circle cx="252" cy="140" r="14" fill="#e2551b"/><text x="247" y="145" font-family="Consolas" font-size="13" fill="#171715">E</text>
-    <circle cx="76" cy="214" r="14" fill="#d7d1c0"/><text x="71" y="219" font-family="Consolas" font-size="13" fill="#7b7464">C</text>
-    <text x="0" y="306" font-family="Consolas, monospace" font-size="14" fill="#171715">新集合 = { A, B, D, E }</text>
-  </g>
-
-  <g transform="translate(92,520)">
-    <rect x="0" y="0" width="920" height="82" fill="#171715"/>
-    <text x="24" y="31" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#f6f5ef">集合差分</text>
-    <text x="210" y="31" font-family="Consolas, monospace" font-size="16" fill="#f6f5ef">进入 = 新 − 旧 = { E } → 创建 / 快照</text>
-    <text x="210" y="58" font-family="Consolas, monospace" font-size="16" fill="#f6f5ef">离开 = 旧 − 新 = { C } → 移除 / 销毁</text>
-    <text x="610" y="58" font-family="Consolas, monospace" font-size="16" fill="#f6f5ef">保持 = 旧 ∩ 新 = { A,B,D } → 增量</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">AOI 集合差分与三类消息</title>
+  <desc id="svg-desc">以韦恩图对比上一帧与当前视野集合，对应解释 Spawn 全量创建、Delta 增量更新与 Destroy 销毁三类消息。</desc>
   <defs>
-    <marker id="arrow" markerWidth="12" markerHeight="12" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#e2551b"/>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
     </marker>
   </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 08</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">AOI 的核心产物：集合差分与三类同步消息</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">玩家每走一步，视野集合都会变化；服务器对比“上一帧视野 Old”与“当前视野 New”只发最小差异</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="32" y="104" width="480" height="366" rx="8" fill="#ffffff" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="50" y="120" width="166" height="24" rx="12.0" fill="#171715"/><text x="133.0" y="136.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">Old 集合 vs New 集合</text>
+<circle cx="195" cy="282" r="112" fill="#edf3f6" fill-opacity="0.78" stroke="#355060" stroke-width="2.2"/>
+<circle cx="345" cy="282" r="112" fill="#ebf4ec" fill-opacity="0.78" stroke="#2f6b3a" stroke-width="2.2"/>
+<text x="145" y="160" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#355060">上一帧视野 (Old)</text>
+<text x="395" y="160" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#2f6b3a">当前视野 (New)</text>
+<text x="130" y="268" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#355060">实体 A, B</text>
+  <text x="130" y="288" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#355060">(已走出视野)</text>
+  <text x="130" y="308" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#355060">Old - New</text>
+<text x="270" y="268" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">实体 C, D</text>
+  <text x="270" y="288" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">(持续可见)</text>
+  <text x="270" y="308" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">Old ∩ New</text>
+<text x="410" y="268" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#2f6b3a">实体 E, F</text>
+  <text x="410" y="288" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#2f6b3a">(新进入视野)</text>
+  <text x="410" y="308" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#2f6b3a">New - Old</text>
+<text x="270" y="438" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">同一实体在不同集合差里，触发完全不同的网络包类型</text>
+<rect x="532" y="104" width="396" height="110" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="550" y="134" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#171715">1. New - Old（新进入）→ 发 Create / Spawn</text>
+<text x="550" y="162" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">必须下发完整初始档案：模型 ID、装备外观、当前坐标、满血/</text>
+  <text x="550" y="183" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">残血状态，让客户端生成实体。</text>
+<path d="M512 159H532" fill="none" stroke="#2f6b3a" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+<rect x="532" y="232" width="396" height="110" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="550" y="262" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#171715">2. Old ∩ New（持续在场）→ 发 Delta Update</text>
+<text x="550" y="290" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">客户端已有实体，只发变化字段（如“坐标 +2m”“血量 -3</text>
+  <text x="550" y="311" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">0”），大幅压缩带宽。</text>
+<path d="M512 287H532" fill="none" stroke="#b86b11" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+<rect x="532" y="360" width="396" height="110" rx="8" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="550" y="390" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#171715">3. Old - New（离开视野）→ 发 Destroy / Leave</text>
+<text x="550" y="418" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">只传一个 EntityID，通知客户端立刻销毁模型与本地缓存</text>
+  <text x="550" y="439" text-anchor="start" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#171715">，防止“幽灵残影”。</text>
+<path d="M512 415H532" fill="none" stroke="#e2551b" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">这也是为什么 MMO 跨过屏幕边界时偶尔卡顿一下：大量 New - Old 实体同时触发 Spawn 加载资源。</text>
 </svg>

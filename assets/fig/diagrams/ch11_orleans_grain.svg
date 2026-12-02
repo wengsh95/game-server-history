@@ -1,1 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc"><title id="title">Orleans Grain 逻辑实体模型</title><desc id="desc">Grain 由稳定身份、行为接口和可持久化状态组成，运行时负责激活、定位和迁移。</desc><rect width="1000" height="520" fill="#f6f5ef"/><rect x="36" y="34" width="928" height="452" fill="#fffdf6" stroke="#171715" stroke-width="3"/><g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif"><text x="64" y="80" font-size="23" font-weight="700" fill="#171715">Grain：与物理机器解耦的逻辑实体</text><circle cx="500" cy="275" r="105" fill="#171715"/><text x="500" y="268" text-anchor="middle" font-size="28" font-weight="700" fill="#fffdf6">逻辑实体</text><text x="500" y="305" text-anchor="middle" font-size="18" fill="#d7d1c0">Grain</text><g stroke="#e2551b" stroke-width="4"><path d="M395 245L285 185"/><path d="M605 245L715 185"/><path d="M500 380v65"/></g><g font-size="20" text-anchor="middle"><rect x="105" y="120" width="220" height="125" fill="#fce7da" stroke="#171715" stroke-width="3"/><text x="215" y="165" font-weight="700">稳定身份</text><text x="215" y="200" font-size="16">用户/角色/房间 ID</text><rect x="675" y="120" width="220" height="125" fill="#eceae0" stroke="#171715" stroke-width="3"/><text x="785" y="165" font-weight="700">行为接口</text><text x="785" y="200" font-size="16">消息驱动、单线程执行</text><rect x="365" y="405" width="270" height="60" fill="#e2551b" stroke="#171715" stroke-width="3"/><text x="500" y="442" font-weight="700">状态：内存态 / 持久化</text></g><text x="70" y="455" font-size="15" fill="#7b7464">运行时负责：按需激活 · 定位路由 · 故障后重建 · 跨 Silo 调度</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Orleans Grain 三要素与生命周期</title>
+  <desc id="svg-desc">展示 Grain 的身份、邮箱、私有状态三要素及其休眠、激活、空闲钝化的自动生命周期。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" fill="#fcfaf4"/>
+  <rect width="960" height="500" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
+  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 11</text>
+  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">Grain 的三个不变量与按需激活生命周期</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">为什么 Actor 模型能消灭游戏后端的锁竞争？因为每个实体单线程串行处理消息，且只绑定 ID 不绑定机器</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="36" y="110" width="396" height="336" rx="8" fill="#ffffff" stroke="#171715" stroke-width="2" filter="url(#shadow)"/>
+<rect x="56" y="126" width="182" height="26" rx="13.0" fill="#171715"/><text x="147.0" y="143.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">Grain 内部结构（逻辑实体）</text>
+<rect x="56" y="170" width="356" height="74" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.5"/>
+<text x="74" y="198" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">1. 唯一身份（Identity）</text>
+<text x="74" y="223" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">如 Player:1024 / Guild:77，永远存在、可被消息寻址</text>
+<rect x="56" y="258" width="356" height="74" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.5"/>
+<text x="74" y="286" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">2. 串行邮箱（Mailbox + 行为）</text>
+<text x="74" y="311" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">所有并发请求排队单线程执行 → 彻底消除多线程锁死</text>
+<rect x="56" y="346" width="356" height="74" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.5"/>
+<text x="74" y="374" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">3. 私有内存状态（State）</text>
+<text x="74" y="399" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#6b6456">只归自己读写，不与其它实体共享裸内存指针</text>
+<rect x="460" y="110" width="464" height="336" rx="8" fill="#ffffff" stroke="#171715" stroke-width="2" filter="url(#shadow)"/>
+<rect x="480" y="126" width="210" height="26" rx="13.0" fill="#e2551b"/><text x="585.0" y="143.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">虚拟 Actor 生命周期（自动托管）</text>
+<rect x="490" y="174" width="170" height="82" rx="8" fill="#f3efe4" stroke="#c8c0ae" stroke-width="1.5"/>
+<text x="575" y="204" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">① 休眠态（仅在 DB）</text>
+  <text x="575" y="226" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">离线玩家不占任何 RAM</text>
+<path d="M660 215H720" fill="none" stroke="#e2551b" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<text x="690" y="203" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#a73510">收到消息</text>
+<rect x="726" y="174" width="174" height="82" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.6"/>
+<text x="813" y="204" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#2f6b3a">② 激活态（驻留 Silo）</text>
+  <text x="813" y="226" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#2f6b3a">加载状态并串行处理</text>
+<path d="M813 256V324" fill="none" stroke="#355060" stroke-width="2.4" marker-end="url(#arr-slate)"/>
+<text x="824" y="295" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#355060">空闲超时</text>
+<rect x="600" y="328" width="300" height="86" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.5"/>
+<text x="750" y="358" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">③ 钝化落库（Deactivate）</text>
+  <text x="750" y="378" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#171715">状态写回持久存储并释放内存，下次消息再来时可在任意健康节点重新激活</text>
+<path d="M600 371H575V256" fill="none" stroke="#6b6456" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+<text x="32" y="482" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">关键心法：把“我是谁 / 我现在什么样”与“我此刻跑在哪台机器上”彻底解耦。</text>
+</svg>
