@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="svg-title svg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="svg-title svg-desc">
   <title id="svg-title">中心到城市边缘的功能下沉边界</title>
-  <desc id="svg-desc">展示中心层、区域集群与城市边缘节点各自适合承载的游戏服务端功能。</desc>
+  <desc id="svg-desc">以玩家 0ms 为起点，沿着延迟标尺直观展示不同重量级状态适合停留的节点层级。</desc>
   <defs>
     <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
@@ -24,48 +24,61 @@
       <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
     </marker>
   </defs>
-  <rect width="960" height="500" fill="#fcfaf4"/>
-  <rect width="960" height="500" fill="url(#dotgrid)"/>
+  <rect width="960" height="470" fill="#fcfaf4"/>
+  <rect width="960" height="470" fill="url(#dotgrid)"/>
   
-  
-  <rect x="32" y="24" width="128" height="24" rx="4" fill="#171715"/>
-  <text x="96.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 12 · 12.4</text>
-  <text x="174" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">从中心到城市边缘：哪些计算能下沉，哪些必须留在后面？</text>
-  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">距离越近延迟越低，但状态越持久、越需要强一致的功能，越不能散落到城市边缘</text>
-  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
-<rect x="36" y="104" width="270" height="316" rx="10" fill="#ffffff" stroke="#355060" stroke-width="2" filter="url(#shadow)"/>
-<rect x="52" y="120" width="238" height="26" rx="13.0" fill="#355060"/><text x="171.0" y="137.13" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.8" font-weight="700" fill="#fff">① 中心层（全局 / 大区中心）</text>
-<rect x="52" y="162" width="238" height="48" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.1"/>
-<text x="171" y="191" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">赛季结算与历史战绩归档</text>
-<rect x="52" y="224" width="238" height="48" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.1"/>
-<text x="171" y="253" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">全服排行榜与版本配置</text>
-<rect x="52" y="286" width="238" height="48" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.1"/>
-<text x="171" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">强一致交易账本 / 核心库</text>
-<rect x="52" y="358" width="238" height="44" rx="6" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.3"/>
-<text x="171" y="385" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.8" font-weight="700" fill="#e2551b">不能下沉：需全局强一致写入</text>
-<rect x="345" y="104" width="270" height="316" rx="10" fill="#ffffff" stroke="#b86b11" stroke-width="2" filter="url(#shadow)"/>
-<rect x="361" y="120" width="238" height="26" rx="13.0" fill="#b86b11"/><text x="480.0" y="137.13" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.8" font-weight="700" fill="#fff">② 大型区域集群（Regional）</text>
-<rect x="361" y="162" width="238" height="48" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.1"/>
-<text x="480" y="191" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">持续开放世界 / 大型副本</text>
-<rect x="361" y="224" width="238" height="48" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.1"/>
-<text x="480" y="253" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">区域匹配队列与容量池</text>
-<rect x="361" y="286" width="238" height="48" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.1"/>
-<text x="480" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">长期地理状态所有权</text>
-<rect x="361" y="358" width="238" height="44" rx="6" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.3"/>
-<text x="480" y="385" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.8" font-weight="700" fill="#b86b11">有限下沉：需维护跨区迁移</text>
-<rect x="654" y="104" width="270" height="316" rx="10" fill="#ffffff" stroke="#2f6b3a" stroke-width="2" filter="url(#shadow)"/>
-<rect x="670" y="120" width="238" height="26" rx="13.0" fill="#2f6b3a"/><text x="789.0" y="137.13" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.8" font-weight="700" fill="#fff">③ 城市边缘（Local Zones / PoP）</text>
-<rect x="670" y="162" width="238" height="48" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.1"/>
-<text x="789" y="191" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">短生命周期对局（打完即毁）</text>
-<rect x="670" y="224" width="238" height="48" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.1"/>
-<text x="789" y="253" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">中继接入点与 DDoS 清洗</text>
-<rect x="670" y="286" width="238" height="48" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.1"/>
-<text x="789" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">静态资源与补丁分发（CDN）</text>
-<rect x="670" y="358" width="238" height="44" rx="6" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.3"/>
-<text x="789" y="385" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.8" font-weight="700" fill="#2f6b3a">优先下沉：《无畏契约》90% ≤35ms</text>
-<path d="M310 262H341" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)"/>
-<path d="M619 262H650" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)"/>
-<path d="M56 446H904" fill="none" stroke="#2f6b3a" stroke-width="2.4" marker-end="url(#arr-green)"/>
-<text x="56" y="472" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#355060">离玩家更远（100~300ms）· 强一致 / 持久状态</text>
-<text x="904" y="472" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#2f6b3a">离玩家更近（15~35ms）· 无状态 / 短生命周期对局</text>
+  <rect x="32" y="20" width="126" height="24" rx="4" fill="#171715"/><text x="95.0" y="36" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 12 · 12.4</text><text x="172" y="39" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">离玩家越近越快，为什么不把一切都塞进边缘？</text><line x1="32" y1="58" x2="928" y2="58" stroke="#c8c0ae" stroke-width="1"/>
+<circle cx="62" cy="102" r="18.400000000000002" fill="#ffffff" stroke="#171715" stroke-width="1.8"/><circle cx="62" cy="93.72" r="5.98" fill="#171715"/><path d="M49.12 113.04 C49.12 101.08, 74.88 101.08, 74.88 113.04 Z" fill="#171715"/>
+<text x="62" y="138" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">玩家 0ms</text>
+<line x1="94" y1="102" x2="366" y2="102" stroke="#2f6b3a" stroke-width="4.5"/>
+<line x1="366" y1="102" x2="646" y2="102" stroke="#b86b11" stroke-width="4.5"/>
+<line x1="646" y1="102" x2="914" y2="102" stroke="#355060" stroke-width="4.5" marker-end="url(#arr-slate)"/>
+<rect x="158" y="72" width="152" height="22" rx="11.0" fill="#2f6b3a"/><text x="234.0" y="87.025" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" fill="#fff">近 · 15~35 ms</text>
+<rect x="434" y="72" width="152" height="22" rx="11.0" fill="#b86b11"/><text x="510.0" y="87.025" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" fill="#fff">中 · 40~80 ms</text>
+<rect x="704" y="72" width="168" height="22" rx="11.0" fill="#355060"/><text x="788.0" y="87.025" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" fill="#fff">远 · 150~300 ms</text>
+<rect x="110" y="140" width="250" height="260" rx="12" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="219" y="176" width="32" height="20" rx="4" fill="#ffffff" stroke="#2f6b3a" stroke-width="2"/><circle cx="228" cy="186" r="2.5" fill="#2f6b3a"/><circle cx="237" cy="186" r="2.5" fill="#2f6b3a"/><line x1="235" y1="176" x2="235" y2="162" stroke="#2f6b3a" stroke-width="2.4"/><circle cx="235" cy="160" r="3.5" fill="#2f6b3a"/><path d="M225 164 A13 13 0 0 1 225 156" fill="none" stroke="#2f6b3a" stroke-width="1.8" stroke-linecap="round"/><path d="M245 156 A13 13 0 0 1 245 164" fill="none" stroke="#2f6b3a" stroke-width="1.8" stroke-linecap="round"/>
+<text x="235" y="218" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#2f6b3a">城市边缘 · Local Zones</text>
+<text x="235" y="236" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">轻量 · 无状态 · 打完即毁</text>
+<rect x="128" y="250" width="214" height="28" rx="6" fill="#ffffff" stroke="#2f6b3a" stroke-width="1.1"/>
+<text x="235" y="269" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">FPS / MOBA 单局战斗服</text>
+<rect x="128" y="285" width="214" height="28" rx="6" fill="#ffffff" stroke="#2f6b3a" stroke-width="1.1"/>
+<text x="235" y="304" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">中继接入与 DDoS 清洗</text>
+<rect x="128" y="320" width="214" height="28" rx="6" fill="#ffffff" stroke="#2f6b3a" stroke-width="1.1"/>
+<text x="235" y="339" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">补丁包与静态资源分发</text>
+<rect x="128" y="360" width="214" height="26" rx="13.0" fill="#2f6b3a"/><text x="235.0" y="377.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">VALORANT：90% 玩家 ≤35ms</text>
+<rect x="382" y="140" width="252" height="260" rx="12" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="472.0" y="154.0" width="32" height="40" rx="5" fill="#23221f" stroke="#b86b11" stroke-width="1.6"/>
+<rect x="477.0" y="159.0" width="22" height="8.666666666666666" rx="2" fill="#3a3832"/>
+<circle cx="494.0" cy="163.33333333333334" r="2.2" fill="#b86b11"/>
+<rect x="477.0" y="169.66666666666666" width="22" height="8.666666666666666" rx="2" fill="#3a3832"/>
+<circle cx="494.0" cy="174.0" r="2.2" fill="#b86b11"/>
+<rect x="477.0" y="180.33333333333334" width="22" height="8.666666666666666" rx="2" fill="#3a3832"/>
+<circle cx="494.0" cy="184.66666666666669" r="2.2" fill="#b86b11"/>
+<rect x="512.0" y="154.0" width="32" height="40" rx="5" fill="#23221f" stroke="#b86b11" stroke-width="1.6"/>
+<rect x="517.0" y="159.0" width="22" height="8.666666666666666" rx="2" fill="#3a3832"/>
+<circle cx="534.0" cy="163.33333333333334" r="2.2" fill="#b86b11"/>
+<rect x="517.0" y="169.66666666666666" width="22" height="8.666666666666666" rx="2" fill="#3a3832"/>
+<circle cx="534.0" cy="174.0" r="2.2" fill="#b86b11"/>
+<rect x="517.0" y="180.33333333333334" width="22" height="8.666666666666666" rx="2" fill="#3a3832"/>
+<circle cx="534.0" cy="184.66666666666669" r="2.2" fill="#b86b11"/>
+<text x="508" y="218" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#b86b11">区域集群 · Regional</text>
+<text x="508" y="236" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">有状态 · 局部连续 · 匹配池</text>
+<rect x="400" y="256" width="216" height="36" rx="6" fill="#ffffff" stroke="#b86b11" stroke-width="1.1"/>
+<text x="508" y="279" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">持续开放世界 / 跨区迁移</text>
+<rect x="400" y="302" width="216" height="36" rx="6" fill="#ffffff" stroke="#b86b11" stroke-width="1.1"/>
+<text x="508" y="325" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">区域匹配队列与容量调度</text>
+<rect x="400" y="360" width="216" height="26" rx="13.0" fill="#b86b11"/><text x="508.0" y="377.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">有限下沉：需维护跨区归属</text>
+<rect x="656" y="140" width="272" height="260" rx="12" fill="#edf3f6" stroke="#355060" stroke-width="1.8" filter="url(#shadow)"/>
+<path d="M766.0 161.0 V187.0 A26.0 7 0 0 0 818.0 187.0 V161.0 Z" fill="#355060" stroke="#ffffff" stroke-width="1.6"/><ellipse cx="792" cy="161.0" rx="26.0" ry="7" fill="#4b6c80" stroke="#ffffff" stroke-width="1.6"/><path d="M766.0 172 A26.0 7 0 0 0 818.0 172" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.7"/><path d="M766.0 184 A26.0 7 0 0 0 818.0 184" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.7"/>
+<text x="792" y="218" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#355060">中心机房 · Global DB</text>
+<text x="792" y="236" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">全局强一致 · 永久留存</text>
+<rect x="674" y="256" width="236" height="36" rx="6" fill="#ffffff" stroke="#355060" stroke-width="1.1"/>
+<text x="792" y="279" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">交易账本 / 资产强一致写入</text>
+<rect x="674" y="302" width="236" height="36" rx="6" fill="#ffffff" stroke="#355060" stroke-width="1.1"/>
+<text x="792" y="325" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">赛季战绩与全服排行榜</text>
+<rect x="674" y="360" width="236" height="26" rx="13.0" fill="#e2551b"/><text x="792.0" y="377.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">不能下沉：强一致全局写冲突</text>
+<path d="M110 422 H928" fill="none" stroke="#171715" stroke-width="2.2" marker-start="url(#arr-ink)" marker-end="url(#arr-ink)"/>
+<text x="110" y="448" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#2f6b3a">← 越靠左：延迟越低 · 状态越轻（可随时销毁）</text>
+<text x="928" y="448" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#355060">越靠右：一致性越强 · 状态越重（不可散落）→</text>
 </svg>
