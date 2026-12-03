@@ -21,7 +21,7 @@
     { num: 9,  name: '世界如何活过重启：持久化与存储的演化', short: '持久化·存储演化' },
     { num: 10, name: '大厅、目录与匹配：在线平台的形成', short: 'Battle.net·Steam' },
     { num: 11, name: '跨服与 Megaserver：重组被切碎的世界', short: '跨服·Megaserver' },
-    { num: 12, name: '全球化联机：中继网络、跨平台与边缘节点', short: '全球网络·中继' },
+    { num: 12, name: '全球化联机：区域分层、中继网络与边缘节点', short: '全球网络·中继' },
     { num: 13, name: '百人战场：Battle Royale 的规模跃迁', short: '百人战场·Battle Royale' },
     { num: 14, name: '掌上世界：移动弱网、帧同步复兴与跨端同服', short: '移动同步·跨端同服' },
     { num: 15, name: '云游戏与服务器架构的现代化', short: '云游戏·架构现代化' },
