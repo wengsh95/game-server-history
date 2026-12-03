@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
-  <title id="svg-title">全球控制面与区域战斗集群</title>
-  <desc id="svg-desc">展示全球统一账号社交控制面与北美、欧洲、亚太就近实时战斗集群的分层部署。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">物理距离与分层边界</title>
+  <desc id="svg-desc">展示中心非实时层与区域实时战斗集群的拆分，以及跨洲光速限制与适用边界。</desc>
   <defs>
     <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
@@ -24,46 +24,48 @@
       <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
     </marker>
   </defs>
-  <rect width="960" height="520" fill="#fcfaf4"/>
-  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  <rect width="960" height="540" fill="#fcfaf4"/>
+  <rect width="960" height="540" fill="url(#dotgrid)"/>
   
   
-  <rect x="32" y="24" width="68" height="24" rx="4" fill="#171715"/>
-  <text x="66.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 12</text>
-  <text x="114" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">全球同服的分层现实：全球控制面 + 区域战斗面</text>
-  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">光速无法突破：实时战斗必须留在玩家身边的区域机房，但账号、好友与社交可以全球打通</text>
+  <rect x="32" y="24" width="191" height="24" rx="4" fill="#171715"/>
+  <text x="127.5" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 12 · 12.1 / 12.3</text>
+  <text x="237" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">物理距离与分层边界：为什么不能全球共用一台战斗服？</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">光在光纤里只有真空光速的 2/3（约 20 万 km/s），实时战斗必须留在本区，非实时数据留在中心</text>
   <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
-<rect x="36" y="108" width="888" height="124" rx="10" fill="#171715" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
-<rect x="56" y="124" width="210" height="26" rx="13.0" fill="#e2551b"/><text x="161.0" y="141.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">全球统一控制面（Global Control）</text>
-<text x="282" y="142" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#d7d1c0">容忍 150~300ms 跨洋延迟 · 强调全网强一致与数据互通</text>
-<rect x="56" y="166" width="196" height="48" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
-<text x="154" y="195" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">统一账号与皮肤资产</text>
-<rect x="274" y="166" width="196" height="48" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
-<text x="372" y="195" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">全球好友与组队邀请</text>
-<rect x="492" y="166" width="196" height="48" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
-<text x="590" y="195" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">跨区排行榜与赛季战绩</text>
-<rect x="710" y="166" width="196" height="48" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
-<text x="808" y="195" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#fff">智能延迟路由（选最近区）</text>
-<path d="M171 232V282" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)" marker-start="url(#arr-ink)"/>
-<rect x="36" y="286" width="270" height="176" rx="8" fill="#ffffff" stroke="#355060" stroke-width="2" filter="url(#shadow)"/>
-<rect x="52" y="302" width="160" height="24" rx="12.0" fill="#355060"/><text x="132.0" y="318.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">北美区域战斗集群</text>
-<text x="52" y="348" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#6b6456">us-east / us-west</text>
-<rect x="52" y="364" width="238" height="44" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.2"/>
-<text x="171" y="391" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">本地玩家 RTT: 15~35ms</text>
-<text x="171" y="440" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">只运行短时对局 / 局部实时世界</text>
-<path d="M480 232V282" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)" marker-start="url(#arr-ink)"/>
-<rect x="345" y="286" width="270" height="176" rx="8" fill="#ffffff" stroke="#2f6b3a" stroke-width="2" filter="url(#shadow)"/>
-<rect x="361" y="302" width="160" height="24" rx="12.0" fill="#2f6b3a"/><text x="441.0" y="318.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">欧洲区域战斗集群</text>
-<text x="361" y="348" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#6b6456">eu-central (法兰克福)</text>
-<rect x="361" y="364" width="238" height="44" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.2"/>
-<text x="480" y="391" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">本地玩家 RTT: 15~35ms</text>
-<text x="480" y="440" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">只运行短时对局 / 局部实时世界</text>
-<path d="M789 232V282" fill="none" stroke="#171715" stroke-width="2.2" marker-end="url(#arr-ink)" marker-start="url(#arr-ink)"/>
-<rect x="654" y="286" width="270" height="176" rx="8" fill="#ffffff" stroke="#b86b11" stroke-width="2" filter="url(#shadow)"/>
-<rect x="670" y="302" width="160" height="24" rx="12.0" fill="#b86b11"/><text x="750.0" y="318.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">亚太区域战斗集群</text>
-<text x="670" y="348" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#6b6456">ap-east (东京/新加坡/香港)</text>
-<rect x="670" y="364" width="238" height="44" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.2"/>
-<text x="789" y="391" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">本地玩家 RTT: 15~40ms</text>
-<text x="789" y="440" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">只运行短时对局 / 局部实时世界</text>
-<text x="32" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#6b6456">物理法则决定了“全球同一个低延迟实时战场”不存在；全球同服靠的是控制面统一、数据面就近。</text>
+<rect x="36" y="102" width="888" height="114" rx="10" fill="#171715" stroke="#171715" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="56" y="116" width="232" height="26" rx="13.0" fill="#e2551b"/><text x="172.0" y="133.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">中心管理与非实时层（Global）</text>
+<text x="304" y="134" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#d7d1c0">容忍 150~300ms 跨洋延迟 · 强调全网汇总与调度一致</text>
+<rect x="56" y="154" width="264" height="46" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
+<text x="188" y="182" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#fff">赛季结算与战绩归档</text>
+<rect x="348" y="154" width="264" height="46" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
+<text x="480" y="182" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#fff">全服排行榜与版本配置</text>
+<rect x="640" y="154" width="264" height="46" rx="8" fill="#2a2925" stroke="#524e44" stroke-width="1.2"/>
+<text x="772" y="182" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#fff">开局前测速与选区调度</text>
+<path d="M171 218V254" fill="none" stroke="#171715" stroke-width="2.2" marker-start="url(#arr-ink)" marker-end="url(#arr-ink)"/>
+<rect x="36" y="258" width="270" height="174" rx="8" fill="#ffffff" stroke="#355060" stroke-width="2" filter="url(#shadow)"/>
+<rect x="52" y="274" width="152" height="24" rx="12.0" fill="#355060"/><text x="128.0" y="290.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">北美战斗集群</text>
+<text x="52" y="318" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#6b6456">us-east / us-west</text>
+<rect x="52" y="332" width="238" height="44" rx="8" fill="#edf3f6" stroke="#355060" stroke-width="1.2"/>
+<text x="171" y="359" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">本地实时 RTT: 15~35ms</text>
+<text x="171" y="408" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">只运行短时对局 / 局部实时战斗状态</text>
+<path d="M480 218V254" fill="none" stroke="#171715" stroke-width="2.2" marker-start="url(#arr-ink)" marker-end="url(#arr-ink)"/>
+<rect x="345" y="258" width="270" height="174" rx="8" fill="#ffffff" stroke="#2f6b3a" stroke-width="2" filter="url(#shadow)"/>
+<rect x="361" y="274" width="152" height="24" rx="12.0" fill="#2f6b3a"/><text x="437.0" y="290.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">欧洲战斗集群</text>
+<text x="361" y="318" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#6b6456">eu-central (法兰克福)</text>
+<rect x="361" y="332" width="238" height="44" rx="8" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.2"/>
+<text x="480" y="359" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">本地实时 RTT: 15~35ms</text>
+<text x="480" y="408" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">只运行短时对局 / 局部实时战斗状态</text>
+<path d="M789 218V254" fill="none" stroke="#171715" stroke-width="2.2" marker-start="url(#arr-ink)" marker-end="url(#arr-ink)"/>
+<rect x="654" y="258" width="270" height="174" rx="8" fill="#ffffff" stroke="#b86b11" stroke-width="2" filter="url(#shadow)"/>
+<rect x="670" y="274" width="152" height="24" rx="12.0" fill="#b86b11"/><text x="746.0" y="290.2" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#fff">亚太战斗集群</text>
+<text x="670" y="318" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#6b6456">ap-east (东京 / 新加坡)</text>
+<rect x="670" y="332" width="238" height="44" rx="8" fill="#fdf5e6" stroke="#b86b11" stroke-width="1.2"/>
+<text x="789" y="359" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">本地实时 RTT: 15~40ms</text>
+<text x="789" y="408" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">只运行短时对局 / 局部实时战斗状态</text>
+<rect x="36" y="450" width="888" height="66" rx="8" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.5"/>
+<rect x="52" y="462" width="86" height="22" rx="11.0" fill="#e2551b"/><text x="95.0" y="476.85" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#fff">物理红线</text>
+<text x="150" y="477" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#171715">跨洲同场无法突破光速（RTT 150~300ms）：只能选一方机房或折中机房吃延迟</text>
+<rect x="52" y="488" width="86" height="20" rx="10.0" fill="#6b6456"/><text x="95.0" y="501.675" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#fff">适用边界</text>
+<text x="150" y="502" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.8" fill="#6b6456">回合制 / 卡牌对 200ms 不敏感，可跑全局单服；只有强即时游戏被迫按区域拆分</text>
 </svg>

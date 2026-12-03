@@ -15,7 +15,7 @@
 <article class="source-text content-text">
 <blockquote><p><em>“服务器进入全球化阶段后，核心矛盾不再是单台机器能装多少人，而是如何在光速不可突破的前提下，把跨国公网变成可控、低延迟、抗攻击的实时联机通道。”</em></p></blockquote>
 
-<figure class="image-figure"><img src="../assets/fig/diagrams/ch12_global_regions.svg" alt="全球服务把实时会话分布到不同地区，同时保留全局共享的长期状态"><figcaption>全球在线游戏的常见分层：实时战斗会话靠近玩家所在区域，全局配置、排行榜与长期归档留在中心层。本书自制图。</figcaption></figure>
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch12_global_regions.svg" alt="物理距离与分层边界：中心非实时层与区域实时战斗集群的拆分，以及跨洲光速限制"><figcaption>全球化联机的物理前提：实时战斗必须留在各区域本地机房（15~40ms），非实时汇总与调度留在中心层；跨洲同场无法突破光速极限，而回合制等不吃延迟的游戏则不受此限制。本书自制图。</figcaption></figure>
 
 <p>早期互联网游戏服务的是同城、同国或互相隔离的运营大区。随着游戏走向全球发行，玩家分布跨越了不同大洲，但物理距离没有消失：光在光纤中的传播速度约为真空光速的三分之二，跨洋往返延迟（RTT）天然就在 150 到 300 毫秒之间，公网路由也不会总走最短路径。</p>
 
@@ -39,6 +39,8 @@
 
 <p><strong>Valve 的 Steam Datagram Relay（SDR）则进一步解决了安全与抗抖动问题</strong>：在传统直连模式下，单局服务器 IP 一旦遭 DDoS 攻击或中间链路抖动，整场比赛就会卡顿甚至掉线；Valve 引入 SDR 后，真实战斗服被隐藏在内部标识之后，客户端实时探测全球几十个中继节点并维护主备双路径，流量先在边缘清洗认证再经 Valve 私有网络转发；最终实现了单条链路遇阻或遭攻击时数秒内无感切线不断局的效果，并在 <em>Dota 2</em> 等项目高峰期稳定承载超过每秒 1.4 亿数据包、550 Gbps 的实时游戏流量。</p>
 
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch12_relay_paths.svg" alt="传统公网直连与 Riot Direct、Valve SDR 专用骨干和中继路径对比" loading="lazy"><figcaption>公网直连与专用骨干/中继对比：Riot Direct 用 PoP 与私有光纤绕开公网跳数，Valve SDR 用中继隐藏真实 IP 并维护主备双路径防 DDoS。本书自制图。</figcaption></figure>
+
 <figure class="image-figure"><img src="../assets/fig/photos/ch12_submarine_cable.jpg" alt="历代跨洋海底电缆剖面对照" loading="lazy"><figcaption>专用骨干与中继网络在物理层依赖的仍是图里这种跨洋海底光缆。厂商并不自己铺设海底电缆，而是通过租用专线与运营商互联，在物理光缆上划出稳定、可测、可切换的逻辑通道。摄影：Chris 73，<a href="https://commons.wikimedia.org/wiki/File:Cross_section_of_submarine_cables.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>。</figcaption></figure>
 
 <h2 id="sec_measurement">12.3 智能匹配：开局前先测网络</h2>
@@ -55,11 +57,11 @@
 
 <p><strong>以《无畏契约》（<em>VALORANT</em>）利用城市边缘节点为例</strong>：在此之前，游戏战斗服主要部署在 AWS 美东、美西等少数大型中心云区域，大都市圈外或次级市场的玩家仍需承担几十毫秒的额外回程；Riot 随后借助 <strong>AWS Local Zones</strong> 等城市级边缘机房，把不依赖持久世界状态的短时对局战斗服直接下沉到主要人口城市附近，同时把战绩与排位数据依然写回区域中心；最终配合 Riot Direct 骨干，把“90% 玩家延迟控制在 35 毫秒以内”的激进目标落到了实处。</p>
 
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch12_edge_tiers.svg" alt="从中心层、区域集群到城市边缘节点的功能下沉边界" loading="lazy"><figcaption>从中心到城市边缘的功能下沉边界：越需要全局强一致与长期所有权的状态越要留在后面，只活一局的实时房间最适合下沉到城市边缘。本书自制图。</figcaption></figure>
+
 <h2 id="sec_platformization">12.5 基建平台化：从自建骨干到按需租用</h2>
 
 <p><strong>核心观点：当专用骨干、边缘机房与 DDoS 防护全部变成可租用的公共基建，中小团队不再需要像巨头那样从零铺网。</strong>2010 年代初，只有 Riot、Valve 这样的头部厂商才养得起跨国网络团队和全球 PoP；此后，云厂商的多区域与边缘节点（如 AWS Local Zones、Global Accelerator）以及免费向第三方游戏开放的 Steamworks SDR 中继网络，把“就近接入、私有骨干转发与抗攻击入口”打包成了标准化的平台能力，让中小团队也能用较低成本覆盖全球玩家。</p>
-
-<figure class="image-figure"><img src="../assets/fig/photos/ch12_ibm_rack.jpg" alt="IBM 服务器机柜内部：双电源、黄色与蓝色以太网线" loading="lazy"><figcaption>无论是自建 PoP 还是云端边缘节点，底层跑的仍是机柜里的双电源与光纤交换机。平台化的本质，是云厂商和在线平台把这些物理机柜与跨国网络链路封装成了按需租用的基础设施。摄影：<a href="https://commons.wikimedia.org/wiki/File:Inside_IBM_Server.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by/2.0/deed.en" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>。</figcaption></figure>
 
 <p>但基建平台化同样伴随着依赖边界的外移：一款游戏的可联机性，不再只取决于自己的战斗服程序是否完好，还绑定了外部云区域、中继协议与证书体系。全球化让连接更稳、更省力，也让完整系统的运行边界扩展到了更多基础设施运营者。</p>
 

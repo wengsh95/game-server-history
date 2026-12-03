@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">公网直连与中继骨干对比</title>
+  <desc id="svg-desc">对比传统公网直连与 Riot Direct、Valve SDR 的路径控制与抗 DDoS 机制。</desc>
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e7e1d3"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#171715" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#171715"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#e2551b"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#2f6b3a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#355060"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#6b6456"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#fcfaf4"/>
+  <rect width="960" height="520" fill="url(#dotgrid)"/>
+  
+  
+  <rect x="32" y="24" width="128" height="24" rx="4" fill="#171715"/>
+  <text x="96.0" y="40" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" font-weight="700" fill="#fcfaf4">CH 12 · 12.2</text>
+  <text x="174" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#171715">公网直连 vs 专用骨干与中继：Riot Direct 与 SDR 改了哪一段路？</text>
+  <text x="32" y="68" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#6b6456">把不可控的公网 BGP 绕路与暴露真实 IP 的风险，换成可测、可切线、可清洗的私有通道</text>
+  <line x1="32" y1="82" x2="928" y2="82" stroke="#c8c0ae" stroke-width="1"/>
+<rect x="36" y="102" width="888" height="162" rx="10" fill="#fdf0e9" stroke="#e2551b" stroke-width="1.6" filter="url(#shadow)"/>
+<rect x="56" y="118" width="286" height="24" rx="12.0" fill="#e2551b"/><text x="199.0" y="134.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">上轨 · 传统公网直连（绕路 + 暴露 IP）</text>
+<rect x="56" y="158" width="168" height="78" rx="8" fill="#fff" stroke="#171715" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="140" y="191" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">玩家客户端</text>
+<text x="140" y="213" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">直连战斗服真实 IP</text>
+<path d="M226 197H280" fill="none" stroke="#e2551b" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<rect x="284" y="158" width="280" height="78" rx="8" fill="#fff" stroke="#e2551b" stroke-width="1.5" stroke-dasharray="5 3" filter="url(#shadow)"/>
+<text x="424" y="191" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#a73510">公网 BGP 多跳绕路</text>
+<text x="424" y="213" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">运营商交换拥塞 · 抖动 · 丢包不可控</text>
+<path d="M566 197H620" fill="none" stroke="#e2551b" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<rect x="624" y="158" width="280" height="78" rx="8" fill="#fff" stroke="#e2551b" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="764" y="187" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">战斗服（真实 IP 暴露）</text>
+<text x="764" y="208" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#a73510">DDoS 直击单局 IP → 整场卡死掉线</text>
+<text x="764" y="226" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#6b6456">Riot 早期北美仅 31% 玩家 &lt;80ms</text>
+<rect x="36" y="284" width="888" height="214" rx="10" fill="#ebf4ec" stroke="#2f6b3a" stroke-width="1.8" filter="url(#shadow)"/>
+<rect x="56" y="300" width="356" height="24" rx="12.0" fill="#2f6b3a"/><text x="234.0" y="316.025" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#fff">下轨 · 专用骨干 + 中继（Riot Direct / Valve SDR）</text>
+<rect x="56" y="340" width="154" height="84" rx="8" fill="#fff" stroke="#171715" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="133" y="376" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">玩家客户端</text>
+<text x="133" y="398" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">探测多节点 RTT</text>
+<path d="M212 382H250" fill="none" stroke="#2f6b3a" stroke-width="2.2" marker-end="url(#arr-green)"/>
+<rect x="254" y="340" width="206" height="84" rx="8" fill="#fff" stroke="#2f6b3a" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="357" y="374" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#2f6b3a">PoP / 中继入口</text>
+<text x="357" y="396" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">清洗 DDoS · 隐藏真实 IP</text>
+<path d="M462 368H536" fill="none" stroke="#2f6b3a" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<text x="499" y="361" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#2f6b3a">主路径</text>
+<path d="M462 398H536" fill="none" stroke="#355060" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+<text x="499" y="415" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" fill="#355060">备线秒切</text>
+<rect x="540" y="340" width="178" height="84" rx="8" fill="#fff" stroke="#355060" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="629" y="374" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#355060">私有光纤骨干</text>
+<text x="629" y="396" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#6b6456">绕开公网拥塞跳数</text>
+<path d="M720 382H754" fill="none" stroke="#2f6b3a" stroke-width="2.2" marker-end="url(#arr-green)"/>
+<rect x="758" y="340" width="146" height="84" rx="8" fill="#fff" stroke="#2f6b3a" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="831" y="374" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#171715">战斗服</text>
+<text x="831" y="396" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#2f6b3a">只收中继转发包</text>
+<rect x="56" y="438" width="848" height="42" rx="6" fill="#fff" stroke="#c8c0ae" stroke-width="1.1"/>
+<text x="480" y="464" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#171715">实证效果：Riot Direct 9 个月将北美 &lt;80ms 比例从 31% 提至 50%+ ｜ Valve SDR 峰值承载 1.4 亿包/秒 · 550 Gbps</text>
+</svg>
