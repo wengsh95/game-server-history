@@ -37,7 +37,9 @@
 
 <p>传统客户端通常把 UDP 数据交给互联网，由运营商之间的路由协议决定路径。路径可能绕行、拥塞或在会话中改变；开发者只能看见端到端结果，却难以控制中间网络。竞技游戏把几十毫秒差异都暴露给玩家后，网络路径本身开始成为产品能力。</p>
 
-<p>大型厂商逐步把玩家流量尽早引入自己的骨干或合作网络，再从靠近服务器的位置送出。Riot Games 公开建设的 <strong>Riot Direct</strong> 在全球各地与运营商建立本地接入点（PoP）和私有互联（PNI），让玩家流量就近跳出拥塞的公网、进入自有光纤骨干；后来在《无畏契约》（<em>VALORANT</em>）中，Riot 进一步结合 AWS Local Zones 等城市边缘节点，公开以“让 90% 玩家延迟控制在 35 毫秒以内”为工程目标。Valve 的 <strong>Steam Datagram Relay（SDR）</strong> 则把战斗服隐藏在 Steam ID 标识之后（不直接暴露服务器 IP），客户端实时探测全球几十个中继节点并维护主备双路径，一旦某条路径遇阻或遭 DDoS 攻击可在数秒内无感切线；在 <em>Dota 2</em> 等项目高峰期，SDR 网络可承载超过每秒 1.4 亿数据包、550 Gbps 的实时游戏流量。</p>
+<p>大型厂商逐步把玩家流量尽早引入自己的骨干或合作网络，再从靠近服务器的位置送出。<strong>以 Riot Games 的 Riot Direct 为例</strong>：在此之前，玩家流量完全依赖公网 BGP 绕路与拥塞的运营商交换点，《英雄联盟》早期只有约 31% 的北美玩家能把延迟压在 80 毫秒以内；为此 Riot 在全球各地与运营商建立本地接入点（PoP）和私有互联（PNI），让数据包就近跳出公网、改走自有光纤骨干直达机房；结果仅用约九个月就把 80 毫秒以下的北美玩家比例推高到 50% 以上，并显著压低高延迟长尾，后来在《无畏契约》（<em>VALORANT</em>）中再结合 AWS Local Zones 等城市边缘节点，进一步把工程目标推进到“90% 玩家延迟控制在 35 毫秒以内”。</p>
+
+<p><strong>Valve 的 Steam Datagram Relay（SDR）则解决了另一类典型故障</strong>：在传统直连模式下，客户端知道战斗服真实 IP，一旦有人针对单局 IP 发起 DDoS 攻击或中间公网抖动，整场比赛就会卡死甚至掉线；Valve 引入 SDR 后，战斗服隐藏在 Steam ID 标识之后，客户端实时探测全球几十个中继节点并维护主备双路径，流量先在边缘节点清洗认证再经私有网络转发；最终实现了单条路径遇阻或遭攻击时数秒内无感切线不断局的效果，并在 <em>Dota 2</em> 等项目高峰期稳定承载超过每秒 1.4 亿数据包、550 Gbps 的实时游戏流量。</p>
 
 <figure class="image-figure"><img src="../assets/fig/photos/ch12_submarine_cable.jpg" alt="历代跨洋海底电缆剖面对照" loading="lazy"><figcaption>专用骨干与中继网络并不是凭空冒出来的——它们在物理层依赖的是图里这种跨洋海底电缆：从早期粗重的同轴电缆，到后来的光纤复合缆，一层包一层地保护里面几根发丝细的光纤。游戏流量经中继提速，也只是借用这些海底光缆中的一条逻辑通道。摄影：Chris 73，<a href="https://commons.wikimedia.org/wiki/File:Cross_section_of_submarine_cables.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>。</figcaption></figure>
 
@@ -57,7 +59,7 @@
 
 <p>“边缘”在游戏中承担多种工作：下载补丁、分发静态资源、接收登录、转发实时流量，或直接运行短生命周期对局。并非每项功能都适合下沉。内容分发可以复制，账号写入需要明确权威；中继节点可以无状态扩展，持续世界区域则要处理所有权与迁移。</p>
 
-<p>容器编排和云基础设施让按地区启动游戏服务器更容易。以 Google Cloud 与育碧（Ubisoft）于 2017 年联合发起、后进入 CNCF 的开源项目 <strong>Agones</strong> 为例，它把《彩虹六号：围攻》这类有状态的专用战斗服扩展为 Kubernetes 可调度的 <code>Ready</code> / <code>Allocated</code> / <code>Shutdown</code> 生命周期资源：控制面决定在哪个区域集群分配空闲实例，扩缩容时也不会误杀正在对局中的进程。云没有消除游戏服务器的特殊性，只是把按地区部署和回收进一步自动化。</p>
+<p>容器编排和云基础设施让按地区启动游戏服务器更容易。<strong>以 Google Cloud 与育碧（Ubisoft）于 2017 年联合发起、后进入 CNCF 的 Agones 为例</strong>：在此之前，通用容器编排（如原生 Kubernetes）默认面对的是无状态 Web 请求，扩缩容或节点迁移时会直接销毁 Pod，放到内存里正跑着几十分钟对局的战斗服上就会导致全员掉线；Agones 将《彩虹六号：围攻》这类有状态专用服扩展为具备 <code>Ready</code> / <code>Allocated</code> / <code>Shutdown</code> 状态的调度资源；最终让平台既能跨多云与本地机房按地区自动拉起和回收空闲实例，又能在缩容时严格保护正在对局中的 <code>Allocated</code> 进程不被误杀。</p>
 
 <h2 id="sec_platformization">12.5 全球网络与身份能力走向平台化</h2>
 
