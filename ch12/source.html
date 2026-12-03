@@ -13,27 +13,23 @@
 <div class="source-wrap content-wrap">
 <h1 class="source-title">第12章 全球化联机：区域分层、中继网络与边缘节点</h1>
 <article class="source-text content-text">
-<blockquote><p><em>“服务器进入全球化阶段后，核心矛盾不再是单台机器能装多少人，而是如何在光速不可突破的前提下，同时保住全球统一的社交身份与本地几十毫秒的实时手感。”</em></p></blockquote>
+<blockquote><p><em>“服务器进入全球化阶段后，核心矛盾不再是单台机器能装多少人，而是如何在光速不可突破的前提下，把跨国公网变成可控、低延迟、抗攻击的实时联机通道。”</em></p></blockquote>
 
-<figure class="image-figure"><img src="../assets/fig/diagrams/ch12_global_regions.svg" alt="全球服务把实时会话分布到不同地区，同时共享账号和社交身份"><figcaption>全球在线游戏的常见分层：实时会话靠近玩家，账号、社交与部分长期状态拥有更大的共享范围。它不是固定产品架构，而是区域化实时服务与全球控制面的历史趋势。本书自制图。</figcaption></figure>
+<figure class="image-figure"><img src="../assets/fig/diagrams/ch12_global_regions.svg" alt="全球服务把实时会话分布到不同地区，同时保留全局共享的长期状态"><figcaption>全球在线游戏的常见分层：实时战斗会话靠近玩家所在区域，全局配置、排行榜与长期归档留在中心层。本书自制图。</figcaption></figure>
 
-<p>早期互联网游戏服务的是同城、同国或互相隔离的运营大区。随着数字分发与全球发行成为常态，玩家开始期待同一个账号能跨洲加好友、看同一份排行榜，并随时进局对战。但物理距离没有消失：光在光纤中的传播速度约为真空光速的三分之二，跨洋往返延迟（RTT）天然就在 150 到 300 毫秒之间，而且公网路由并不会总是走最短路径。</p>
+<p>早期互联网游戏服务的是同城、同国或互相隔离的运营大区。随着游戏走向全球发行，玩家分布跨越了不同大洲，但物理距离没有消失：光在光纤中的传播速度约为真空光速的三分之二，跨洋往返延迟（RTT）天然就在 150 到 300 毫秒之间，公网路由也不会总走最短路径。</p>
 
-<p>为了在物理限制下同时保住“全球互通”和“本地低延迟”，2000 年代后半段到 2020 年代的游戏后端逐步长出了一套分工明确的分层体系：用<strong>区域分层</strong>切开不同数据的地理边界，用<strong>专用骨干与中继</strong>接管不可靠的公网路径，用<strong>网络感知匹配</strong>在开局前挑选机房，再用<strong>边缘下沉与平台化基建</strong>把这套能力变成行业标准。</p>
+<p>为了把实时对局的延迟压进几十毫秒，2000 年代后半段到 2020 年代的游戏网络逐步形成了一套围绕物理距离演化的体系：按大区拆分<strong>实时战斗集群</strong>，用<strong>专用骨干与中继</strong>接管不可靠的公网路径，用<strong>网络感知匹配</strong>在开局前挑选机房，再用<strong>边缘下沉与平台化基建</strong>把这套能力变成行业标准。</p>
 
-<h2 id="sec_regions">12.1 区域分层：全球控制面与本地战斗面</h2>
+<h2 id="sec_regions">12.1 区域部署：把实时战斗推到玩家身边</h2>
 
-<p><strong>核心观点：“全球同服”不是把所有计算集中在全球中心，而是按延迟敏感度把系统拆成两层。</strong>当所有服务器都放在北美时，欧洲和亚洲玩家必须硬吃跨洋往返。最直接的解法是在主要市场分别部署实时战斗集群，让玩家就近进局，把本地延迟压在 15 到 40 毫秒以内。</p>
+<p><strong>核心观点：“全球同服”不是把所有计算集中在全球中心，而是让实时战斗就近落在玩家所在的地区机房。</strong>当所有服务器都放在北美时，欧洲和亚洲玩家必须硬吃跨洋往返。最直接的解法是在主要市场分别部署实时战斗集群，让本地玩家的交互延迟压在 15 到 40 毫秒以内。</p>
 
-<p>但一旦把所有数据都按地区彻底切开，又会退回早年“美服、亚服账号不互通”的割裂状态；反过来，如果把所有数据都做成全球强一致，跨洋写同步又会拖垮每一场战斗。现代全球游戏的做法是让不同数据拥有不同的地理边界：</p>
-<ul>
-<li><strong>区域战斗面（低延迟优先）</strong>：位置、技能、命中判定等实时状态留在单一区域机房内部，只在一局比赛的生命周期内维持强一致；</li>
-<li><strong>全球控制面（互通优先）</strong>：账号、皮肤资产、好友关系、封禁记录与赛季战绩容忍 150 到 300 毫秒的跨洋延迟，统一在全球控制面流转。</li>
-</ul>
+<p>因此，全球化游戏通常会把系统按“对延迟的敏感度”拆成两层：位置、技能、命中判定等<strong>实时战斗状态</strong>留在单个区域机房内部，只在一局比赛的生命周期内维持强一致；而对实时性不敏感的全局数据（如赛季结算、全服排行榜、版本配置）则留在中心层异步汇总。</p>
 
-<p>同时必须划清这套架构的<strong>适用边界</strong>：并非所有游戏都需要如此拆分。回合制、卡牌或异步对战游戏对 200 毫秒延迟并不敏感，完全可以运行在单一全局逻辑服上（区域节点只负责稳定接入）；只有强即时性、高操作频率的射击、动作与 MOBA 游戏才会被光速逼着做区域拆分。而且区域化也改变了“容量”的含义——全球明明还有空闲机器，某个晚高峰地区却可能已经排队，系统只能在“等本地队列”和“跨区借机器吃延迟”之间做取舍。</p>
+<p>同时必须划清这套架构的<strong>适用边界</strong>：并非所有游戏都需要按区域拆战斗服。回合制、卡牌或异步对战游戏对 200 毫秒延迟并不敏感，完全可以运行在单一全局逻辑服上；只有强即时性、高操作频率的射击、动作与 MOBA 游戏才会被光速逼着做区域拆分。区域化也改变了“容量”的含义——全球明明还有空闲机器，某个晚高峰地区却可能已经排队，系统只能在“等本地队列”和“跨区借机器吃延迟”之间做取舍。</p>
 
-<aside class="callout note"><p class="callout-title">“全球服”不等于全球共用一台战斗服</p><p>对玩家而言是一个统一的账号与世界观，对底层而言则是全球共享的控制面加上分布在各大洲的局部实时集群。统一体验与集中部署不是同义词。</p></aside>
+<aside class="callout note"><p class="callout-title">“全球服”不等于全球共用一台战斗服</p><p>对玩家而言是一个统一的入口，对底层而言则是中心管理层加上分布在各大洲的局部实时战斗集群。体验统一与计算集中部署不是同义词。</p></aside>
 
 <h2 id="sec_routes">12.2 路径控制：专用骨干与中继网络</h2>
 
@@ -41,7 +37,7 @@
 
 <p><strong>以 Riot Games 的 Riot Direct 为例</strong>：在此之前，玩家流量完全依赖公网绕路与拥塞交换点，《英雄联盟》早期只有约 31% 的北美玩家能把延迟压在 80 毫秒以内；为此 Riot 在全球与运营商建立本地接入点（PoP）和私有互联（PNI），让数据包就近跳出公网、改走自有光纤骨干直达机房；结果仅用约九个月就把 80 毫秒以下的北美玩家比例推高到 50% 以上，并大幅压低高延迟长尾。</p>
 
-<p><strong>Valve 的 Steam Datagram Relay（SDR）则进一步解决了安全与抗抖动问题</strong>：在传统直连模式下，单局服务器 IP 一旦遭 DDoS 攻击或中间链路抖动，整场比赛就会卡顿甚至掉线；Valve 引入 SDR 后，真实战斗服被隐藏在 Steam ID 标识之后，客户端实时探测全球几十个中继节点并维护主备双路径，流量先在边缘清洗认证再经 Valve 私有网络转发；最终实现了单条链路遇阻或遭攻击时数秒内无感切线不断局的效果，并在 <em>Dota 2</em> 等项目高峰期稳定承载超过每秒 1.4 亿数据包、550 Gbps 的实时游戏流量。</p>
+<p><strong>Valve 的 Steam Datagram Relay（SDR）则进一步解决了安全与抗抖动问题</strong>：在传统直连模式下，单局服务器 IP 一旦遭 DDoS 攻击或中间链路抖动，整场比赛就会卡顿甚至掉线；Valve 引入 SDR 后，真实战斗服被隐藏在内部标识之后，客户端实时探测全球几十个中继节点并维护主备双路径，流量先在边缘清洗认证再经 Valve 私有网络转发；最终实现了单条链路遇阻或遭攻击时数秒内无感切线不断局的效果，并在 <em>Dota 2</em> 等项目高峰期稳定承载超过每秒 1.4 亿数据包、550 Gbps 的实时游戏流量。</p>
 
 <figure class="image-figure"><img src="../assets/fig/photos/ch12_submarine_cable.jpg" alt="历代跨洋海底电缆剖面对照" loading="lazy"><figcaption>专用骨干与中继网络在物理层依赖的仍是图里这种跨洋海底光缆。厂商并不自己铺设海底电缆，而是通过租用专线与运营商互联，在物理光缆上划出稳定、可测、可切换的逻辑通道。摄影：Chris 73，<a href="https://commons.wikimedia.org/wiki/File:Cross_section_of_submarine_cables.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>。</figcaption></figure>
 
@@ -53,39 +49,39 @@
 
 <p>但这套机制也暴露了一个<strong>物理上无法彻底消除的矛盾——跨洲组队</strong>。一旦亚洲玩家与北美玩家主动组队开黑，地球曲率和光纤光速决定了“让双方同时低于 40 毫秒”在物理上不可能成立。匹配系统只能在三种有损方案里显式权衡：选其中一方机房（本地 20ms、跨洲方 180ms）、选地理折中机房（双方各吃 90~120ms），或者叠加客户端预测与延迟补偿把延迟藏在表现层里。全球化匹配做的是把代价算清楚，而不是消灭物理距离。</p>
 
-<h2 id="sec_edge">12.4 边缘下沉：哪些能靠近玩家，哪些不能</h2>
+<h2 id="sec_edge">12.4 边缘下沉：哪些计算能靠近城市，哪些不能</h2>
 
-<p><strong>核心观点：距离越近延迟越低，但并不是游戏里的每一块状态都适合下沉到城市边缘。</strong>“边缘节点”离玩家最近，适合承接无状态或短生命周期的工作：补丁下载、登录接入、中继转发以及单局二三十分钟就销毁的 FPS/MOBA 房间。相反，需要全球强一致写入的账号交易，或者需要长期维护地理所有权与跨区迁移的持续开放世界，依然必须留在中心控制面或大型区域集群。</p>
+<p><strong>核心观点：距离越近延迟越低，但并不是游戏里的每一块状态都适合下沉到城市边缘。</strong>“边缘节点”离玩家最近，适合承接无状态或短生命周期的工作：补丁下载、中继转发以及单局二三十分钟就销毁的 FPS/MOBA 房间。相反，需要全球强一致写入的交易账本，或者需要长期维护地理所有权与跨区迁移的持续开放世界，依然必须留在大型区域机房或中心数据库。</p>
 
-<p><strong>以《无畏契约》（<em>VALORANT</em>）利用城市边缘节点为例</strong>：在此之前，游戏战斗服主要部署在 AWS 美东、美西等少数大型中心云区域，大都市圈外或次级市场的玩家仍需承担几十毫秒的额外回程；Riot 随后借助 <strong>AWS Local Zones</strong> 等城市级边缘机房，把不依赖持久世界状态的短时对局战斗服直接下沉到主要人口城市附近，同时把账号、皮肤与排位积分依然写回中心控制面；最终配合 Riot Direct 骨干，把“90% 玩家延迟控制在 35 毫秒以内”的激进目标落到了实处。</p>
+<p><strong>以《无畏契约》（<em>VALORANT</em>）利用城市边缘节点为例</strong>：在此之前，游戏战斗服主要部署在 AWS 美东、美西等少数大型中心云区域，大都市圈外或次级市场的玩家仍需承担几十毫秒的额外回程；Riot 随后借助 <strong>AWS Local Zones</strong> 等城市级边缘机房，把不依赖持久世界状态的短时对局战斗服直接下沉到主要人口城市附近，同时把战绩与排位数据依然写回区域中心；最终配合 Riot Direct 骨干，把“90% 玩家延迟控制在 35 毫秒以内”的激进目标落到了实处。</p>
 
-<h2 id="sec_platformization">12.5 平台化：中小团队如何复用这套全球基建</h2>
+<h2 id="sec_platformization">12.5 基建平台化：从自建骨干到按需租用</h2>
 
-<p><strong>核心观点：当骨干中继、边缘机房与多平台身份全部变成可调用的基础设施，中小团队不再需要像巨头那样从零造轮子。</strong>2010 年代初，只有 Riot、Valve 这样的头部厂商才养得起跨国网络团队和全球 PoP；此后，云厂商的多区域弹性节点、Steamworks 免费开放给第三方使用的 SDR 中继网络，以及 Epic Online Services（EOS）把跨平台账号映射与社交覆盖层打包输出，让中小开发团队也能以较低门槛接通全球网络与 PC/主机/移动多端身份图谱（第 10 章探讨的平台控制面由此进一步向跨平台扩展，第 16 章则会继续展开云原生编排）。</p>
+<p><strong>核心观点：当专用骨干、边缘机房与 DDoS 防护全部变成可租用的公共基建，中小团队不再需要像巨头那样从零铺网。</strong>2010 年代初，只有 Riot、Valve 这样的头部厂商才养得起跨国网络团队和全球 PoP；此后，云厂商的多区域与边缘节点（如 AWS Local Zones、Global Accelerator）以及免费向第三方游戏开放的 Steamworks SDR 中继网络，把“就近接入、私有骨干转发与抗攻击入口”打包成了标准化的平台能力，让中小团队也能用较低成本覆盖全球玩家。</p>
 
-<figure class="image-figure"><img src="../assets/fig/photos/ch12_ibm_rack.jpg" alt="IBM 服务器机柜内部：双电源、黄色与蓝色以太网线" loading="lazy"><figcaption>无论是自建 PoP 还是云端边缘节点，底层跑的仍是机柜里的双电源与光纤交换机。平台化的本质，是云厂商和在线平台把这些机柜、跨国链路与身份映射封装成了按需租用的基础设施。摄影：<a href="https://commons.wikimedia.org/wiki/File:Inside_IBM_Server.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by/2.0/deed.en" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>。</figcaption></figure>
+<figure class="image-figure"><img src="../assets/fig/photos/ch12_ibm_rack.jpg" alt="IBM 服务器机柜内部：双电源、黄色与蓝色以太网线" loading="lazy"><figcaption>无论是自建 PoP 还是云端边缘节点，底层跑的仍是机柜里的双电源与光纤交换机。平台化的本质，是云厂商和在线平台把这些物理机柜与跨国网络链路封装成了按需租用的基础设施。摄影：<a href="https://commons.wikimedia.org/wiki/File:Inside_IBM_Server.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by/2.0/deed.en" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>。</figcaption></figure>
 
-<p>但平台化同样伴随着依赖边界的外移：一款游戏的可联机性，不再只取决于自己的战斗服二进制文件是否完好，还深度绑定外部的身份提供方、中继协议、证书与云区域。全球化让连接更可靠，也让完整系统的运行边界扩展到了更多第三方运营者。</p>
+<p>但基建平台化同样伴随着依赖边界的外移：一款游戏的可联机性，不再只取决于自己的战斗服程序是否完好，还绑定了外部云区域、中继协议与证书体系。全球化让连接更稳、更省力，也让完整系统的运行边界扩展到了更多基础设施运营者。</p>
 
-<h2 id="sec_summary">12.6 总结：全球化拆解了服务器的边界</h2>
+<h2 id="sec_summary">12.6 总结：全球化拆解了服务器的地理边界</h2>
 
-<p>回看全章，全球化联机并没有造出一台“全世界共用、零延迟的超级服务器”，而是把游戏后端按物理规律彻底拆分成多层地理边界：</p>
+<p>回看全章，全球化联机并没有造出一台“全世界共用、零延迟的超级服务器”，而是把游戏网络按物理规律彻底拆分成多层地理边界：</p>
 <ul>
 <li><strong>分发与静态缓存</strong>尽可能靠近边缘；</li>
-<li><strong>登录与中继入口</strong>就近接入玩家，用私有网络绕开公网抖动并隐藏真实战斗服 IP；</li>
+<li><strong>中继入口与私有骨干</strong>就近接入玩家，绕开公网抖动并隐藏真实战斗服 IP；</li>
 <li><strong>实时对局与短会话</strong>按区域和城市边缘分配，把本地交互压进几十毫秒；</li>
-<li><strong>账号、好友与战绩控制面</strong>保留全球共享范围，并承接跨平台身份互认；</li>
-<li><strong>跨洲组队与经济合规</strong>则由匹配系统与区域隔离显式承担物理和政策代价。</li>
+<li><strong>全局结算与持久状态</strong>留在中心或大区数据库，不强求毫秒级跨洋一致；</li>
+<li><strong>跨洲组队</strong>则由匹配系统显式承担无法消除的光速代价。</li>
 </ul>
 
-<p>服务器至此完成了从“单机进程”到“全球分布式连接体系”的蜕变：玩家拿到的是统一入口，后台则是控制面统一、数据面就近的务实妥协。</p>
+<p>服务器至此完成了从“单机房进程”到“全球分布式连接体系”的蜕变：玩家拿到的是就近低延迟的体验，后台则是对物理距离的务实妥协。</p>
 
 <h2 id="sec_refs">12.7 本章史料</h2>
 <ul>
 <li><a href="https://technology.riotgames.com/news/fixing-internet-real-time-applications-part-ii" target="_blank" rel="noopener noreferrer">Riot Games Technology - Fixing the Internet for Real Time Applications</a></li>
 <li><a href="https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay" target="_blank" rel="noopener noreferrer">Steamworks - Steam Datagram Relay</a></li>
-<li><a href="https://onlineservices.epicgames.com/en-US/news/epic-online-services-expands-free-crossplay-overlay-from-pc-to-consoles" target="_blank" rel="noopener noreferrer">Epic Online Services - Crossplay Overlay</a></li>
 <li><a href="https://aws.amazon.com/local-zones/" target="_blank" rel="noopener noreferrer">AWS Local Zones - Run Latency-Sensitive Applications Closer to End Users</a></li>
+<li><a href="https://aws.amazon.com/global-accelerator/" target="_blank" rel="noopener noreferrer">AWS Global Accelerator - Improve Availability and Performance of Global Applications</a></li>
 </ul>
 </article>
 </div>
